@@ -134,7 +134,12 @@ textarea.input { height: auto; padding: 10px 12px; resize: vertical; line-height
 .badge-confirmed { background: #eff8ff; color: var(--info); border-color: #b2ddff; }
 .badge-shipped { background: #f4f3ff; color: #5925dc; border-color: #d9d6fe; }
 .badge-delivered { background: #ecfdf3; color: var(--ok); border-color: #abefc6; }
+.badge-returned { background: #fef3f2; color: var(--danger); border-color: #fecdca; }
+.badge-payment_pending { color: var(--muted); }
 .badge-cancelled { background: #fef3f2; color: var(--danger); border-color: #fecdca; }
+.badge-pending, .badge-requested { background: #fffaeb; color: var(--warn); border-color: #fedf89; }
+.badge-approved, .badge-completed { background: #ecfdf3; color: var(--ok); border-color: #abefc6; }
+.badge-rejected { background: #fef3f2; color: var(--danger); border-color: #fecdca; }
 .badge-muted { color: var(--muted); }
 
 /* ---------- Shell ---------- */
@@ -281,6 +286,24 @@ textarea.input { height: auto; padding: 10px 12px; resize: vertical; line-height
 .repeat-row { display: flex; gap: 8px; margin-bottom: 8px; }
 .detail-block { padding: 12px; border: 1px solid var(--line); border-radius: 6px; margin-bottom: 10px; }
 .detail-block .repeat-row { margin-bottom: 8px; }
+.field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.size-rows .input { flex: 1; min-width: 0; }
+.size-head { display: flex; gap: 8px; margin-bottom: 4px; padding-right: 52px; }
+.size-head span { flex: 1; }
+.checks { border: 0; margin: 0; padding: 0; }
+.checks legend { font-size: 12px; font-weight: 500; color: var(--ink-2); padding: 0; margin-bottom: 8px; }
+.checks .check { margin-bottom: 8px; }
+@media (hover: none) { .img-actions { opacity: 1; } }
+
+/* ---------- Reviews & returns ---------- */
+.entry { display: flex; justify-content: space-between; gap: 20px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.entry:last-child { border-bottom: 0; }
+.entry-main { min-width: 0; overflow-wrap: anywhere; }
+.entry-main p { margin: 6px 0; white-space: pre-line; }
+.entry-side { flex: none; display: flex; gap: 6px; align-items: flex-start; }
+.entry-side .input { width: 150px; text-transform: capitalize; }
+.stars { color: var(--warn); letter-spacing: 0.1em; margin-right: 8px; }
+
 .danger-zone { border-color: #fecdca; }
 
 /* ---------- Login ---------- */
@@ -318,5 +341,7 @@ textarea.input { height: auto; padding: 10px 12px; resize: vertical; line-height
   .pipeline { grid-template-columns: repeat(3, 1fr); }
   .pipe { border-bottom: 1px solid var(--line); }
   .inline-form { grid-template-columns: 1fr; }
+  .entry { flex-direction: column; gap: 10px; padding: 16px 12px; }
+  .entry-side { flex-wrap: wrap; }
   .actions { flex-direction: column; align-items: flex-end; }
 }

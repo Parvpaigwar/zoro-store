@@ -2,7 +2,7 @@
   "name": "zoro-store",
   "version": "1.0.0",
   "private": true,
-  "description": "ZORO \u2014 unique, aesthetic objects. MERN monorepo.",
+  "description": "ZORO STORE: fitted essentials for men. Storefront, API and admin panel.",
   "workspaces": [
     "backend",
     "frontend",

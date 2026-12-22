@@ -7,6 +7,9 @@ import Products from './pages/Products.jsx';
 import ProductForm from './pages/ProductForm.jsx';
 import Orders from './pages/Orders.jsx';
 import OrderDetail from './pages/OrderDetail.jsx';
+import Reviews from './pages/Reviews.jsx';
+import Alerts from './pages/Alerts.jsx';
+import Returns from './pages/Returns.jsx';
 import Admins from './pages/Admins.jsx';
 import Account from './pages/Account.jsx';
 
@@ -30,6 +33,9 @@ export default function App() {
         <Route path="products/:id" element={<ProductForm />} />
         <Route path="orders" element={<Orders />} />
         <Route path="orders/:orderNumber" element={<OrderDetail />} />
+        <Route path="reviews" element={<Reviews />} />
+        <Route path="alerts" element={<Alerts />} />
+        <Route path="returns" element={<Returns />} />
         <Route path="admins" element={<RequireAuth superOnly><Admins /></RequireAuth>} />
         <Route path="account" element={<Account />} />
         <Route path="*" element={<Navigate to="/" replace />} />

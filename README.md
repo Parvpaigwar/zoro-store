@@ -1,24 +1,22 @@
-# ZORO — unique objects
+# ZORO STORE
 
-A minimal, light-theme e-commerce store built on the MERN stack (MongoDB, Express, React, Node).
+Online store for fitted men's essentials: React storefront, Express + MongoDB API, and an admin panel. Product details and pricing are in [docs/PRODUCT.md](docs/PRODUCT.md).
 
 ```
 zoro-store/
 ├── backend/            Express + Mongoose API
 │   ├── public/images/  product images (served at /images)
 │   └── src/
-│       ├── config/db.js        Mongo connection (in-memory fallback for dev)
-│       ├── models/             Product, Order
-│       ├── routes/             /api/products, /api/orders
-│       └── data/products.js    catalogue seed: add new products here
-├── admin/              React + Vite admin panel (super admin)
-│   └── src/pages/      Dashboard, Orders, OrderDetail, Products, ProductForm, Team, Account
+│       ├── data/       products.js (catalogue seed), collections.js
+│       ├── lib/        pricing, razorpay, shiprocket, orders
+│       ├── models/
+│       └── routes/     store routes, webhooks, admin/
 ├── frontend/           React + Vite storefront
-│   └── src/
-│       ├── pages/      Home, Shop, ProductPage, Checkout, OrderConfirmation, About
-│       ├── components/ Header, Footer, CartDrawer, ProductCard, …
-│       └── styles.css  the whole design system
-└── assets-src/         original product photos
+│   ├── public/         media/ and videos/
+│   └── src/config/     site.js (menus, contact details), policies.js
+├── admin/              React + Vite admin panel
+├── deploy/, Dockerfile, fly.toml   everything in one container
+└── docs/PRODUCT.md
 ```
 
 ## Run it
@@ -42,16 +40,23 @@ npm run seed                   # upserts products by slug; never touches orders
 
 ## Adding a product
 
-1. Drop images into `backend/public/images/products/` (JPG around 1600px works well).
-2. Add an entry to `backend/src/data/products.js`. A new `category` shows up in the shop filters on its own; add it to the header nav in `frontend/src/components/Header.jsx` if you want it there.
-3. `npm run seed` (or restart the dev server when running in-memory).
+Use **Products > New** in the admin panel. To add it to the starting catalogue instead, put images in `backend/public/images/products/` and an entry in `backend/src/data/products.js`, then run `npm run seed`. Seeding adds new products and never overwrites existing ones unless you run `npm run seed -- --force`.
+
+## Prices and payment
+
+Prices include GST and prepaid delivery. Cash on delivery adds `COD_FEE` (Rs. 150) per order. If you change it, also change the Rs. 150 mentioned in the storefront texts.
+
+**Razorpay:** set `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET` in `backend/.env`. Without the keys, checkout offers cash on delivery only. Webhook: `https://<domain>/api/webhooks/payments` with `payment.authorized`, `payment.captured` and `order.paid`. Unpaid orders hold stock for 30 minutes.
+
+**Shiprocket:** set the four `SHIPROCKET_*` values. Book a courier from an order in the admin panel; tracking then appears on the customer's order page. Webhook: `https://<domain>/api/webhooks/courier`.
 
 ## Admin panel
 
 Open http://localhost:5174 and sign in with `ADMIN_EMAIL` / `ADMIN_PASSWORD` from `backend/.env`. If no super admin exists when the API starts, it creates one from those values. Change the password from **Account** after you first sign in.
 
 - **Dashboard:** revenue, orders at each stage, recent orders, low stock.
-- **Orders:** search and filter, then move each order placed → confirmed → shipped → delivered. Cancelling puts the items back in stock.
+- **Orders:** search and filter, then move each order placed → confirmed → shipped → delivered. Book the courier, open the label and refund cancelled prepaid orders from the order page. Cancelling puts the items back in stock.
+- **Reviews, Returns, Stock alerts:** approve reviews, handle return requests, see who is waiting for a size.
 - **Products:** create, edit, hide or delete products; upload and reorder images; edit highlights and info sections; set price, stock and category. A new category appears in the store on its own.
 - **Team** (super admin only): add admins, change roles, disable or remove accounts.
 
@@ -64,14 +69,23 @@ Roles: a **superadmin** can do everything. An **admin** manages products and ord
 | GET | `/api/products?category=&featured=` | list active products |
 | GET | `/api/products/categories` | distinct categories |
 | GET | `/api/products/:slug` | single product |
-| POST | `/api/orders` | place a cash-on-delivery order; prices and stock are checked on the server |
-| GET | `/api/orders/:orderNumber` | order confirmation |
+| POST | `/api/orders` | place an order (`paymentMethod`: `prepaid` or `cod`); prices and stock are checked on the server |
+| GET | `/api/orders/:orderNumber` | order status and tracking |
+| POST | `/api/orders/:orderNumber/payment` | confirm a Razorpay payment |
+| GET | `/api/shop` | payment options and COD charge |
+| POST | `/api/webhooks/{payments,courier}` | Razorpay and Shiprocket updates |
 | POST | `/api/admin/auth/login` | admin sign-in, returns a JWT |
 | * | `/api/admin/{stats,products,orders}` | admin only (Bearer token) |
 | * | `/api/admin/admins` | super admin only |
 
 ## Production
 
-- `npm run build` builds `frontend/dist` and `admin/dist`.
-- Set `VITE_API_URL` in both the frontend and the admin app. In the backend, set `CLIENT_URL`, `ADMIN_URL`, `MONGO_URI`, `JWT_SECRET` and `NODE_ENV=production`.
-- Uploaded images are saved to `backend/public/images/products/` on disk. On hosts with temporary disks, move uploads to S3 or Cloudinary.
+The Dockerfile runs MongoDB, the API, the storefront and the admin panel (`/admin`) in **one** container, with data on one volume at `/data`.
+
+```bash
+fly launch --no-deploy --copy-config   # first time only
+fly secrets set JWT_SECRET=... ADMIN_EMAIL=... ADMIN_PASSWORD=...   # plus the Razorpay and Shiprocket values
+fly deploy --ha=false                  # --ha=false keeps it to one machine
+```
+
+Never scale above one machine: the database lives on its volume. Take regular backups of `/data`.

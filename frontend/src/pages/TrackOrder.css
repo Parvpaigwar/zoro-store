@@ -1,0 +1,9 @@
+.track { max-width: 440px; margin: 0 auto; padding: 64px 20px 80px; text-align: center; }
+.track h1 { font-size: 28px; font-weight: 600; }
+.track > p { margin-top: 8px; color: #666; }
+.track form { display: grid; gap: 12px; margin-top: 24px; }
+.track input { height: 48px; padding: 0 16px; border: 1px solid #bbb; border-radius: 8px; font-size: 16px; text-transform: uppercase; }
+.track-recent { margin-top: 36px; }
+.track-recent h2 { font-size: 13px; font-weight: 600; }
+.track-recent ul { margin: 10px 0 0; padding: 0; list-style: none; }
+.track-recent a { display: block; padding: 10px; border-bottom: 1px solid var(--line); text-decoration: underline; overflow-wrap: anywhere; }

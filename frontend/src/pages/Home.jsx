@@ -1,181 +1,124 @@
-import { useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import Newsletter from '../components/Newsletter.jsx';
 import ProductCard from '../components/ProductCard.jsx';
-import { ErrorState, Loading } from '../components/Status.jsx';
-import {
-  ArrowRight,
-  CashIcon,
-  ChevronLeft,
-  ChevronRight,
-  GridIcon,
-  HandIcon,
-  ShieldIcon,
-  SparkleIcon,
-  StarIcon,
-} from '../components/Icons.jsx';
-import { api, assetUrl } from '../lib/api.js';
-import { categoryStyle } from '../lib/categories.js';
-import useFetch from '../lib/useFetch.js';
+import { api } from '../lib/api.js';
+import { useFetch } from '../lib/useFetch.js';
+import { useTitle } from '../lib/useTitle.js';
+import './Home.css';
 
-// PLACEHOLDER — replace with real customer reviews before launch.
-const REVIEWS = [
-  { name: 'Aarav M.', text: 'The sword looks even better on the wall than in the photos. Packed really well too.' },
-  { name: 'Ishita R.', text: 'Love that every piece feels hand-picked. Cash on delivery made it easy to try.' },
-  { name: 'Kabir S.', text: 'Quick delivery and genuinely unique stuff — got so many compliments already.' },
-];
+// Fixes the hero height in pixels and recalculates only when the width changes,
+// so a collapsing mobile address bar cannot resize it.
+function useLockedHeight(getHeight) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    let lastWidth = 0;
+    let timer;
+    const lock = () => {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      ref.current?.style.setProperty('--home-h', `${getHeight(lastWidth, window.innerHeight)}px`);
+    };
+    const onRotate = () => {
+      lastWidth = 0;
+      clearTimeout(timer);
+      timer = setTimeout(lock, 300);
+    };
+    lock();
+    window.addEventListener('resize', lock);
+    window.addEventListener('orientationchange', onRotate);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('resize', lock);
+      window.removeEventListener('orientationchange', onRotate);
+    };
+  }, [getHeight]);
+  return ref;
+}
 
-const PROMO_TINTS = ['#e3ead6', '#f3e6d6', '#dde8f3'];
+const heroHeight = (w, h) => (w < 750 ? Math.max(500, Math.round(h * 0.75)) : Math.max(580, Math.round(h * 0.85)));
+const editorialHeight = (w, h) =>
+  w < 750 ? Math.min(760, Math.round(h * 0.88)) : Math.max(580, Math.min(760, Math.round(h * 0.8)));
+
+function Arrow() {
+  return (
+    <svg className="home-ed-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square" aria-hidden="true">
+      <path d="M4 12L12 4M5 4h7v7" />
+    </svg>
+  );
+}
 
 export default function Home() {
-  const { data: products, loading, error } = useFetch(() => api.products(), []);
-  const { data: categories } = useFetch(() => api.categories(), []);
-  const rail = useRef(null);
-
-  const scroll = (dir) => rail.current?.scrollBy({ left: dir * rail.current.clientWidth * 0.8, behavior: 'smooth' });
-
-  // One promo tile per category, using that category's first product image.
-  const promos = (categories || []).slice(0, 2).map((c, i) => ({
-    eyebrow: categoryStyle(c, i).blurb,
-    title: `Shop ${c}`,
-    to: `/shop/${c.toLowerCase()}`,
-    image: products?.find((p) => p.category === c)?.images?.[0],
-    tint: PROMO_TINTS[i],
-  }));
-  promos.push({
-    eyebrow: 'Our Story',
-    title: 'Why We Stock Less',
-    to: '/about',
-    image: '/images/products/warrior-sword-3.jpg',
-    tint: PROMO_TINTS[2],
-  });
+  useTitle();
+  const heroRef = useLockedHeight(heroHeight);
+  const editorialRef = useLockedHeight(editorialHeight);
+  const { data, error, loading } = useFetch(() => api.collection('essentials'), []);
+  const products = data?.products ?? [];
 
   return (
-    <div className="home container">
-      {/* Hero */}
-      <section className="hero">
-        <div className="hero-copy">
-          <span className="eyebrow">Edition 01 · New Collection</span>
-          <h1 className="hero-title">Unusual Objects for Curious Spaces</h1>
-          <p className="hero-sub">
-            Hand-picked, genuinely unique pieces — things that start conversations and quietly make the day better.
-          </p>
-          <Link to="/shop" className="btn btn-solid">
-            Shop Now <ArrowRight size={16} />
-          </Link>
-          <ul className="hero-trust">
-            <li><HandIcon size={18} /> Hand-picked</li>
-            <li><CashIcon size={18} /> Cash on Delivery</li>
-            <li><ShieldIcon size={18} /> Quality Checked</li>
-          </ul>
-        </div>
-        <Link to="/products/warrior-sword" className="hero-media">
-          <img src={assetUrl('/images/products/warrior-sword-2.jpg')} alt="The Warrior Sword mounted on a wall" />
-          <span className="hero-tag">
-            <small>Featured</small>
-            The Warrior
+    <>
+      <section className="home-hero" ref={heroRef}>
+        <Link className="home-hero-link" to="/products/perfect-fit-tee" tabIndex={-1} aria-hidden="true" />
+        <img
+          className="home-hero-img"
+          src="/media/hero-tee.webp"
+          alt="Model wearing the black Perfect Slim Tee"
+          fetchpriority="high"
+        />
+        <div className="home-hero-overlay" />
+        <div className="home-hero-content">
+          <h1 className="home-hero-title">
+            The perfect
             <br />
-            Sword
-          </span>
-        </Link>
+            slim tee
+          </h1>
+          <p className="home-hero-text">
+            Fitted through the chest and arms, relaxed through the midsection for everyday comfort.
+          </p>
+          <Link className="home-hero-btn" to="/products/perfect-fit-tee">
+            GET THE PERFECT TEE
+          </Link>
+        </div>
       </section>
 
-      {/* Categories */}
-      {categories?.length > 0 && (
-        <section className="cat-row" aria-label="Categories">
-          {categories.map((c, i) => {
-            const { Icon, tint } = categoryStyle(c, i);
-            return (
-              <Link key={c} to={`/shop/${c.toLowerCase()}`} className="cat-item">
-                <span className="cat-circle" style={{ background: tint }}>
-                  <Icon size={28} />
-                </span>
-                {c}
-              </Link>
-            );
-          })}
-          <Link to="/shop" className="cat-item">
-            <span className="cat-circle cat-circle-plain">
-              <GridIcon size={26} />
-            </span>
-            View All
-          </Link>
-        </section>
-      )}
-
-      {/* Top picks */}
-      <section className="panel">
-        <div className="panel-head">
-          <h2 className="panel-title">
-            Top Picks For You <SparkleIcon size={18} className="accent-icon" />
-          </h2>
-          <Link to="/shop" className="see-all">
-            See All <ArrowRight size={16} />
-          </Link>
-        </div>
-        {loading && <Loading />}
-        {error && <ErrorState error={error} />}
-        {products && (
-          <div className="rail-wrap">
-            <div className="rail" ref={rail}>
-              {products.map((p) => (
-                <ProductCard key={p._id} product={p} />
-              ))}
-            </div>
-            {products.length > 4 && (
-              <>
-                <button className="rail-btn rail-prev" onClick={() => scroll(-1)} aria-label="Previous">
-                  <ChevronLeft />
-                </button>
-                <button className="rail-btn rail-next" onClick={() => scroll(1)} aria-label="Next">
-                  <ChevronRight />
-                </button>
-              </>
-            )}
+      <section className="home-new" aria-labelledby="home-new-title" aria-busy={loading}>
+        <h2 className="home-new-title" id="home-new-title">
+          NEW ARRIVALS
+        </h2>
+        {!loading && products.length === 0 ? (
+          <p className="pc-message" role={error ? 'alert' : undefined}>
+            {error ? 'We could not load the products. Please refresh the page.' : 'New products are coming soon.'}
+          </p>
+        ) : (
+          <div className="pc-grid">
+            {loading
+              ? Array.from({ length: 8 }, (_, i) => <div className="pc-skeleton" key={i} />)
+              : products.map((p) => <ProductCard key={p._id} product={p} />)}
           </div>
         )}
       </section>
 
-      {/* Promo tiles */}
-      <section className="promos">
-        {promos.map((p) => (
-          <Link key={p.to} to={p.to} className="promo" style={{ background: p.tint }}>
-            <div className="promo-copy">
-              <span className="promo-eyebrow">{p.eyebrow}</span>
-              <h3>{p.title}</h3>
-              <span className="promo-cta">
-                Shop Now <ArrowRight size={14} />
-              </span>
-            </div>
-            {p.image && <img src={assetUrl(p.image)} alt="" loading="lazy" />}
-          </Link>
-        ))}
-      </section>
-
-      {/* Reviews */}
-      <section className="panel">
-        <div className="panel-head">
-          <h2 className="panel-title">
-            Loved By Our Customers <span className="heart">♥</span>
+      <section className="home-ed" ref={editorialRef}>
+        <div className="home-ed-img" />
+        <div className="home-ed-overlay" />
+        <div className="home-ed-content">
+          <h2 className="home-ed-title">
+            Built for the
+            <br />
+            physique you're
+            <br />
+            building<span>.</span>
           </h2>
-        </div>
-        <div className="reviews">
-          {REVIEWS.map((r) => (
-            <figure key={r.name} className="review">
-              <span className="avatar">{r.name[0]}</span>
-              <div>
-                <figcaption>{r.name}</figcaption>
-                <span className="stars">
-                  {[...Array(5)].map((_, i) => <StarIcon key={i} />)}
-                </span>
-                <blockquote>“{r.text}”</blockquote>
-              </div>
-            </figure>
-          ))}
+          <p className="home-ed-text">Premium essentials. Made to complement your physique.</p>
+          <div className="home-ed-actions">
+            <Link className="home-ed-btn home-ed-btn--primary" to="/collections/all">
+              SHOP NEW DROPS <Arrow />
+            </Link>
+            <Link className="home-ed-btn home-ed-btn--secondary" to="/products/perfect-fit-tee">
+              SHOP TEES <Arrow />
+            </Link>
+          </div>
         </div>
       </section>
-
-      <Newsletter />
-    </div>
+    </>
   );
 }

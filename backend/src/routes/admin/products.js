@@ -5,10 +5,11 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import multer from 'multer';
 import Product from '../../models/Product.js';
+import { searchRegex, text } from '../../lib/input.js';
 
 const router = Router();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const UPLOAD_DIR = path.join(__dirname, '..', '..', '..', 'public', 'images', 'products');
+const UPLOAD_DIR = process.env.UPLOAD_DIR || path.join(__dirname, '..', '..', '..', 'public', 'images', 'products');
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 const EXT = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp' };
@@ -22,10 +23,12 @@ const upload = multer({
     EXT[file.mimetype] ? cb(null, true) : cb(new multer.MulterError('LIMIT_UNEXPECTED_FILE', 'Only JPG, PNG or WebP images')),
 });
 
-// Only these fields can be written from the admin panel.
+// Only these fields can be written from the admin panel. Stock is set per size; the total is derived.
 const FIELDS = [
   'name', 'slug', 'tagline', 'description', 'category', 'price', 'compareAtPrice',
-  'images', 'highlights', 'details', 'stock', 'featured', 'active', 'sortOrder',
+  'collections', 'unitNote', 'color', 'packLabel', 'swatchImages', 'packOptions', 'modelNote',
+  'images', 'videos', 'sizes', 'preorder', 'sizeGuide', 'faqs', 'returnsFaqs',
+  'highlights', 'details', 'featured', 'active', 'sortOrder',
 ];
 const pick = (body = {}) => {
   const out = Object.fromEntries(FIELDS.filter((k) => k in body).map((k) => [k, body[k]]));
@@ -44,12 +47,14 @@ function sendSaveError(err, res) {
 // GET /api/admin/products?q=&category=&status=active|draft|low
 router.get('/', async (req, res) => {
   const filter = {};
-  if (req.query.category) filter.category = req.query.category;
+  const category = text(req.query.category);
+  const q = text(req.query.q);
+  if (category) filter.category = category;
   if (req.query.status === 'active') filter.active = true;
   if (req.query.status === 'draft') filter.active = false;
   if (req.query.status === 'low') filter.stock = { $lte: 5 };
-  if (req.query.q) {
-    const rx = new RegExp(req.query.q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+  if (q) {
+    const rx = searchRegex(q);
     filter.$or = [{ name: rx }, { slug: rx }, { category: rx }];
   }
   res.json(await Product.find(filter).sort({ sortOrder: 1, createdAt: -1 }));

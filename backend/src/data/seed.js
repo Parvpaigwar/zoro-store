@@ -1,12 +1,16 @@
 import 'dotenv/config';
 import { connectDB, disconnectDB } from '../config/db.js';
-import Product from '../models/Product.js';
+import Product, { totalStock } from '../models/Product.js';
 import products from './products.js';
 
-export async function seedProducts() {
-  // Upsert by slug so re-running never duplicates and never wipes orders.
+// Adds missing products. Existing ones keep their admin edits and stock unless force is set.
+export async function seedProducts({ force = false } = {}) {
   for (const p of products) {
-    await Product.replaceOne({ slug: p.slug }, p, { upsert: true }); // keeps _id, so carts stay valid
+    // Raw updates skip save hooks, so derive the total and validate here. It keeps _id, so carts stay valid.
+    const doc = { ...p, stock: totalStock(p.sizes) };
+    await new Product(doc).validate();
+    if (force) await Product.replaceOne({ slug: p.slug }, doc, { upsert: true });
+    else await Product.updateOne({ slug: p.slug }, { $setOnInsert: doc }, { upsert: true });
   }
   return products.length;
 }
@@ -19,7 +23,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     process.exit(1);
   }
   await connectDB();
-  const n = await seedProducts();
+  const n = await seedProducts({ force: process.argv.includes('--force') });
   console.log(`✓ Seeded ${n} products`);
   await disconnectDB();
 }

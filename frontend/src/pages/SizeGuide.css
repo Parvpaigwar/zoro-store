@@ -1,0 +1,22 @@
+.szg { max-width: 1100px; margin: 0 auto; padding: 50px 20px 70px; text-align: center; }
+.szg h1 { font-size: 30px; font-weight: 600; }
+.szg-lead { margin: 8px 0 20px; color: #666; }
+.szg-units { display: inline-flex; margin-bottom: 36px; border: 1px solid #d0d0d0; border-radius: 100px; }
+.szg-units button { min-height: 36px; padding: 0 20px; border-radius: 100px; color: #666; font-size: 11px; font-weight: 500; letter-spacing: .06em; }
+.szg-units button[aria-pressed='true'] { background: #000; color: #fff; }
+.szg-charts { display: grid; gap: 44px; }
+.szg-chart h2 { margin-bottom: 6px; font-size: 18px; font-weight: 600; }
+.szg-chart p { color: #666; font-size: 12px; }
+.szg table { width: 100%; margin: 16px 0 12px; border-collapse: separate; border-spacing: 0; overflow: hidden; border: 1px solid #d5d8d1; border-radius: 12px; font-variant-numeric: tabular-nums; }
+.szg th, .szg td { width: 50%; padding: 12px 18px; text-align: left; }
+.szg td { font-weight: 500; }
+.szg thead th { background: #fff; color: #666; font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.szg tbody th { font-size: 18px; font-weight: 500; }
+.szg tbody tr:nth-child(1) { background: #f5f4f2; }
+.szg tbody tr:nth-child(2) { background: #eaece8; }
+.szg tbody tr:nth-child(3) { background: #d4d9d5; }
+.szg tbody tr:nth-child(4) { background: #b0bab8; }
+.szg tbody tr:nth-child(5) { background: #8fa1a5; }
+.szg-help { margin-top: 40px; }
+.szg-help a { text-decoration: underline; }
+@media (min-width: 900px) { .szg-charts { grid-template-columns: repeat(3, 1fr); gap: 32px; } }

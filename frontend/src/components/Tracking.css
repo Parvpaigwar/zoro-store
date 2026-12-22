@@ -1,0 +1,12 @@
+.trk { margin: 0 0 24px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; text-align: left; }
+.trk-head h2 { font-size: 18px; font-weight: 600; text-transform: capitalize; }
+.trk-head p { margin-top: 4px; color: #666; font-size: 13px; }
+.trk-events { margin: 18px 0 0; padding: 0; list-style: none; max-height: 360px; overflow-y: auto; }
+.trk-events li { position: relative; padding: 0 0 18px 22px; border-left: 1px solid #ccc; margin-left: 5px; }
+.trk-events li:last-child { border-color: transparent; padding-bottom: 0; }
+.trk-events li::before { content: ''; position: absolute; left: -5px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: #bbb; }
+.trk-events li:first-child::before { background: #000; }
+.trk-events b { display: block; font-size: 13px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.trk-events span, .trk-none { color: #666; font-size: 12px; }
+.trk-none { margin-top: 14px; }
+.trk-link { display: inline-block; margin-top: 16px; font-size: 13px; text-decoration: underline; }

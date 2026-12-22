@@ -1,8 +1,11 @@
 const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
-export const STORE_URL = (import.meta.env.VITE_STORE_URL || 'http://localhost:5173').replace(/\/$/, '');
+export const STORE_URL = (import.meta.env.VITE_STORE_URL || (import.meta.env.DEV ? 'http://localhost:5173' : window.location.origin)).replace(/\/$/, '');
 const TOKEN_KEY = 'zoro-admin-token';
 
-export const assetUrl = (p) => (!p || /^https?:/.test(p) ? p : `${API_BASE}${p}`);
+export const assetUrl = (p) => {
+  if (!p || /^https?:/.test(p)) return p;
+  return `${/^\/(media|videos)\//.test(p) ? STORE_URL : API_BASE}${p}`; // the storefront serves /media and /videos
+};
 
 export const token = {
   get: () => {
@@ -62,6 +65,21 @@ export const api = {
   setOrderStatus: (orderNumber, status) =>
     request(`/orders/${encodeURIComponent(orderNumber)}`, { method: 'PATCH', body: { status } }),
 
+  shipOrder: (orderNumber, parcel) => request(`/orders/${encodeURIComponent(orderNumber)}/ship`, { method: 'POST', body: parcel }),
+  orderLabel: (orderNumber) => request(`/orders/${encodeURIComponent(orderNumber)}/label`, { method: 'POST', body: {} }),
+  trackOrder: (orderNumber) => request(`/orders/${encodeURIComponent(orderNumber)}/track`, { method: 'POST', body: {} }),
+  refundOrder: (orderNumber) => request(`/orders/${encodeURIComponent(orderNumber)}/refund`, { method: 'POST', body: {} }),
+
+  alerts: () => request('/alerts'),
+  deleteAlert: (id) => request(`/alerts/${id}`, { method: 'DELETE' }),
+
+  reviews: (status) => request(`/reviews${qs({ status })}`).then((d) => d.reviews ?? d),
+  setReviewStatus: (id, status) => request(`/reviews/${id}`, { method: 'PATCH', body: { status } }),
+  deleteReview: (id) => request(`/reviews/${id}`, { method: 'DELETE' }),
+
+  returns: () => request('/returns').then((d) => d.returns ?? d),
+  setReturnStatus: (id, status) => request(`/returns/${id}`, { method: 'PATCH', body: { status } }),
+
   admins: () => request('/admins'),
   createAdmin: (body) => request('/admins', { method: 'POST', body }),
   updateAdmin: (id, body) => request(`/admins/${id}`, { method: 'PATCH', body }),
@@ -74,4 +92,12 @@ export const formatDate = (d) =>
 export const slugify = (s) =>
   s.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
-export const ORDER_STATUSES = ['placed', 'confirmed', 'shipped', 'delivered', 'cancelled'];
+export const COLLECTIONS = {
+  essentials: 'Essentials',
+  'limited-drop': 'Limited drop',
+  tanks: 'Tanks',
+  tshirts: 'T-shirts',
+};
+export const REVIEW_STATUSES = ['pending', 'approved', 'rejected'];
+export const RETURN_STATUSES = ['requested', 'approved', 'rejected', 'completed'];
+export const ORDER_STATUSES = ['payment_pending', 'placed', 'confirmed', 'shipped', 'delivered', 'returned', 'cancelled'];

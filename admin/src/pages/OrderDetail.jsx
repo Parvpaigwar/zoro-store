@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import CourierCard from '../components/CourierCard.jsx';
 import { Link, useParams } from 'react-router-dom';
 import { ConfirmButton, ErrorNote, Loading, PageHead, StatusBadge, Toast } from '../components/ui.jsx';
 import { api, assetUrl, formatDate, formatPrice } from '../lib/api.js';
 import useFetch from '../lib/useFetch.js';
 
-const ACTION_LABEL = { confirmed: 'Confirm order', shipped: 'Mark as shipped', delivered: 'Mark as delivered' };
+const ACTION_LABEL = { confirmed: 'Confirm order', shipped: 'Mark as shipped', delivered: 'Mark as delivered', returned: 'Came back undelivered' };
+const PAYMENT = { pending: 'not paid yet', paid: 'paid', refund_due: 'refund due', refunding: 'refund in progress, check Razorpay', refunded: 'refunded' };
 
 export default function OrderDetail() {
   const { orderNumber } = useParams();
@@ -19,12 +21,12 @@ export default function OrderDetail() {
   const { order, nextStatuses } = data;
   const a = order.shippingAddress;
 
-  const move = async (status) => {
+  const run = async (action, message) => {
     setBusy(true);
     setActionError(null);
     try {
-      setData(await api.setOrderStatus(order.orderNumber, status));
-      setToast(`Order ${status}`);
+      setData(await action());
+      setToast(message);
     } catch (err) {
       setActionError(err);
     } finally {
@@ -32,6 +34,7 @@ export default function OrderDetail() {
     }
   };
 
+  const move = (status) => run(() => api.setOrderStatus(order.orderNumber, status), `Order ${status}`);
   const forward = nextStatuses.filter((s) => s !== 'cancelled');
 
   return (
@@ -49,17 +52,18 @@ export default function OrderDetail() {
             <table className="table">
               <tbody>
                 {order.items.map((i) => (
-                  <tr key={i.slug}>
+                  <tr key={`${i.slug}-${i.size || ''}`}>
                     <td className="prod-cell">
                       <img src={assetUrl(i.image)} alt="" />
-                      <span><strong>{i.name}</strong><span className="muted small block">{formatPrice(i.price)} × {i.quantity}</span></span>
+                      <span><strong>{i.name}</strong>{i.size && <span className="small block">Size {i.size}</span>}<span className="muted small block">{formatPrice(i.price)} × {i.quantity}</span></span>
                     </td>
                     <td className="num">{formatPrice(i.price * i.quantity)}</td>
                   </tr>
                 ))}
                 <tr><td className="muted">Subtotal</td><td className="num">{formatPrice(order.subtotal)}</td></tr>
-                <tr><td className="muted">Shipping</td><td className="num">{order.shipping ? formatPrice(order.shipping) : 'Free'}</td></tr>
-                <tr className="row-total"><td>Total · Cash on delivery</td><td className="num">{formatPrice(order.total)}</td></tr>
+                <tr><td className="muted">Delivery</td><td className="num">Included</td></tr>
+                {order.codFee > 0 && <tr><td className="muted">Cash on delivery charge</td><td className="num">{formatPrice(order.codFee)}</td></tr>}
+                <tr className="row-total"><td>Total · {order.paymentMethod === 'cod' ? 'Cash on delivery' : 'Prepaid'} · {PAYMENT[order.payment?.status]}</td><td className="num">{formatPrice(order.total)}</td></tr>
               </tbody>
             </table>
           </section>
@@ -86,6 +90,18 @@ export default function OrderDetail() {
               </div>
             )}
           </section>
+
+          {order.payment?.status === 'refund_due' && (
+            <section className="card pad">
+              <h2>Refund</h2>
+              <p className="muted small">This order was closed after the customer paid {formatPrice(order.total)} online.</p>
+              <ConfirmButton className="btn btn-primary btn-block" confirmLabel={`Yes, refund ${formatPrice(order.total)}`} disabled={busy} onConfirm={() => run(() => api.refundOrder(order.orderNumber), 'Refund sent')}>
+                Refund through Razorpay
+              </ConfirmButton>
+            </section>
+          )}
+
+          <CourierCard key={order.orderNumber} data={data} busy={busy} run={run} />
 
           <section className="card pad">
             <h2>Customer</h2>

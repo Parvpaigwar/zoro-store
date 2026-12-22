@@ -1,0 +1,40 @@
+.pc-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+.pc-grid > * { flex: 0 0 calc((100% - 90px) / 4); min-width: 0; }
+.pc-skeleton { aspect-ratio: 2 / 3; margin-bottom: 65px; background: var(--tile); animation: pc-pulse 1.4s ease-in-out infinite alternate; }
+@keyframes pc-pulse { to { opacity: .5; } }
+.pc-message { padding: 40px 15px 80px; text-align: center; color: #6b6b6b; }
+.pc-message a { color: #000; text-decoration: underline; }
+
+.pc-tile { position: relative; display: block; aspect-ratio: 2 / 3; overflow: hidden; background: var(--tile); }
+.pc-tile::before { content: ''; position: absolute; inset: 0; z-index: 1; background: rgba(0, 0, 0, .2); opacity: 0; transition: opacity .5s; }
+.pc-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pc-img--hover { opacity: 0; transition: opacity .5s; }
+.pc-badge { position: absolute; z-index: 3; top: 15px; left: 15px; min-width: 47px; padding: 0 5px; background: #6b6b6b; color: #fff; font-size: 12px; line-height: 23px; text-align: center; box-shadow: 1px 1px 1px rgba(0, 0, 0, .1); }
+.pc-badge--preorder { background: #0774d7; }
+.pc-sizes { position: absolute; z-index: 3; left: 10px; right: 10px; bottom: 5px; padding: 0 10px; overflow: hidden; color: #fff; line-height: 24px; text-align: center; text-overflow: ellipsis; white-space: nowrap; text-shadow: -1px -1px 1px rgba(255, 255, 255, .1), 1px 1px 1px rgba(0, 0, 0, .15); opacity: 0; transform: translateY(-100%); transition: .4s; }
+.pc-sizes > span:not(:last-child)::after { content: ','; display: inline-block; margin-right: 4px; }
+.pc-size--out { text-decoration: line-through; opacity: .6; }
+
+.pc-name { margin: 18px 0 5px; font-size: 14px; line-height: 18px; }
+.pc-price { color: #6b6b6b; font-size: 14px; line-height: 23.8px; }
+.pc-price del { margin-right: 5px; font-size: .85em; }
+
+@media (hover: hover) and (min-width: 1025px) {
+  .pc-card:hover .pc-tile::before, .pc-card:hover .pc-img--hover { opacity: 1; }
+  .pc-card:hover .pc-sizes { opacity: 1; transform: none; }
+  .pc-name a:hover { color: #ff8421; }
+}
+@media (max-width: 1024px) {
+  .pc-grid > * { flex-basis: calc((100% - 60px) / 3); }
+  .pc-badge { top: 10px; left: 10px; }
+}
+@media (max-width: 767px) {
+  .pc-grid { gap: 0 3px; padding: 0 14px; }
+  .pc-grid > * { flex-basis: calc((100% - 3px) / 2); }
+  .pc-skeleton { margin-bottom: 70px; }
+  .pc-sizes { display: none; }
+  .pc-tile::after { content: '+'; position: absolute; z-index: 2; top: 90%; left: 90%; width: 30px; height: 30px; transform: translate(-50%, -50%); color: #000; font-size: 24px; font-weight: 300; line-height: 30px; text-align: center; }
+  .pc-card { padding-bottom: 26.5px; }
+  .pc-name { margin: 10px 0 0 5px; font-size: 10px; letter-spacing: .3px; line-height: 19px; text-transform: uppercase; }
+  .pc-price { margin: -1px 0 1px 5px; color: #353535; font-size: 9px; letter-spacing: .3px; line-height: 15.3px; }
+}

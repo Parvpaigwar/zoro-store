@@ -1,0 +1,10 @@
+.ctc { max-width: 750px; margin: 80px auto; padding: 50px 30px; text-align: center; }
+.ctc h1 { margin-bottom: 15px; font-size: 30px; font-weight: 600; }
+.ctc > p { margin-bottom: 18px; color: #666; font-size: 15px; line-height: 1.7; }
+.ctc-btn { display: inline-block; margin-top: 10px; padding: 12px 24px; border: 1px solid #000; border-radius: 999px; font-weight: 500; transition: background .25s, color .25s; }
+.ctc-btn:hover { background: #000; color: #fff; }
+.ctc-note { margin-top: 25px; color: #707070; font-size: 13px; line-height: 1.8; }
+.ctc-note a:hover, .ctc-home a:hover { color: #000; text-decoration: underline; }
+.ctc-home { margin-top: 35px; padding-top: 25px; border-top: 1px solid #eee; }
+.ctc-home a { color: #666; font-size: 13px; font-weight: 500; letter-spacing: .3px; }
+@media (max-width: 767px) { .ctc { margin: 40px auto; padding: 40px 20px; } }

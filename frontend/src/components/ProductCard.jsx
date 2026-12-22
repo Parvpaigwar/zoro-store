@@ -1,42 +1,39 @@
 import { Link } from 'react-router-dom';
-import { useCart } from '../context/CartContext.jsx';
 import { assetUrl, formatPrice } from '../lib/api.js';
-import { CartIcon } from './Icons.jsx';
+import './ProductCard.css';
 
 export default function ProductCard({ product }) {
-  const { add } = useCart();
-  const [first, second] = product.images;
-  const onSale = product.compareAtPrice > product.price;
-  const off = onSale ? Math.round((1 - product.price / product.compareAtPrice) * 100) : 0;
+  const to = `/products/${product.slug}`;
+  const [main, hover] = product.images || [];
+  const soldOut = !product.inStock;
+  const badge = soldOut ? 'Sold Out' : product.preorder ? 'Pre-Order' : '';
 
   return (
-    <article className="card">
-      <Link to={`/products/${product.slug}`} className="card-media">
-        <img src={assetUrl(first)} alt={product.name} loading="lazy" />
-        {second && <img src={assetUrl(second)} alt="" className="card-media-alt" loading="lazy" />}
-        {!product.inStock && <span className="badge badge-muted">Sold out</span>}
-        {product.inStock && onSale && <span className="badge">-{off}%</span>}
-      </Link>
-      <div className="card-body">
-        <span className="card-cat">{product.category}</span>
-        <Link to={`/products/${product.slug}`} className="card-name">
-          {product.name}
-        </Link>
-        <div className="card-foot">
-          <span className="card-price">
-            {formatPrice(product.price)}
-            {onSale && <s>{formatPrice(product.compareAtPrice)}</s>}
+    <article className="pc-card">
+      <Link className="pc-tile" to={to} tabIndex={-1} aria-hidden="true">
+        {main && <img className="pc-img" src={assetUrl(main)} alt="" loading="lazy" />}
+        {hover && <img className="pc-img pc-img--hover" src={assetUrl(hover)} alt="" loading="lazy" />}
+        {badge && <span className={`pc-badge${soldOut ? '' : ' pc-badge--preorder'}`}>{badge}</span>}
+        {product.sizes?.length > 0 && (
+          <span className="pc-sizes">
+            {product.sizes.map((s) => (
+              <span key={s.size} className={s.stock > 0 ? undefined : 'pc-size--out'}>
+                {s.size}
+              </span>
+            ))}
           </span>
-          <button
-            className="card-add"
-            onClick={() => add(product)}
-            disabled={!product.inStock}
-            aria-label={`Add ${product.name} to cart`}
-          >
-            <CartIcon size={17} />
-          </button>
-        </div>
-      </div>
+        )}
+      </Link>
+      <h3 className="pc-name">
+        <Link to={to}>
+          {product.name}
+          {soldOut && <span className="sr-only"> (sold out)</span>}
+        </Link>
+      </h3>
+      <p className="pc-price">
+        {product.compareAtPrice > product.price && <del>{formatPrice(product.compareAtPrice)}</del>}
+        {formatPrice(product.price)}
+      </p>
     </article>
   );
 }

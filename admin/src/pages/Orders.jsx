@@ -28,7 +28,7 @@ export default function Orders() {
         <div className="tabs">
           <button className={!status ? 'is-active' : ''} onClick={() => update({ status: '', page: '' })}>All</button>
           {ORDER_STATUSES.map((s) => (
-            <button key={s} className={status === s ? 'is-active' : ''} onClick={() => update({ status: s, page: '' })}>{s}</button>
+            <button key={s} className={status === s ? 'is-active' : ''} onClick={() => update({ status: s, page: '' })}>{s.replace('_', ' ')}</button>
           ))}
         </div>
       </div>
@@ -49,7 +49,13 @@ export default function Orders() {
                   <tr key={o.orderNumber}>
                     <td><Link to={`/orders/${o.orderNumber}`} className="mono">{o.orderNumber}</Link><div className="muted small">{formatDate(o.createdAt)}</div></td>
                     <td>{o.customer.name}<div className="muted small">{o.customer.phone}</div></td>
-                    <td className="hide-sm">{o.items.reduce((n, i) => n + i.quantity, 0)}</td>
+                    <td className="hide-sm">
+                      {o.items.map((i) => (
+                        <div key={`${i.slug}-${i.size || ''}`} className="small">
+                          {i.quantity} × {i.name}{i.size ? ` (${i.size})` : ''}
+                        </div>
+                      ))}
+                    </td>
                     <td><StatusBadge status={o.status} /></td>
                     <td className="num">{formatPrice(o.total)}</td>
                   </tr>

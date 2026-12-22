@@ -22,6 +22,9 @@ export default function Layout() {
           <NavLink to="/" end>Dashboard</NavLink>
           <NavLink to="/orders">Orders</NavLink>
           <NavLink to="/products">Products</NavLink>
+          <NavLink to="/reviews">Reviews</NavLink>
+          <NavLink to="/returns">Returns</NavLink>
+          <NavLink to="/alerts">Stock alerts</NavLink>
           {isSuper && <NavLink to="/admins">Team</NavLink>}
           <NavLink to="/account">Account</NavLink>
         </nav>

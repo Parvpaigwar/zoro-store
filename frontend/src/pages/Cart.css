@@ -1,0 +1,37 @@
+.cart-page { max-width: 1200px; margin: 0 auto; padding: 24px 15px 60px; }
+.cart-heading { margin-bottom: 10px; font-size: 20px; text-transform: uppercase; }
+.cart-items { margin: 0; padding: 0; list-style: none; }
+.cart-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px; padding: 20px 0; border-bottom: 1px solid #e6e6e6; }
+.cart-row--head, .cart-price { display: none; }
+.cart-product { display: flex; grid-column: 1 / -1; gap: 20px; font-size: 12px; }
+.cart-img { flex: none; width: 100px; background: var(--tile); }
+.cart-name { display: block; margin-bottom: 5px; font-weight: 600; line-height: 20px; }
+.cart-remove { margin-top: 8px; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; }
+.cart-qty .cd-qty { width: 140px; height: 38px; }
+.cart-qty .cd-qty span { font-weight: 400; }
+.cart-stock { margin-top: 5px; color: var(--muted); font-size: 11px; }
+.cart-total { font-weight: 500; }
+
+.cart-foot { max-width: 400px; margin: 25px 0 0 auto; }
+.cart-note { padding: 11px 16px; border-radius: 8px; background: #f5f5f5; font-size: 12px; line-height: 1.45; }
+.cart-subtotal { display: flex; justify-content: space-between; padding: 16px 0; font-size: 16px; }
+.cart-subtotal span { text-transform: uppercase; }
+.cart-subtotal strong { font-weight: 500; }
+.cart-checkout { display: flex; align-items: center; justify-content: center; height: 45px; background: #000; color: #fff; font-size: 16px; font-weight: 500; text-transform: uppercase; }
+.cart-continue { display: block; margin-top: 14px; font-size: 13px; text-align: center; text-decoration: underline; text-underline-offset: 3px; }
+
+.cart-empty { max-width: 640px; margin: 0 auto; padding: 115px 15px 90px; text-align: center; }
+.cart-empty svg { width: 66px; margin: 0 auto 32px; }
+.cart-empty h1 { margin-bottom: 26px; font-size: 50px; text-transform: uppercase; }
+.cart-empty p { font-size: 14px; line-height: 24px; }
+.cart-empty .cart-shop { width: auto; margin-top: 28px; }
+
+@media (min-width: 768px) {
+  .cart-page { padding-top: 44px; }
+  .cart-row { grid-template-columns: minmax(0, 1fr) 140px 180px 140px; text-align: center; }
+  .cart-row--head { display: grid; padding: 10px 0; font-size: 12px; font-weight: 500; text-transform: uppercase; }
+  .cart-row--head span:first-child { text-align: left; }
+  .cart-product { grid-column: auto; text-align: left; align-items: center; }
+  .cart-price { display: block; }
+  .cart-qty .cd-qty { margin: 0 auto; }
+}

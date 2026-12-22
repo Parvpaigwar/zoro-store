@@ -3,15 +3,16 @@ import Order from '../../models/Order.js';
 import Product from '../../models/Product.js';
 
 const router = Router();
+const NOT_SOLD = ['payment_pending', 'cancelled', 'returned'];
 
 // GET /api/admin/stats
 router.get('/', async (_req, res) => {
   const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
   const [revenue, byStatus, last30, products, lowStock, recent] = await Promise.all([
-    Order.aggregate([{ $match: { status: { $ne: 'cancelled' } } }, { $group: { _id: null, total: { $sum: '$total' }, count: { $sum: 1 } } }]),
+    Order.aggregate([{ $match: { status: { $nin: NOT_SOLD } } }, { $group: { _id: null, total: { $sum: '$total' }, count: { $sum: 1 } } }]),
     Order.aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]),
     Order.aggregate([
-      { $match: { createdAt: { $gte: since }, status: { $ne: 'cancelled' } } },
+      { $match: { createdAt: { $gte: since }, status: { $nin: NOT_SOLD } } },
       { $group: { _id: null, total: { $sum: '$total' }, count: { $sum: 1 } } },
     ]),
     Product.countDocuments(),

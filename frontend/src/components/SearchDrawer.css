@@ -1,0 +1,30 @@
+.sd-panel .cd-head { padding: 4px 13px 5px; }
+.sd-form { flex: none; padding: 34px 20px 5px; }
+.sd-input { display: block; width: 100%; padding: 0; border: 0; border-bottom: 1px solid #6d6d6d; border-radius: 0; outline: 0; background: none; font-size: 16px; line-height: 30px; appearance: none; }
+.sd-input:focus, .sd-input:focus-visible { border-color: #000; outline: 0; }
+.sd-input::-webkit-search-cancel-button { display: none; }
+.sd-body { padding: 15px 20px 20px; }
+.sd-message { min-height: 20px; margin-bottom: 15px; font-size: 13px; line-height: 20px; }
+.sd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 6px; margin: 0; padding: 0; list-style: none; }
+.sd-item { display: block; }
+.sd-img { display: block; aspect-ratio: 270 / 345; background: var(--tile); }
+.sd-img img { width: 100%; height: 100%; object-fit: cover; }
+.sd-name, .sd-price { display: block; line-height: 1.25; }
+.sd-name { margin: 12px 0 5px; font-size: 11px; }
+.sd-price { color: var(--muted); font-size: 10px; }
+.sd-skeleton { animation: sd-pulse .45s linear infinite alternate; }
+.sd-skeleton .sd-img { background: #e1e3e4; }
+@keyframes sd-pulse { from { opacity: .45; } to { opacity: .9; } }
+.sd-all { display: flex; align-items: center; gap: 7px; flex: none; padding: 14px 20px; border-top: 1px solid #eee; box-shadow: 0 0 10px rgba(230, 230, 230, .7); font-size: 14px; font-weight: 600; }
+.sd-all svg { width: 14px; transition: transform .2s; }
+@media (hover: hover) { .sd-all:hover svg { transform: translateX(4px); } }
+
+@media (min-width: 768px) {
+  .sd-panel { width: 555px; }
+  .sd-panel .cd-head { padding: 7px 20px 5px; }
+  .sd-form { padding: 0 20px; }
+  .sd-input { border-bottom: 2px solid #e6e6e6; font-size: 24px; line-height: 44px; }
+  .sd-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 25px 15px; }
+  .sd-name { font-size: 13px; }
+  .sd-price { font-size: 13px; }
+}

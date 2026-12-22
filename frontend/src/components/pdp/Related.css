@@ -1,0 +1,12 @@
+.pdpr { max-width: 1200px; margin: 0 auto; padding: 60px 15px; }
+.pdpr h2 { margin-bottom: 50px; font-size: 14px; font-weight: 600; letter-spacing: 1px; }
+.pdpr-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; }
+.pdpr-grid > * { flex: 0 0 calc((100% - 150px) / 6); min-width: 0; }
+.pdpr .pc-tile { aspect-ratio: 170 / 217; }
+@media (max-width: 1024px) { .pdpr-grid > * { flex-basis: calc((100% - 60px) / 3); } }
+@media (max-width: 767px) {
+  .pdpr { padding: 30px 15px; }
+  .pdpr h2 { margin-bottom: 20px; font-size: 13px; letter-spacing: 0; text-transform: uppercase; }
+  .pdpr-grid { gap: 20px 3px; }
+  .pdpr-grid > * { flex-basis: calc((100% - 3px) / 2); }
+}

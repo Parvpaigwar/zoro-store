@@ -1,128 +1,154 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { site } from '../config/site.js';
 import { useCart } from '../context/CartContext.jsx';
-import { FREE_SHIPPING_THRESHOLD, api, formatPrice } from '../lib/api.js';
-import { categoryStyle } from '../lib/categories.js';
-import useFetch from '../lib/useFetch.js';
-import { CartIcon, CashIcon, ChevronDown, CloseIcon, MenuIcon, ReturnIcon, SearchIcon, TruckIcon } from './Icons.jsx';
+import { useOverlay } from '../lib/useOverlay.js';
+import Logo from './Logo.jsx';
+import './Header.css';
 
-export default function Header() {
-  const { count, setOpen } = useCart();
-  const { data: categories } = useFetch(() => api.categories(), []);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [catsOpen, setCatsOpen] = useState(false);
-  const { pathname } = useLocation();
-  const [params] = useSearchParams();
-  const [query, setQuery] = useState(params.get('q') || '');
-  const navigate = useNavigate();
-  const catsRef = useRef(null);
+const menuLinks = [
+  ...site.nav,
+  { label: 'LOOKBOOK', to: '/pages/lookbook' },
+  { label: 'SIZE GUIDE', to: '/pages/size-guide' },
+  { label: 'RETURNS & EXCHANGES', to: '/pages/returns' },
+  { label: 'CONTACT', to: '/pages/contact-us' },
+];
 
-  useEffect(() => {
-    setMenuOpen(false);
-    setCatsOpen(false);
-  }, [pathname]);
+function MobileMenu({ open, onClose }) {
+  const panel = useRef(null);
+  const closeButton = useRef(null);
+  useOverlay(open, onClose);
 
   useEffect(() => {
-    if (!catsOpen) return;
-    const close = (e) => !catsRef.current?.contains(e.target) && setCatsOpen(false);
-    document.addEventListener('mousedown', close);
-    return () => document.removeEventListener('mousedown', close);
-  }, [catsOpen]);
+    if (!open) return;
+    const opener = document.activeElement;
+    closeButton.current.focus({ preventScroll: true });
+    return () => opener?.focus?.({ preventScroll: true });
+  }, [open]);
 
-  const submit = (e) => {
-    e.preventDefault();
-    const q = query.trim();
-    navigate(q ? `/shop?q=${encodeURIComponent(q)}` : '/shop');
+  // Close when the desktop navigation takes over.
+  useEffect(() => {
+    if (!open) return;
+    const desktop = window.matchMedia('(min-width: 1025px)');
+    desktop.addEventListener('change', onClose);
+    return () => desktop.removeEventListener('change', onClose);
+  }, [open, onClose]);
+
+  const trapFocus = (e) => {
+    if (e.key !== 'Tab') return;
+    const items = panel.current.querySelectorAll('a, button');
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
   };
 
-  const nav = [
-    { to: '/', label: 'Home', end: true },
-    { to: '/shop', label: 'Shop', end: true },
-    ...(categories || []).map((c) => ({ to: `/shop/${c.toLowerCase()}`, label: c })),
-    { to: '/about', label: 'Our Story' },
-  ];
+  return (
+    <div
+      ref={panel}
+      id="mobile-menu"
+      className={`hdr-menu ${open ? 'is-open' : ''}`}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Menu"
+      onKeyDown={trapFocus}
+    >
+      <div className="hdr-menu-top">
+        <span>MENU</span>
+        <button ref={closeButton} type="button" onClick={onClose}>CLOSE</button>
+      </div>
+      <nav aria-label="Mobile">
+        {menuLinks.map(({ label, to, badge }) => (
+          <Link key={label} to={to} className="hdr-menu-link" onClick={onClose}>
+            {label}
+            {badge && <span className="hdr-menu-badge">{badge}</span>}
+          </Link>
+        ))}
+      </nav>
+      {site.whatsapp && (
+        <p className="hdr-menu-help">
+          CAN WE HELP YOU?
+          <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer">
+            WhatsApp Support: +{site.whatsapp}
+          </a>
+        </p>
+      )}
+    </div>
+  );
+}
+
+export default function Header() {
+  const { pathname } = useLocation();
+  const { count, setOpen, setSearchOpen } = useCart();
+  const header = useRef(null);
+  const [stuck, setStuck] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setStuck(window.scrollY > 0 && header.current.getBoundingClientRect().top <= 0);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const classes = ['hdr', pathname === '/' && 'hdr--home', stuck && 'is-stuck'].filter(Boolean).join(' ');
 
   return (
-    <header className="header">
-      <div className="topbar">
-        <span><TruckIcon size={15} /> Free Shipping on Orders Over {formatPrice(FREE_SHIPPING_THRESHOLD)}</span>
-        <span className="hide-mobile"><ReturnIcon size={15} /> 7-Day Easy Returns</span>
-        <span className="hide-mobile"><CashIcon size={15} /> Cash on Delivery</span>
-      </div>
+    <>
+      <header ref={header} className={classes}>
+        <div className="hdr-bar">
+          <Link to="/" className="hdr-logo" aria-label={`${site.name} home`}>
+            <Logo />
+          </Link>
 
-      <div className="header-main container">
-        <button className="icon-btn nav-toggle" onClick={() => setMenuOpen((o) => !o)} aria-label="Menu" aria-expanded={menuOpen}>
-          {menuOpen ? <CloseIcon /> : <MenuIcon />}
-        </button>
+          <nav className="hdr-nav" aria-label="Main">
+            {site.nav.map(({ label, to, badge }) => (
+              <Link key={label} to={to}>
+                {label}
+                {badge && <span className="hdr-badge">{badge}</span>}
+              </Link>
+            ))}
+          </nav>
 
-        <Link to="/" className="logo" aria-label="ZORO home">
-          <span className="logo-mark">Z</span>
-          <span className="logo-text">
-            ZORO
-            <small>Unique Objects</small>
-          </span>
-        </Link>
-
-        <form className="search" onSubmit={submit} role="search">
-          <input
-            type="search"
-            placeholder="Search products and categories…"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            aria-label="Search products"
-          />
-          <button type="submit" aria-label="Search">
-            <SearchIcon size={18} />
-          </button>
-        </form>
-
-        <button className="header-action" onClick={() => setOpen(true)} aria-label={`Cart, ${count} items`}>
-          <span className="header-action-icon">
-            <CartIcon size={22} />
-            {count > 0 && <span className="count-badge">{count}</span>}
-          </span>
-          <span className="hide-mobile">Cart</span>
-        </button>
-      </div>
-
-      <div className="header-nav container hide-mobile">
-        <div className="cats" ref={catsRef}>
-          <button className="cats-btn" onClick={() => setCatsOpen((o) => !o)} aria-expanded={catsOpen}>
-            <MenuIcon size={18} /> All Categories <ChevronDown size={16} />
-          </button>
-          {catsOpen && (
-            <div className="cats-menu">
-              {(categories || []).map((c, i) => {
-                const { Icon, tint } = categoryStyle(c, i);
-                return (
-                  <Link key={c} to={`/shop/${c.toLowerCase()}`}>
-                    <span className="cats-icon" style={{ background: tint }}><Icon size={16} /></span>
-                    {c}
-                  </Link>
-                );
-              })}
-              <Link to="/shop" className="cats-all">View everything</Link>
-            </div>
-          )}
+          <div className="hdr-actions">
+            <button type="button" className="hdr-action" aria-haspopup="dialog" onClick={() => setSearchOpen(true)}>
+              <svg className="hdr-search-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
+                <circle cx="7.5" cy="7.5" r="6.5" />
+                <path d="m12.3 12.3 5 5" strokeLinecap="round" />
+              </svg>
+              Search
+            </button>
+            <button
+              type="button"
+              className="hdr-action"
+              aria-haspopup="dialog"
+              aria-label={`Cart, ${count} ${count === 1 ? 'item' : 'items'}`}
+              onClick={() => setOpen(true)}
+            >
+              Cart <span className="hdr-count">{count}</span>
+            </button>
+            <button
+              type="button"
+              className="hdr-burger"
+              aria-label="Open menu"
+              aria-haspopup="dialog"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setMenuOpen(true)}
+            >
+              <svg viewBox="0 0 14 8" stroke="currentColor" aria-hidden="true">
+                <path d="M0 .5h14M0 4h14M0 7.5h14" />
+              </svg>
+            </button>
+          </div>
         </div>
-        <nav className="nav" aria-label="Primary">
-          {nav.map((n) => (
-            <NavLink key={n.to} to={n.to} end={n.end} className="nav-link">
-              {n.label}
-            </NavLink>
-          ))}
-        </nav>
-      </div>
-
-      {menuOpen && (
-        <nav className="mobile-menu">
-          {nav.map((n) => (
-            <NavLink key={n.to} to={n.to} end={n.end}>
-              {n.label}
-            </NavLink>
-          ))}
-        </nav>
-      )}
-    </header>
+      </header>
+      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
+    </>
   );
 }

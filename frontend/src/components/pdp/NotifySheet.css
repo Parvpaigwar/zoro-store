@@ -1,0 +1,6 @@
+.pdpn { max-width: 480px; margin: 0 auto; color: #333; }
+.pdpn label { display: block; margin: 20px 0 6px; font-size: 12px; font-weight: 400; }
+.pdpn input { width: 100%; height: 46px; margin-bottom: 12px; padding: 0 14px; border: 1px solid #ccc; border-radius: 0; font-size: 16px; }
+.pdpn-status { margin-top: 14px; font-weight: 400; }
+.pdpn-status--error { color: #b00020; }
+.pdpn-status--done { color: #14803c; }

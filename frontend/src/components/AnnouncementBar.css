@@ -1,0 +1,12 @@
+.ann-bar { position: relative; display: flex; height: 30px; background: #f1f1f1; color: #000; font-size: 10px; }
+.ann-track { position: relative; flex: 1; overflow: hidden; }
+.ann-item { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; letter-spacing: .4px; white-space: nowrap; transform: translateX(100%); }
+.ann-item.is-current { transform: none; transition: transform .6s ease; }
+.ann-item.is-previous { transform: translateX(-100%); transition: transform .6s ease; }
+.ann-close { padding: 0 12px; color: #4b4b4b; }
+@media (prefers-reduced-motion: reduce) { .ann-item.is-current, .ann-item.is-previous { transition: none; } }
+@media (min-width: 768px) {
+  .ann-bar { height: 27px; padding: 0 15px 0 48px; }
+  .ann-close { padding: 0 0 0 10px; }
+  .ann-close:hover { opacity: .7; }
+}

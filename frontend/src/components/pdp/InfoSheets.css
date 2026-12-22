@@ -1,0 +1,16 @@
+.pdpi { margin-top: 20px; border-top: 1px solid #e5e5e5; }
+.pdpi-row { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 47px; border-bottom: 1px solid #e5e5e5; font-size: 13px; font-weight: 600; letter-spacing: .6px; text-align: left; text-transform: uppercase; }
+.pdpi-row span { font-size: 20px; font-weight: 300; line-height: 1; }
+.pdpi-content { color: #333; font-size: 13px; line-height: 1.6; }
+.pdpi-para { margin-bottom: 20px; }
+.pdpi-para > span, .pdpi-para > strong { display: block; }
+.pdpi-para strong { font-weight: 600; }
+.pdpi-faqs { margin: 0; }
+.pdpi-faqs > div { margin-bottom: 12px; }
+.pdpi-faqs dt { font-weight: 600; }
+.pdpi-faqs dd { margin: 3px 0 0; }
+.pdpi-link { display: inline-block; margin-top: 4px; font-weight: 600; text-decoration: underline; }
+@media (max-width: 767px) {
+  .pdpi { margin-top: 26px; padding: 0 3px; border: 0; }
+  .pdpi-row { height: 40px; border: 0; font-weight: 400; letter-spacing: 0; }
+}

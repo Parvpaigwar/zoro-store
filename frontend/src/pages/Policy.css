@@ -1,0 +1,14 @@
+.pol { max-width: 506px; margin: 0 auto; padding: 60px 20px; line-height: 1.7; overflow-wrap: anywhere; }
+.pol h1 { margin-bottom: 24px; text-align: center; font-size: 14px; text-transform: uppercase; }
+.pol h2 { margin: 24px 0 20px; font-size: 14px; text-transform: uppercase; }
+.pol p + p { margin-top: 6px; }
+.pol ul { margin: 6px 0 16px; padding-left: 17px; list-style: none; }
+.pol li + li { margin-top: 2px; }
+.pol a { text-decoration: underline; }
+.pol strong { font-weight: 700; }
+.pol-divided + .pol-divided::before { content: ''; display: block; width: 100px; margin: 18px auto; border-top: 1px solid #e5e5e5; }
+@media (min-width: 768px) {
+  .pol { padding: 60px 20px 80px; }
+  .pol h1 { margin-bottom: 8px; font-size: 38px; font-weight: 700; text-transform: none; }
+  .pol h2 { margin: 16px 0 4px; font-size: 23px; font-weight: 700; text-transform: none; }
+}

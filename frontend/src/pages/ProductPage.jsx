@@ -1,125 +1,163 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import Accordion from '../components/Accordion.jsx';
-import ProductCard from '../components/ProductCard.jsx';
-import QuantityInput from '../components/QuantityInput.jsx';
-import { ErrorState, Loading } from '../components/Status.jsx';
-import { useCart } from '../context/CartContext.jsx';
 import { api, assetUrl, formatPrice } from '../lib/api.js';
-import useFetch from '../lib/useFetch.js';
+import { useFetch } from '../lib/useFetch.js';
+import { useTitle } from '../lib/useTitle.js';
+import { useCart } from '../context/CartContext.jsx';
+import { site } from '../config/site.js';
+import Gallery from '../components/pdp/Gallery.jsx';
+import SizeGuideSheet from '../components/pdp/SizeGuideSheet.jsx';
+import NotifySheet from '../components/pdp/NotifySheet.jsx';
+import Assurances from '../components/pdp/Assurances.jsx';
+import InfoSheets from '../components/pdp/InfoSheets.jsx';
+import VideoStrip from '../components/pdp/VideoStrip.jsx';
+import StickyBar from '../components/pdp/StickyBar.jsx';
+import Related from '../components/pdp/Related.jsx';
+import Reviews from '../components/Reviews.jsx';
+import NotFound from './NotFound.jsx';
+import './ProductPage.css';
+
+const formatRupees = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
 
 export default function ProductPage() {
   const { slug } = useParams();
-  const { data: product, loading, error } = useFetch(() => api.product(slug), [slug]);
-  const { data: all } = useFetch(() => api.products(), []);
+  const { data: product, error, loading } = useFetch(() => api.product(slug), [slug]);
+  useTitle(product?.name);
 
-  if (loading) return <Loading />;
-  if (error) return <ErrorState error={error} />;
-
-  const more = (all || []).filter((p) => p._id !== product._id).slice(0, 4);
-  return <ProductView key={product._id} product={product} more={more} />;
+  if (loading) return <div className="pdp-loading" role="status" aria-label="Loading product" />;
+  if (error?.status === 404) return <NotFound />;
+  if (error) return <p className="pdp-error">{error.message}. Please refresh the page.</p>;
+  return <Product key={product._id} product={product} />;
 }
 
-function ProductView({ product, more }) {
+function PackOptions({ options, current }) {
+  return (
+    <nav className="pdp-packs" aria-label="Pack size">
+      {options.map((o) => (
+        <Link key={o.slug} to={`/products/${o.slug}`} className="pdp-pack" aria-current={o.slug === current ? 'page' : undefined}>
+          <span className="pdp-pack-unit">{o.unitLabel}</span>
+          <img src={assetUrl(o.image)} alt="" />
+          <span className="pdp-pack-info">
+            <b>{o.label}</b>
+            <span>{formatRupees(o.price)}</span>
+          </span>
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+function Product({ product }) {
   const { add } = useCart();
-  const [qty, setQty] = useState(1);
-  const [active, setActive] = useState(0);
-  const onSale = product.compareAtPrice > product.price;
+  const addRef = useRef(null);
+  const sizes = product.sizes || [];
+  const [size, setSize] = useState((sizes.find((s) => s.stock > 0) || sizes[0])?.size);
+  const [sheet, setSheet] = useState(null); // 'guide' | 'notify'
+  const stock = sizes.find((s) => s.size === size)?.stock ?? 0;
+  const { packOptions, swatchImages, sizeGuide, rating } = product;
+  const priceLine = [formatRupees(product.price), product.packLabel].filter(Boolean).join(' · ');
+  const hasGuide = sizeGuide?.rows?.length > 0;
+  const [fit, ...fitRest] = (sizeGuide?.fitNote || '').split(' · ');
 
   return (
     <>
-      <section className="pdp">
-        <div className="pdp-gallery">
-          {/* Desktop: stacked images. Mobile: swipe carousel. */}
-          <div
-            className="pdp-images"
-            onScroll={(e) => {
-              const el = e.currentTarget;
-              if (el.scrollWidth > el.clientWidth) setActive(Math.round(el.scrollLeft / el.clientWidth));
-            }}
-          >
-            {product.images.map((src, i) => (
-              <div className="pdp-image" key={src}>
-                <img
-                  src={assetUrl(src)}
-                  alt={`${product.name} — view ${i + 1}`}
-                  loading={i < 2 ? 'eager' : 'lazy'}
-                />
-              </div>
-            ))}
+      <div className="pdp">
+        <Gallery product={product} />
+        <div className="pdp-info">
+          <p className="pdp-badge">{!product.inStock ? 'Sold Out' : product.preorder ? 'Available for Preorder' : 'Delivery Included on Prepaid Orders'}</p>
+          {product.tagline && <p className="pdp-tagline">{product.tagline}</p>}
+          <div className="pdp-title-row">
+            <h1>{product.name}</h1>
+            {rating?.count > 0 && (
+              <a className="pdp-rating" href="#reviews" aria-label={`Rated ${rating.average.toFixed(1)} out of 5 from ${rating.count} reviews`}>
+                <span aria-hidden="true">★</span>
+                <b>{rating.average.toFixed(1)}</b>
+                <i />
+                {rating.count}
+              </a>
+            )}
           </div>
-          {product.images.length > 1 && (
-            <div className="pdp-dots">
-              {product.images.map((src, i) => (
-                <span key={src} className={i === active ? 'is-active' : ''} />
-              ))}
+          <p className="pdp-price">
+            {product.compareAtPrice > product.price && <del>{formatPrice(product.compareAtPrice)}</del>}
+            {formatPrice(product.price)}
+            {product.unitNote && <small>({product.unitNote})</small>}
+            {product.preorder && product.inStock && <small>(PREORDER ONLY)</small>}
+          </p>
+          <p className="pdp-offer">Delivery included on prepaid · COD +Rs.&nbsp;150</p>
+
+          {packOptions?.length > 0 ? (
+            <PackOptions options={packOptions} current={product.slug} />
+          ) : (
+            <div className="pdp-colour">
+              <p>
+                <b>{product.packLabel || product.color}</b>
+                {product.packLabel && <span>{product.color}</span>}
+              </p>
+              <div className="pdp-swatches">
+                {swatchImages?.map((src) => (
+                  <img key={src} src={assetUrl(src)} alt="" />
+                ))}
+              </div>
             </div>
           )}
-        </div>
 
-        <div className="pdp-info">
-          <div className="pdp-sticky">
-            <nav className="crumbs muted small">
-              <Link to="/shop">Shop</Link> / <Link to={`/shop/${product.category.toLowerCase()}`}>{product.category}</Link>
-            </nav>
-            <h1 className="pdp-title">{product.name}</h1>
-            <div className="pdp-price">
-              {onSale && <s className="muted">{formatPrice(product.compareAtPrice)}</s>}
-              <span>{formatPrice(product.price)}</span>
-              {onSale && (
-                <span className="tag">
-                  Save {Math.round((1 - product.price / product.compareAtPrice) * 100)}%
-                </span>
-              )}
-            </div>
-            <p className="muted small">Tax included. Shipping calculated at checkout.</p>
-
-            <p className="pdp-tagline">{product.tagline}</p>
-
-            <div className="pdp-buy">
-              <span className="label">Quantity</span>
-              <QuantityInput value={qty} onChange={setQty} max={product.stock} />
-              <button className="btn btn-solid btn-block" disabled={!product.inStock} onClick={() => add(product, qty)}>
-                {product.inStock ? `Add to cart — ${formatPrice(product.price * qty)}` : 'Sold out'}
-              </button>
-              {product.inStock && product.stock <= 5 && (
-                <p className="small low-stock">Only {product.stock} left</p>
-              )}
-            </div>
-
-            <p className="pdp-desc">{product.description}</p>
-
-            {product.highlights?.length > 0 && (
-              <ul className="pdp-highlights">
-                {product.highlights.map((h) => (
-                  <li key={h}>{h}</li>
-                ))}
-              </ul>
+          <div className="pdp-fit">
+            {fit && (
+              <p>
+                <u>{fit}</u>
+                {fitRest.length > 0 && ` · ${fitRest.join(' · ')}`}
+              </p>
             )}
-
-            <div className="accordions">
-              {product.details?.map((d, i) => (
-                <Accordion key={d.title} title={d.title} defaultOpen={i === 0}>
-                  <p>{d.body}</p>
-                </Accordion>
-              ))}
-            </div>
+            {hasGuide && (
+              <button type="button" aria-haspopup="dialog" onClick={() => setSheet('guide')}>
+                <img src="/media/ruler.svg" alt="" />
+                <span>size guide</span>
+              </button>
+            )}
           </div>
-        </div>
-      </section>
 
-      {more.length > 0 && (
-        <section className="section">
-          <div className="section-head">
-            <h2 className="label">You may also like</h2>
-          </div>
-          <div className="grid">
-            {more.map((p) => (
-              <ProductCard key={p._id} product={p} />
+          <fieldset className="pdp-sizes">
+            <legend>Size: {size}</legend>
+            {sizes.map((s) => (
+              <label key={s.size} className={s.stock > 0 ? undefined : 'is-out'}>
+                <input type="radio" name="size" value={s.size} checked={s.size === size} onChange={() => setSize(s.size)} />
+                <span>{s.size}</span>
+                {s.stock < 1 && <span className="sr-only"> (sold out)</span>}
+              </label>
             ))}
-          </div>
-        </section>
-      )}
+          </fieldset>
+
+          <button type="button" className="pdp-add" ref={addRef} disabled={stock < 1} onClick={() => add(product, size)}>
+            <span className="pdp-add-d">{stock < 1 ? 'Out of stock' : 'Add to cart'}</span>
+            <span className="pdp-add-m">Add to bag</span>
+          </button>
+          {stock < 1 && (
+            <button type="button" className="pdp-notify" aria-haspopup="dialog" onClick={() => setSheet('notify')}>
+              Notify me when available
+            </button>
+          )}
+
+          <Assurances />
+          <InfoSheets product={product} />
+        </div>
+      </div>
+
+      <VideoStrip videos={product.videos} heading={`See How ${site.shortName} Fits`} price={priceLine} />
+      <div className="pdp-reviews">
+        <Reviews product={product} />
+      </div>
+      <Related slug={product.slug} />
+      <StickyBar
+        product={product}
+        size={size}
+        stock={stock}
+        onSize={setSize}
+        onAdd={(qty) => add(product, size, qty)}
+        onNotify={() => setSheet('notify')}
+        watch={addRef}
+      />
+      {sheet === 'guide' && <SizeGuideSheet guide={sizeGuide} onClose={() => setSheet(null)} />}
+      {sheet === 'notify' && <NotifySheet product={product} size={size} onClose={() => setSheet(null)} />}
     </>
   );
 }

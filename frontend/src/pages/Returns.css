@@ -1,0 +1,37 @@
+.ret { max-width: 640px; margin: 0 auto; padding: 56px 20px 80px; color: #0a0a0a; }
+.ret-head { margin-bottom: 32px; }
+.ret-eyebrow { margin-bottom: 14px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.ret-head h1 { margin-bottom: 12px; font-size: 30px; font-weight: 700; line-height: 1.15; text-transform: uppercase; letter-spacing: -.01em; }
+.ret-head p { max-width: 480px; color: #595959; }
+.ret-head p:last-child { font-size: 15px; line-height: 1.5; }
+
+.ret-policy { margin: 0; border-top: 1px solid #e4e4e4; }
+.ret-policy div { display: grid; gap: 2px; padding: 14px 0; border-bottom: 1px solid #e4e4e4; }
+.ret-policy dt { font-weight: 700; }
+.ret-policy dd { margin: 0; color: #595959; line-height: 1.5; }
+.ret-more { margin: 16px 0 36px; color: #595959; font-size: 13px; }
+.ret-more a { color: #000; text-decoration: underline; text-underline-offset: 2px; }
+
+.ret-card { display: grid; gap: 20px; padding: 28px 20px; border: 1px solid #e4e4e4; border-radius: 2px; }
+.ret-card h2 { font-size: 21px; font-weight: 700; text-transform: uppercase; letter-spacing: -.01em; }
+.ret-card fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.ret-card legend, .ret-field label { margin-bottom: 8px; padding: 0; font-size: 13px; font-weight: 600; }
+.ret-field label { display: block; }
+.ret-option { position: relative; cursor: pointer; }
+.ret-option span { display: block; padding: 14px 16px; border: 1.5px solid #e4e4e4; border-radius: 2px; font-weight: 500; text-align: center; }
+.ret-option :checked + span { border-color: #0a0a0a; background: #0a0a0a; color: #fff; }
+.ret-option :focus-visible + span { outline: 2px solid #000; outline-offset: 2px; }
+
+.ret-field input, .ret-field select, .ret-field textarea { display: block; width: 100%; padding: 12px 14px; border: 1.5px solid #e4e4e4; border-radius: 2px; background-color: #f7f7f7; font-size: 16px; line-height: 1.4; appearance: none; }
+.ret-field select { padding-right: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' fill='none' stroke='%23000' stroke-width='1.4'%3E%3Cpath d='M1 1l4.5 4.5L10 1'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+.ret-field textarea { resize: vertical; }
+.ret-field :is(input, select, textarea):focus { outline: none; border-color: #0a0a0a; background-color: #fff; }
+.ret-field [aria-invalid='true'] { border-color: #a32020; }
+.ret-error { margin-top: 6px; color: #a32020; font-size: 12px; }
+.ret-alert { padding: 12px 14px; background: #fbeaea; color: #a32020; font-size: 13px; }
+.ret-card > [role="alert"]:empty { margin-bottom: -20px; }
+.ret-done { justify-items: start; }
+.ret-done h1 { font-size: 26px; font-weight: 700; text-transform: uppercase; }
+.ret-done p { color: #595959; }
+
+@media (min-width: 700px) { .ret-card { padding: 40px 32px; } }
