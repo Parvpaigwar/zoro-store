@@ -36,7 +36,7 @@
   .hdr-count { min-width: 0; height: auto; padding: 0; background: none; color: inherit; font-size: inherit; font-weight: inherit; }
   .hdr-count::before { content: '('; }
   .hdr-count::after { content: ')'; }
-  .hdr--home:not(.is-stuck) { background: linear-gradient(rgba(255, 255, 255, .95) 55%, rgba(255, 255, 255, 0)); color: #000; }
-  .hdr--home:not(.is-stuck) .hdr-bar { top: 30px; }
+  .hdr--home:not(.is-stuck) { background: #fff; color: #000; }
+  .hdr--home:not(.is-stuck) .hdr-bar { top: 0; }
 }
 @media (min-width: 1200px) { .hdr-bar { padding: 0 90px; } }
