@@ -15,7 +15,7 @@ from django.db.models import Count, Q, Sum
 from django.db.models.functions import Coalesce
 from django.utils.timezone import now
 
-from . import review_import, shiprocket
+from . import cloudinary, review_import, shiprocket
 from .catalog import iso, product_json, save_product
 from .http import ApiError, RateLimit, body, email_address, page_number, text
 from .models import Admin, Order, Product, ReturnRequest, Review, StockAlert
@@ -241,6 +241,14 @@ def _image_type(start):
     if start.startswith(b'\x89PNG\r\n\x1a\n'):
         return '.png'
     return '.webp' if start[:4] == b'RIFF' and start[8:12] == b'WEBP' else None
+
+
+@signed_in
+def sign_upload(_request):
+    """Lets the admin's browser send files straight to Cloudinary, so large videos don't pass through this server."""
+    if not cloudinary.enabled():
+        return {'enabled': False}
+    return {'enabled': True, 'cloud': settings.CLOUDINARY_CLOUD_NAME, 'fields': cloudinary.signed(folder=cloudinary.FOLDER)}
 
 
 @signed_in

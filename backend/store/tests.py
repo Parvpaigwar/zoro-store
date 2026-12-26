@@ -3,11 +3,13 @@ import hmac
 import json
 import tempfile
 import threading
+from io import StringIO
 from datetime import timedelta
 from pathlib import Path
 from unittest.mock import patch
 
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.core.management import CommandError, call_command
 from django.db import connection
 from django.test import Client, TestCase, TransactionTestCase, override_settings
 from django.utils.timezone import now
@@ -20,7 +22,7 @@ from .services import ServiceError
 
 KEYS = {
     'RAZORPAY_KEY_ID': 'rzp_test', 'RAZORPAY_KEY_SECRET': 'sec', 'RAZORPAY_WEBHOOK_SECRET': 'whs', 'SHIPROCKET_EMAIL': 'a',
-    'SHIPROCKET_PASSWORD': 'b', 'SHIPROCKET_PICKUP_LOCATION': 'Home', 'SHIPROCKET_WEBHOOK_TOKEN': 'ck',
+    'CLOUDINARY_CLOUD_NAME': 'shop', 'CLOUDINARY_API_KEY': '123', 'CLOUDINARY_API_SECRET': 'csec', 'SHIPROCKET_PASSWORD': 'b', 'SHIPROCKET_PICKUP_LOCATION': 'Home', 'SHIPROCKET_WEBHOOK_TOKEN': 'ck',
 }
 OFF = dict.fromkeys(KEYS, '')
 FAST = {'PASSWORD_HASHERS': ['django.contrib.auth.hashers.MD5PasswordHasher']}
@@ -281,9 +283,12 @@ class StoreTests(Helpers, TestCase):
             path = send(b'\x89PNG\r\n\x1a\nrest').json()['paths'][0]
             shown = self.client.get(path)
             self.assertEqual((shown.status_code, shown['Content-Type']), (200, 'image/png'))
-            shown.close()
+            self.assertTrue(b''.join(shown.streaming_content).startswith(b'\x89PNG'))  # reading to the end closes the file
         self.assertEqual(self.client.get('/images/..%2f..%2f.env').status_code, 404)
         self.assertEqual(self.client.get('/images/products/../../../.env').status_code, 404)
+
+    def test_uploads_without_cloudinary(self):
+        self.assertEqual(self.call('POST', '/admin/uploads/sign', token=self.sign_in()), {'enabled': False})
 
     def test_team(self):
         token = self.sign_in()
@@ -393,6 +398,34 @@ class PaymentAndCourierTests(Helpers, TestCase):
         for _ in range(2):
             self.call('POST', '/webhooks/courier', {'awb': 'AWB1', 'shipment_status_id': '10'}, **{'X-Api-Key': 'ck'})
         self.assertEqual((Order.objects.get().status, self.stock()), ('returned', 25))
+
+    def test_cloudinary(self):
+        self.call('POST', '/admin/uploads/sign', status=401)
+        fields = self.call('POST', '/admin/uploads/sign', token=self.sign_in())['fields']
+        expected = f"allowed_formats=jpg,png,webp,mp4,mov,webm&folder=zoro-store&timestamp={fields['timestamp']}csec"
+        self.assertEqual(fields['signature'], hashlib.sha1(expected.encode()).hexdigest())
+        self.assertNotIn('csec', json.dumps(fields))
+
+        sent = []
+
+        def service(method, url, timeout, data, files):
+            sent.append(url)
+            return Response({'version': 7, 'public_id': data['public_id']})
+
+        before = Product.objects.get(slug='perfect-fit-tee')
+        with patch('store.services.requests.request', return_value=Response({'error': {'message': 'full'}}, 400)):
+            with self.assertRaises(CommandError):
+                call_command('move_media')
+        self.assertEqual(Product.objects.get(slug='perfect-fit-tee').images, before.images)
+        with patch('store.services.requests.request', service):
+            call_command('move_media', stdout=StringIO())
+            count = len(sent)
+            call_command('move_media', stdout=StringIO())
+        self.assertEqual(len(sent), count)  # nothing left to move
+        tee = Product.objects.get(slug='perfect-fit-tee')
+        self.assertTrue(all(i.startswith('https://res.cloudinary.com/shop/image/upload/f_auto') for i in tee.images), tee.images)
+        self.assertTrue(all('/video/upload/' in v['src'] and v['src'].endswith('-mp4.mp4') and '/image/upload/' in v['poster'] for v in tee.videos))
+        self.assertEqual((len(tee.images), len(tee.videos)), (len(before.images), len(before.videos)))
 
     def test_pincode(self):
         self.assertEqual(self.call('GET', '/shop/delivery/110001'), {'serviceable': True, 'days': 3, 'etd': ''})

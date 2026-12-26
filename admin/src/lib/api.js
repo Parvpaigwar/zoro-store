@@ -41,6 +41,22 @@ const qs = (params) => {
   return s ? `?${s}` : '';
 };
 
+/** Sends a file from the browser to Cloudinary; returns the links to store (see backend/store/cloudinary.py). */
+async function toCloudinary({ cloud, fields }, file, kind, maxMb) {
+  if (!file.type.startsWith(`${kind}/`)) throw new Error(`${file.name} is not ${kind === 'image' ? 'an image' : 'a video'}`);
+  if (file.size > maxMb * 1024 * 1024) throw new Error(`${file.name} is over ${maxMb} MB`);
+  const form = new FormData();
+  Object.entries(fields).forEach(([k, v]) => form.append(k, v));
+  form.append('file', file);
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${cloud}/${kind}/upload`, { method: 'POST', body: form });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(`Cloudinary: ${data.error?.message || 'upload failed'}`);
+  const base = `https://res.cloudinary.com/${cloud}/${kind}/upload`;
+  const name = `v${data.version}/${data.public_id}`;
+  if (kind === 'image') return { src: `${base}/f_auto,q_auto,c_limit,w_1600/${name}` };
+  return { src: `${base}/q_auto,c_limit,w_720/${name}.mp4`, poster: `${base}/so_0,f_auto,q_auto,c_limit,w_720/${name}.jpg` };
+}
+
 export const api = {
   login: (email, password) => request('/auth/login', { method: 'POST', body: { email, password } }),
   me: () => request('/auth/me'),
@@ -54,10 +70,17 @@ export const api = {
   createProduct: (body) => request('/products', { method: 'POST', body }),
   updateProduct: (id, body) => request(`/products/${id}`, { method: 'PUT', body }),
   deleteProduct: (id) => request(`/products/${id}`, { method: 'DELETE' }),
-  uploadImages: (files) => {
+  uploadImages: async (files) => {
+    const target = await request('/uploads/sign', { method: 'POST' });
+    if (target.enabled) return { paths: (await Promise.all([...files].map((f) => toCloudinary(target, f, 'image', 8)))).map((x) => x.src) };
     const form = new FormData();
     [...files].forEach((f) => form.append('images', f));
     return request('/products/upload', { method: 'POST', form });
+  },
+  uploadVideo: async (file) => {
+    const target = await request('/uploads/sign', { method: 'POST' });
+    if (!target.enabled) throw new Error('Add the Cloudinary keys to upload videos');
+    return toCloudinary(target, file, 'video', 40);
   },
 
   orders: (params = {}) => request(`/orders${qs(params)}`),

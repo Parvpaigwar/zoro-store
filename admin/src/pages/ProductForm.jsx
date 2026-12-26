@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Field, ImageGrid, ListSection, TextPairs } from '../components/formParts.jsx';
 import { ConfirmButton, ErrorNote, Loading, PageHead, Toast } from '../components/ui.jsx';
@@ -50,6 +50,36 @@ const toBody = (form) => {
 // including stock that changed because of orders placed in the meantime.
 const changedFields = (before, after) =>
   Object.fromEntries(Object.entries(after).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify(before[k])));
+
+function VideoUpload({ onUploaded, onError, onUploading }) {
+  const [busy, setBusy] = useState(false);
+  const latest = useRef(onUploaded); // so edits made during the upload are kept
+  latest.current = onUploaded;
+  const upload = async (e) => {
+    const [file] = e.target.files;
+    e.target.value = '';
+    if (!file) return;
+    setBusy(true);
+    onUploading(true);
+    onError(null);
+    try {
+      const links = await api.uploadVideo(file);
+      latest.current(links);
+    } catch (err) {
+      onError(err);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } finally {
+      setBusy(false);
+      onUploading(false);
+    }
+  };
+  return (
+    <label className="field">
+      <span>{busy ? 'Uploading…' : 'Upload video'}</span>
+      <input type="file" accept="video/mp4,video/quicktime,video/webm" disabled={busy} onChange={upload} />
+    </label>
+  );
+}
 
 export default function ProductForm() {
   const { id } = useParams();
@@ -166,7 +196,7 @@ export default function ProductForm() {
           </section>
 
           <ListSection
-            title="Videos" hint="Short clips shown on the product page. Use a file path or a full link."
+            title="Videos" hint="Short clips shown on the product page. Upload a file up to 40 MB, or paste a link."
             items={form.videos} blank={{ src: '', poster: '', caption: '' }} onChange={(v) => set('videos', v)}
           >
             {(v, update, removeButton) => (
@@ -175,6 +205,7 @@ export default function ProductForm() {
                   <input className="input" placeholder="Video, e.g. /videos/clip.mp4" aria-label="Video" value={v.src} onChange={(e) => update({ src: e.target.value })} />
                   {removeButton}
                 </div>
+                <VideoUpload onUploaded={update} onError={setError} onUploading={trackUpload} />
                 <div className="repeat-row">
                   <input className="input" placeholder="Cover image, e.g. /videos/clip.jpg" aria-label="Cover image" value={v.poster || ''} onChange={(e) => update({ poster: e.target.value })} />
                   <input className="input" placeholder="Caption" aria-label="Caption" value={v.caption || ''} onChange={(e) => update({ caption: e.target.value })} />

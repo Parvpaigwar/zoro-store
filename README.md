@@ -31,6 +31,10 @@ npm test           # API tests, in their own temporary database
 
 The first start installs the Python packages, creates the database `zoro_store`, adds the products and creates the super admin. Data is kept between restarts. To use another database, such as Supabase, set `DATABASE_URL` in `backend/.env`.
 
+## Photos and videos
+
+With the three `CLOUDINARY_*` settings, uploads from the admin panel go to Cloudinary, into the folder `zoro-store`. Without them, photos are kept on the server's own disk and video upload is off. To move the existing product photos and videos, run `python manage.py move_media` in `backend/`; the originals stay.
+
 ## Adding a product
 
 Use **Products > New** in the admin panel. To add it to the starting catalogue instead, put images in `backend/public/images/products/` and an entry in `backend/store/data/products.json`, then run `npm run seed`. Seeding adds new products and never overwrites existing ones unless you run `npm run seed -- --force`.

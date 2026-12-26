@@ -26,6 +26,7 @@ urlpatterns = [
     path('api/admin/auth/password', routes(POST=a.change_password)),
     path('api/admin/stats', routes(GET=a.stats)),
     path('api/admin/products', routes(GET=a.products, POST=a.create_product)),
+    path('api/admin/uploads/sign', routes(POST=a.sign_upload)),
     path('api/admin/products/upload', routes(POST=a.upload)),
     path('api/admin/products/<str:pk>', routes(GET=a.product, PUT=a.update_product, DELETE=a.delete_product)),
     path('api/admin/orders', routes(GET=a.orders)),
