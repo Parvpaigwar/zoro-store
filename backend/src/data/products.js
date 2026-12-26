@@ -3,9 +3,7 @@ const SIZES = ['XS', 'S', 'M', 'L', 'XL'];
 const photo = (name) => `/images/products/${name}.webp`;
 const media = (name) => `/media/${name}.webp`;
 const video = (id, caption = '') => ({ src: `/videos/${id}.mp4`, poster: `/videos/${id}.jpg`, caption });
-const stockFor = (available) => SIZES.map((size) => ({ size, stock: available.includes(size) ? 25 : 0 }));
-const IN_STOCK = stockFor(SIZES);
-const SOLD_OUT = stockFor([]);
+const IN_STOCK = SIZES.map((size) => ({ size, stock: 25 }));
 
 const weights = (...ranges) => ranges.map(([minKg, maxKg], i) => ({ size: SIZES[i], minKg, maxKg }));
 const slimGuide = (title) => ({
@@ -220,7 +218,6 @@ export default [
     images: ['eg54g4g', 'henley-side-1-2', 'henley-full-body-2', 'henley-side-2-2', 'close-up-henley'].map(photo),
     videos: teeVideos,
     sizes: IN_STOCK,
-    preorder: true,
     description: `The perfect balance of fit, comfort and everyday style.
 
 Introducing the ZORO Cotton Rib Henley. A modern essential designed to elevate your everyday wardrobe with a flattering silhouette and timeless appeal.
@@ -282,8 +279,7 @@ Materials:
       '9166323781414c45a10602aedf083c8c',
       'bd3959b96aba407c991e6a1d725e3449',
     ].map((id) => video(id)),
-    sizes: SOLD_OUT,
-    preorder: true,
+    sizes: IN_STOCK,
     description: `Built to move. Designed to stand out.
 
 Meet the ZORO Athletic Quarter Zip. A modern performance essential designed to elevate your everyday look while keeping you comfortable through every movement.
@@ -355,7 +351,7 @@ Premium Nylon + Spandex blend for flexibility, a smooth feel and comfortable mov
       video('2ac7376ab8434a098e9fbaf06267e923', 'High chest & back fit that looks unfairly good'),
       video('e8502c9e79b341b4b78342e8204fc08a', 'Keeps its shape, wash after wash'),
     ],
-    sizes: stockFor(['S', 'M', 'L']),
+    sizes: IN_STOCK,
     description: `Built to sculpt, support, and perform. This compression tank is engineered to hug your physique, enhance muscle definition, and keep you cool whether you're training hard or styling it casually.
 
 It’s not just about looks. The stretch fabric moves with your body and keeps you dry throughout the day.
@@ -402,7 +398,7 @@ Premium Cotton + Elastane blend for breathability, comfort, stretch, and long-la
     packOptions: [single, twoPack, threePack],
     images: [photo('egtrgt5'), ...blackTee],
     videos: teeVideos,
-    sizes: SOLD_OUT,
+    sizes: IN_STOCK,
     sortOrder: 7,
   },
   {
@@ -417,7 +413,7 @@ Premium Cotton + Elastane blend for breathability, comfort, stretch, and long-la
     swatchImages: whiteSwatches,
     images: [photo('rtgty'), ...whiteTeeAlt],
     videos: captionedTeeVideos('26cd6f0a6e5d4a19acac5f18b76146b0'),
-    sizes: SOLD_OUT,
+    sizes: IN_STOCK,
     sortOrder: 8,
   },
   {
@@ -432,7 +428,7 @@ Premium Cotton + Elastane blend for breathability, comfort, stretch, and long-la
     swatchImages: blackSwatches,
     images: [photo('rgvbtbv'), ...blackTee],
     videos: captionedTeeVideos('3aa0bae83ec747f7bdf40f7776915c8e'),
-    sizes: SOLD_OUT,
+    sizes: IN_STOCK,
     sortOrder: 9,
   },
   {
@@ -447,7 +443,7 @@ Premium Cotton + Elastane blend for breathability, comfort, stretch, and long-la
     swatchImages: whiteSwatches,
     images: [photo('hbtb'), ...whiteTeeAlt],
     videos: captionedTeeVideos('3aa0bae83ec747f7bdf40f7776915c8e'),
-    sizes: SOLD_OUT,
+    sizes: IN_STOCK,
     sortOrder: 10,
   },
 ];
