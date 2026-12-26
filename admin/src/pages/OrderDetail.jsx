@@ -91,12 +91,22 @@ export default function OrderDetail() {
             )}
           </section>
 
+          {order.paymentMethod === 'prepaid' && order.payment?.status === 'pending' && !order.payment.razorpayOrderId && !['cancelled', 'returned'].includes(order.status) && (
+            <section className="card pad">
+              <h2>Payment</h2>
+              <p className="muted small">Collect {formatPrice(order.total)} on WhatsApp, check that it reached your account, then mark it here.</p>
+              <ConfirmButton className="btn btn-primary btn-block" confirmLabel={`Yes, ${formatPrice(order.total)} received`} disabled={busy} onConfirm={() => run(() => api.markPaid(order.orderNumber), 'Payment recorded')}>
+                Payment received
+              </ConfirmButton>
+            </section>
+          )}
+
           {order.payment?.status === 'refund_due' && (
             <section className="card pad">
               <h2>Refund</h2>
-              <p className="muted small">This order was closed after the customer paid {formatPrice(order.total)} online.</p>
-              <ConfirmButton className="btn btn-primary btn-block" confirmLabel={`Yes, refund ${formatPrice(order.total)}`} disabled={busy} onConfirm={() => run(() => api.refundOrder(order.orderNumber), 'Refund sent')}>
-                Refund through Razorpay
+              <p className="muted small">This order was closed after the customer paid {formatPrice(order.total)}.{!order.payment.razorpayPaymentId && ' Send the money back yourself first, then record it here.'}</p>
+              <ConfirmButton className="btn btn-primary btn-block" confirmLabel={order.payment.razorpayPaymentId ? `Yes, refund ${formatPrice(order.total)}` : 'Yes, I sent it back'} disabled={busy} onConfirm={() => run(() => api.refundOrder(order.orderNumber), order.payment.razorpayPaymentId ? 'Refund sent' : 'Refund recorded')}>
+                {order.payment.razorpayPaymentId ? 'Refund through Razorpay' : 'Mark refund as sent'}
               </ConfirmButton>
             </section>
           )}
@@ -108,7 +118,8 @@ export default function OrderDetail() {
             <p>
               <strong>{order.customer.name}</strong><br />
               <a href={`mailto:${order.customer.email}`}>{order.customer.email}</a><br />
-              <a href={`tel:${order.customer.phone}`}>{order.customer.phone}</a>
+              <a href={`tel:${order.customer.phone}`}>{order.customer.phone}</a><br />
+              <a href={`https://wa.me/91${order.customer.phone}`} target="_blank" rel="noreferrer">Open WhatsApp chat</a>
             </p>
             <h2>Ship to</h2>
             <p>

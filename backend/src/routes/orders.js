@@ -75,9 +75,8 @@ router.post('/', publicWriteLimiter(), async (req, res) => {
   if (contactError) return res.status(400).json({ message: contactError });
 
   const paymentMethod = body.paymentMethod === 'prepaid' ? 'prepaid' : 'cod';
-  if (paymentMethod === 'prepaid' && !razorpayEnabled()) {
-    return res.status(400).json({ message: 'Online payment is not available right now. Please choose cash on delivery' });
-  }
+  // Without Razorpay, prepaid orders are paid over WhatsApp and an admin marks them paid.
+  const viaRazorpay = paymentMethod === 'prepaid' && razorpayEnabled();
 
   // A retry after a dropped connection gets the order that was already created.
   const checkoutKey = text(body.checkoutKey, 64) || undefined;
@@ -115,7 +114,7 @@ router.post('/', publicWriteLimiter(), async (req, res) => {
     checkoutKey,
     paymentMethod,
     codFee,
-    status: paymentMethod === 'prepaid' ? 'payment_pending' : 'placed',
+    status: viaRazorpay ? 'payment_pending' : 'placed',
     items,
     customer,
     shippingAddress,
@@ -129,7 +128,7 @@ router.post('/', publicWriteLimiter(), async (req, res) => {
   if (soldOut) return res.status(409).json({ message: `${soldOut.name}, size ${soldOut.size} just sold out` });
 
   try {
-    if (paymentMethod === 'prepaid') order.payment.razorpayOrderId = (await createPaymentOrder(order)).id;
+    if (viaRazorpay) order.payment.razorpayOrderId = (await createPaymentOrder(order)).id;
     await order.save();
   } catch (err) {
     await restock(items);
@@ -137,7 +136,7 @@ router.post('/', publicWriteLimiter(), async (req, res) => {
       const first = await Order.findOne({ checkoutKey });
       if (first) return res.json(withCheckout(first));
     }
-    if (paymentMethod === 'prepaid' && err.message?.startsWith('Razorpay')) {
+    if (viaRazorpay && err.message?.startsWith('Razorpay')) {
       console.error(err.message);
       return res.status(502).json({ message: 'We could not start the payment. Please try again or choose cash on delivery' });
     }
@@ -160,7 +159,7 @@ router.post('/:orderNumber/payment', publicWriteLimiter(), async (req, res) => {
   const order = await Order.findOne({ orderNumber: req.params.orderNumber.toUpperCase(), paymentMethod: 'prepaid' });
   if (!order) return res.status(404).json({ message: 'Order not found' });
   const paymentId = text(req.body?.paymentId, 64);
-  if (!validCheckoutSignature(order.payment.razorpayOrderId, paymentId, text(req.body?.signature, 128))) {
+  if (!order.payment.razorpayOrderId || !validCheckoutSignature(order.payment.razorpayOrderId, paymentId, text(req.body?.signature, 128))) {
     return res.status(400).json({ message: 'We could not verify this payment' });
   }
   res.json(withCheckout(await markPaid(order.payment.razorpayOrderId)));

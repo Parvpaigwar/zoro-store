@@ -46,7 +46,7 @@ Use **Products > New** in the admin panel. To add it to the starting catalogue i
 
 Prices include GST and prepaid delivery. Cash on delivery adds `COD_FEE` (Rs. 150) per order. If you change it, also change the Rs. 150 mentioned in the storefront texts.
 
-**Razorpay:** set `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET` in `backend/.env`. Without the keys, checkout offers cash on delivery only. Webhook: `https://<domain>/api/webhooks/payments` with `payment.authorized`, `payment.captured` and `order.paid`. Unpaid orders hold stock for 30 minutes.
+**Razorpay:** set `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET` in `backend/.env`. Without the keys, orders go to WhatsApp: set `whatsapp` in `frontend/src/config/site.js`. The order is saved first, then WhatsApp opens with its details; record prepaid payments with **Payment received** on the order in the admin panel. With neither set, checkout offers cash on delivery only. Webhook: `https://<domain>/api/webhooks/payments` with `payment.authorized`, `payment.captured` and `order.paid`. Unpaid orders hold stock for 30 minutes.
 
 **Shiprocket:** set the four `SHIPROCKET_*` values. Book a courier from an order in the admin panel; tracking then appears on the customer's order page. Webhook: `https://<domain>/api/webhooks/courier`.
 

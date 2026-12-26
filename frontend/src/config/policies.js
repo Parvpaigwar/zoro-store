@@ -182,7 +182,7 @@ export const policies = {
             '**Stock alerts and newsletter:** your email address, and the product and size you asked about.',
             '**Support:** anything you choose to tell us when you contact us.',
           ],
-          'We do not offer customer accounts, and online payments are handled by Razorpay, so we never see or store your card, UPI or bank details. If you are owed a refund on a cash on delivery order, we will ask for the bank or UPI details needed to send it.',
+          'We do not offer customer accounts, and we never ask for your card number, UPI PIN or bank password. Online payments are made through Razorpay, or by UPI with details we send you on WhatsApp. If you are owed a refund on a cash on delivery order, we will ask for the bank or UPI details needed to send it.',
         ],
       },
       {
@@ -210,7 +210,8 @@ export const policies = {
         body: [
           'We do not sell your personal information. We share it only:',
           [
-            'With Razorpay, when you choose to pay online.',
+            'With Razorpay, when you pay through it.',
+            'With WhatsApp, when you send us your order there.',
             'With Shiprocket and its courier partners, who need your name, phone number, address, and the amount to collect.',
             'With service providers who host our website and store its data for us.',
             'When required by law, or to protect our rights and the rights of our customers.',
@@ -288,7 +289,7 @@ export const policies = {
         heading: 'Section 3 - Prices and Payment',
         body: [
           'Prices are shown in Indian Rupees and may change without notice. A change does not affect orders already accepted.',
-          'You can pay online through Razorpay, with delivery included, or by cash on delivery for an extra Rs. 150 per order.',
+          'You can pay online, through Razorpay or with the payment details we send you on WhatsApp, with delivery included, or by cash on delivery for an extra Rs. 150 per order.',
         ],
       },
       {

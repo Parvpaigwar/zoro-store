@@ -76,6 +76,10 @@ export async function refundOrder(order) {
     { new: true }
   );
   if (!claimed) return null;
+  // Paid over WhatsApp: the admin sends the money back and this only records it.
+  if (!claimed.payment.razorpayPaymentId) {
+    return Order.findByIdAndUpdate(order._id, { $set: { 'payment.status': 'refunded' } }, { new: true });
+  }
   try {
     await refundPayment(claimed.payment.razorpayPaymentId, claimed.total * 100);
   } catch (err) {

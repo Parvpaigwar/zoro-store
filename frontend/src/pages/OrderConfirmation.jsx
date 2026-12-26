@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { payOnline } from '../lib/payOnline.js';
+import { site } from '../config/site.js';
+import { whatsappOrderUrl } from '../lib/whatsappOrder.js';
 import Tracking from '../components/Tracking.jsx';
 import { api, assetUrl, formatPrice } from '../lib/api.js';
 import { useFetch } from '../lib/useFetch.js';
@@ -68,6 +70,7 @@ export default function OrderConfirmation() {
   const cancelled = status === 'cancelled' || status === 'returned';
   const unpaid = status === 'payment_pending';
   const prepaid = order.paymentMethod === 'prepaid';
+  const awaitingWhatsapp = Boolean(site.whatsapp) && status === 'placed' && order.payment?.status === 'pending' && !order.payment.razorpayOrderId;
   const reached = STEPS.indexOf(status);
 
   return (
@@ -88,11 +91,19 @@ export default function OrderConfirmation() {
             ? 'This order has been cancelled.'
             : unpaid
             ? 'We are holding your items for a short time. Pay now to place the order. If money has already left your account, refresh this page in a minute.'
+            : awaitingWhatsapp
+            ? 'Send us your order on WhatsApp so we can confirm it. Save your order number too.'
             : 'Save your order number. You will need it for a return or exchange.'}
         </p>
       </header>
 
       {unpaid && order.checkout && <PayAgain order={order} onDone={() => setVersion((v) => v + 1)} />}
+
+      {awaitingWhatsapp && (
+        <div className="oc-pay">
+          <a className="btn-pill" href={whatsappOrderUrl(order)}>Send order on WhatsApp</a>
+        </div>
+      )}
 
       {!cancelled && !unpaid && (
         <ol className="oc-steps">
@@ -145,7 +156,7 @@ export default function OrderConfirmation() {
         </div>
         <div>
           <h2>Payment</h2>
-          <p>{prepaid ? PREPAID_LABEL[order.payment?.status] : 'Cash on delivery'}</p>
+          <p>{prepaid ? (order.payment?.status === 'pending' && !unpaid ? 'Prepaid, payment not received yet' : PREPAID_LABEL[order.payment?.status]) : 'Cash on delivery'}</p>
           {!prepaid && !cancelled && status !== 'delivered' && <p>Please keep {formatPrice(order.total)} ready.</p>}
         </div>
       </section>

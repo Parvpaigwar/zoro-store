@@ -5,6 +5,8 @@ import { limitOf, useCart } from '../context/CartContext.jsx';
 import { useFetch } from '../lib/useFetch.js';
 import { useTitle } from '../lib/useTitle.js';
 import { payOnline } from '../lib/payOnline.js';
+import { site } from '../config/site.js';
+import { whatsappOrderUrl } from '../lib/whatsappOrder.js';
 import { rememberOrder } from '../lib/recentOrders.js';
 import './Checkout.css';
 
@@ -139,7 +141,9 @@ export default function Checkout() {
 
   const lines = items.map((i) => toLine(i, live));
   const onlinePayment = Boolean(shop?.onlinePayment);
-  const pay = onlinePayment ? method ?? 'prepaid' : 'cod';
+  const onWhatsapp = !onlinePayment && Boolean(site.whatsapp);
+  const canPrepay = onlinePayment || onWhatsapp;
+  const pay = canPrepay ? method ?? 'prepaid' : 'cod';
   const codFee = shop?.codFee ?? 150;
   const subtotal = lines.reduce((sum, l) => sum + l.price * l.quantity, 0);
   const total = subtotal + (pay === 'cod' ? codFee : 0);
@@ -186,6 +190,8 @@ export default function Checkout() {
       const paid = order.checkout ? await payOnline(order).catch(() => false) : true;
       navigate(`/order/${encodeURIComponent(order.orderNumber)}`, { replace: true, state: { placed: paid } });
       clear();
+      // The order is saved first, so it is safe even if WhatsApp never opens. The pause lets the cart save.
+      if (onWhatsapp) setTimeout(() => window.location.assign(whatsappOrderUrl(order)), 400);
     } catch (err) {
       sending.current = false;
       setBusy(false);
@@ -244,13 +250,15 @@ export default function Checkout() {
             <h2>Payment</h2>
             <fieldset className="co-pay">
               <legend className="sr-only">Payment method</legend>
-              {onlinePayment && (
-                <PayOption value="prepaid" pay={pay} onPick={setMethod} label="Pay online" note="UPI, cards, netbanking. Delivery included." price={formatPrice(subtotal)} />
+              {canPrepay && (
+                <PayOption value="prepaid" pay={pay} onPick={setMethod} label="Pay online" note={onWhatsapp ? 'We send the payment details on WhatsApp. Delivery included.' : 'UPI, cards, netbanking. Delivery included.'} price={formatPrice(subtotal)} />
               )}
               <PayOption value="cod" pay={pay} onPick={setMethod} label="Cash on delivery" note={`Adds ${formatPrice(codFee)} to the order.`} price={formatPrice(subtotal + codFee)} />
             </fieldset>
             <p className="co-note">
-              {pay === 'cod' ? `Pay ${formatPrice(total)} when your order arrives.` : 'You will pay securely through Razorpay in the next step.'}
+              {onWhatsapp
+                ? 'WhatsApp opens next with your order details filled in. Press send to confirm the order with us.'
+                : pay === 'cod' ? `Pay ${formatPrice(total)} when your order arrives.` : 'You will pay securely through Razorpay in the next step.'}
             </p>
           </section>
 
@@ -271,7 +279,7 @@ export default function Checkout() {
           </div>
 
           <button className="btn-pill co-submit" type="submit" disabled={busy || blocked || loading || !shop}>
-            {busy ? 'Please wait…' : pay === 'cod' ? 'Place order' : `Pay ${formatPrice(total)}`}
+            {busy ? 'Please wait…' : onWhatsapp ? 'Order on WhatsApp' : pay === 'cod' ? 'Place order' : `Pay ${formatPrice(total)}`}
           </button>
           <p className="co-terms">
             By placing your order you agree to our <Link to="/policies/terms-of-service">Terms</Link>,{' '}

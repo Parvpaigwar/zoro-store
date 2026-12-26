@@ -93,6 +93,9 @@ router.post('/:orderNumber/ship', asyncOrder(async (order, req, res) => {
   if (!['placed', 'confirmed'].includes(order.status)) {
     return res.status(400).json({ message: `This order is ${order.status} and can't be booked` });
   }
+  if (order.paymentMethod === 'prepaid' && order.payment.status !== 'paid') {
+    return res.status(400).json({ message: 'Mark the payment as received before booking the courier' });
+  }
   const parcel = {};
   for (const [key, min, max] of [['weight', 0.05, 30], ['length', 1, 150], ['breadth', 1, 150], ['height', 1, 150]]) {
     parcel[key] = Number(req.body?.[key]);
@@ -123,6 +126,17 @@ router.post('/:orderNumber/ship', asyncOrder(async (order, req, res) => {
     await Order.updateOne({ _id: order._id }, { $unset: { 'shipment.busyUntil': 1 } });
   }
   res.json(view(await Order.findById(order._id)));
+}));
+
+// POST /api/admin/orders/:orderNumber/paid: records a prepaid order that was paid over WhatsApp.
+router.post('/:orderNumber/paid', asyncOrder(async (order, _req, res) => {
+  const updated = await Order.findOneAndUpdate(
+    { _id: order._id, paymentMethod: 'prepaid', 'payment.status': 'pending', 'payment.razorpayOrderId': null, status: { $in: ['placed', 'confirmed', 'shipped', 'delivered'] } },
+    { $set: { 'payment.status': 'paid', 'payment.paidAt': new Date() } },
+    { new: true }
+  );
+  if (!updated) return res.status(400).json({ message: "This order can't be marked as paid" });
+  res.json(view(updated));
 }));
 
 router.post('/:orderNumber/label', asyncOrder(async (order, _req, res) => {

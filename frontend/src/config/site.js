@@ -3,7 +3,8 @@ export const site = {
   name: 'ZORO STORE',
   shortName: 'ZORO',
   // TODO(owner): fill these in. While empty, the UI hides the matching link/button.
-  whatsapp: '', // digits with country code, e.g. '919876543210'
+  // Also turns on ordering over WhatsApp. Digits with country code, e.g. '919876543210'
+  whatsapp: import.meta.env.VITE_WHATSAPP || '',
   email: '',
   instagram: '', // full URL
   waitlist: '', // full URL

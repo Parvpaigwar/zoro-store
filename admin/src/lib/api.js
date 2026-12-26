@@ -68,6 +68,7 @@ export const api = {
   shipOrder: (orderNumber, parcel) => request(`/orders/${encodeURIComponent(orderNumber)}/ship`, { method: 'POST', body: parcel }),
   orderLabel: (orderNumber) => request(`/orders/${encodeURIComponent(orderNumber)}/label`, { method: 'POST', body: {} }),
   trackOrder: (orderNumber) => request(`/orders/${encodeURIComponent(orderNumber)}/track`, { method: 'POST', body: {} }),
+  markPaid: (orderNumber) => request(`/orders/${encodeURIComponent(orderNumber)}/paid`, { method: 'POST', body: {} }),
   refundOrder: (orderNumber) => request(`/orders/${encodeURIComponent(orderNumber)}/refund`, { method: 'POST', body: {} }),
 
   alerts: () => request('/alerts'),
