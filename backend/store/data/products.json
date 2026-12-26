@@ -1,0 +1,2056 @@
+[
+  {
+    "tagline": "Physique Enhancing",
+    "modelNote": "Model is 5'10\" 72kg wearing M",
+    "returnsFaqs": [
+      {
+        "q": "What is your return policy?",
+        "a": "You can request a return or exchange within 7 days of delivery. Items must be unused, unwashed and in their original packaging."
+      },
+      {
+        "q": "Do you offer size exchanges?",
+        "a": "Yes, subject to the new size being in stock."
+      },
+      {
+        "q": "How do I start a return?",
+        "a": "Submit a request on our Returns & Exchanges page with your order number and email."
+      },
+      {
+        "q": "Are there any charges?",
+        "a": "None if the item is defective or we sent the wrong one. For other returns a return-shipping fee may apply, and we tell you the amount before you confirm."
+      },
+      {
+        "q": "What if I receive a wrong or defective product?",
+        "a": "We replace it or refund you at no extra cost."
+      },
+      {
+        "q": "How long do refunds take?",
+        "a": "Refunds are processed within 10 business days of the return reaching us."
+      }
+    ],
+    "featured": true,
+    "active": true,
+    "category": "T-Shirts",
+    "collections": [
+      "all",
+      "essentials",
+      "limited-drop",
+      "tshirts"
+    ],
+    "description": "The perfect fitted tee: close where it should be, relaxed where it matters.\n\nA clean crew-neck T-shirt made for everyday wear. It follows the chest and arms, stays easy through the midsection, and has no loud graphics or oversized branding, so it works with jeans, cargos and trousers or under a jacket.\n\nCombed cotton keeps it soft and breathable. A touch of elastane adds stretch, so it moves with you and comes back to shape.\n\nKey Features:\n• Fitted through the chest and arms, relaxed through the midsection\n• 95% combed cotton, 5% elastane\n• 200–220 GSM single jersey stretch fabric\n• Bio-washed for a smoother, softer feel\n• Rib-knit crew neck and durable stitching\n• Minimal design with no graphics\n• Checked for quality before dispatch\n\nMaterials:\n95% Combed Cotton, 5% Elastane. Single jersey stretch, 200–220 GSM.\n\nCare:\nMachine wash cold, inside out, with similar colours. Dry in shade. Do not bleach.",
+    "sizeGuide": {
+      "title": "Slim fit tee",
+      "note": "Between sizes? Size down for a more fitted look.",
+      "rows": [
+        {
+          "size": "XS",
+          "minKg": 50,
+          "maxKg": 59
+        },
+        {
+          "size": "S",
+          "minKg": 60,
+          "maxKg": 68
+        },
+        {
+          "size": "M",
+          "minKg": 69,
+          "maxKg": 76
+        },
+        {
+          "size": "L",
+          "minKg": 77,
+          "maxKg": 85
+        },
+        {
+          "size": "XL",
+          "minKg": 86,
+          "maxKg": 100
+        }
+      ],
+      "height": "Fits 160–195 cm",
+      "fitNote": "True to size · Slim fit"
+    },
+    "faqs": [
+      {
+        "q": "Is delivery free?",
+        "a": "Yes. Delivery across India is included in the price when you pay online. Cash on delivery adds Rs. 150 per order."
+      },
+      {
+        "q": "How long does delivery take?",
+        "a": "Orders are packed in 1–2 business days and usually arrive 5–7 business days after dispatch, depending on your location."
+      },
+      {
+        "q": "How does the fit feel?",
+        "a": "It is a body-fitted cut: close on the chest and arms, relaxed through the midsection. If you prefer more room, size up."
+      },
+      {
+        "q": "Is it breathable for daily wear?",
+        "a": "Yes, the cotton + elastane blend is soft, breathable, and comfortable enough for all-day wear while still giving stretch."
+      },
+      {
+        "q": "Is it good for workouts?",
+        "a": "Yes. Designed for both gym sessions and everyday wear. The breathable stretch fabric moves with you, while the fitted cut keeps you looking sharp all day."
+      },
+      {
+        "q": "Will it lose shape after washing?",
+        "a": "The elastane helps the fabric recover its shape. Wash cold, inside out, and dry in shade to keep it looking its best."
+      },
+      {
+        "q": "Where is the brand based?",
+        "a": "We are a homegrown Indian brand."
+      }
+    ],
+    "name": "PERFECT FIT TEE",
+    "slug": "perfect-fit-tee",
+    "price": 599,
+    "compareAtPrice": 799,
+    "unitNote": "",
+    "color": "BLACK",
+    "swatchImages": [
+      "/media/slimfit-1.webp"
+    ],
+    "packOptions": [
+      {
+        "slug": "perfect-fit-tee",
+        "label": "1 Tee",
+        "unitLabel": "₹599/tee",
+        "price": 599,
+        "image": "/media/slimfit-1.webp"
+      },
+      {
+        "slug": "perfect-fit-tee-2-pack",
+        "label": "2 Pack",
+        "unitLabel": "₹600/tee",
+        "price": 1200,
+        "image": "/media/rgvtb-1.webp"
+      },
+      {
+        "slug": "perfect-fit-tee-3-pack",
+        "label": "3 Pack",
+        "unitLabel": "₹600/tee",
+        "price": 1800,
+        "image": "/images/products/hdhdhd.webp"
+      }
+    ],
+    "images": [
+      "/media/slimfit-1.webp",
+      "/images/products/img-1.webp",
+      "/images/products/img-2.webp",
+      "/images/products/s3.webp"
+    ],
+    "videos": [
+      {
+        "src": "/videos/4723453aec5541adb5375c423c2bb155.mp4",
+        "poster": "/videos/4723453aec5541adb5375c423c2bb155.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/videos/d125e2caf5564b4daa445311099ccca4.mp4",
+        "poster": "/videos/d125e2caf5564b4daa445311099ccca4.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/videos/6edcc435853e40018a2ae56b94d0d66a.mp4",
+        "poster": "/videos/6edcc435853e40018a2ae56b94d0d66a.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/videos/dea2e20b26c844c0b68107642470f6b4.mp4",
+        "poster": "/videos/dea2e20b26c844c0b68107642470f6b4.jpg",
+        "caption": ""
+      }
+    ],
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 25
+      },
+      {
+        "size": "S",
+        "stock": 25
+      },
+      {
+        "size": "M",
+        "stock": 25
+      },
+      {
+        "size": "L",
+        "stock": 25
+      },
+      {
+        "size": "XL",
+        "stock": 25
+      }
+    ],
+    "sortOrder": 0
+  },
+  {
+    "tagline": "Physique Enhancing",
+    "modelNote": "Model is 5'10\" 72kg wearing M",
+    "returnsFaqs": [
+      {
+        "q": "What is your return policy?",
+        "a": "You can request a return or exchange within 7 days of delivery. Items must be unused, unwashed and in their original packaging."
+      },
+      {
+        "q": "Do you offer size exchanges?",
+        "a": "Yes, subject to the new size being in stock."
+      },
+      {
+        "q": "How do I start a return?",
+        "a": "Submit a request on our Returns & Exchanges page with your order number and email."
+      },
+      {
+        "q": "Are there any charges?",
+        "a": "None if the item is defective or we sent the wrong one. For other returns a return-shipping fee may apply, and we tell you the amount before you confirm."
+      },
+      {
+        "q": "What if I receive a wrong or defective product?",
+        "a": "We replace it or refund you at no extra cost."
+      },
+      {
+        "q": "How long do refunds take?",
+        "a": "Refunds are processed within 10 business days of the return reaching us."
+      }
+    ],
+    "featured": true,
+    "active": true,
+    "category": "T-Shirts",
+    "collections": [
+      "all",
+      "essentials",
+      "limited-drop",
+      "tshirts"
+    ],
+    "description": "The perfect fitted tee: close where it should be, relaxed where it matters.\n\nA clean crew-neck T-shirt made for everyday wear. It follows the chest and arms, stays easy through the midsection, and has no loud graphics or oversized branding, so it works with jeans, cargos and trousers or under a jacket.\n\nCombed cotton keeps it soft and breathable. A touch of elastane adds stretch, so it moves with you and comes back to shape.\n\nKey Features:\n• Fitted through the chest and arms, relaxed through the midsection\n• 95% combed cotton, 5% elastane\n• 200–220 GSM single jersey stretch fabric\n• Bio-washed for a smoother, softer feel\n• Rib-knit crew neck and durable stitching\n• Minimal design with no graphics\n• Checked for quality before dispatch\n\nMaterials:\n95% Combed Cotton, 5% Elastane. Single jersey stretch, 200–220 GSM.\n\nCare:\nMachine wash cold, inside out, with similar colours. Dry in shade. Do not bleach.",
+    "sizeGuide": {
+      "title": "Slim fit tee",
+      "note": "Between sizes? Size down for a more fitted look.",
+      "rows": [
+        {
+          "size": "XS",
+          "minKg": 50,
+          "maxKg": 59
+        },
+        {
+          "size": "S",
+          "minKg": 60,
+          "maxKg": 68
+        },
+        {
+          "size": "M",
+          "minKg": 69,
+          "maxKg": 76
+        },
+        {
+          "size": "L",
+          "minKg": 77,
+          "maxKg": 85
+        },
+        {
+          "size": "XL",
+          "minKg": 86,
+          "maxKg": 100
+        }
+      ],
+      "height": "Fits 160–195 cm",
+      "fitNote": "True to size · Slim fit"
+    },
+    "faqs": [
+      {
+        "q": "Is delivery free?",
+        "a": "Yes. Delivery across India is included in the price when you pay online. Cash on delivery adds Rs. 150 per order."
+      },
+      {
+        "q": "How long does delivery take?",
+        "a": "Orders are packed in 1–2 business days and usually arrive 5–7 business days after dispatch, depending on your location."
+      },
+      {
+        "q": "How does the fit feel?",
+        "a": "It is a body-fitted cut: close on the chest and arms, relaxed through the midsection. If you prefer more room, size up."
+      },
+      {
+        "q": "Is it breathable for daily wear?",
+        "a": "Yes, the cotton + elastane blend is soft, breathable, and comfortable enough for all-day wear while still giving stretch."
+      },
+      {
+        "q": "Is it good for workouts?",
+        "a": "Yes. Designed for both gym sessions and everyday wear. The breathable stretch fabric moves with you, while the fitted cut keeps you looking sharp all day."
+      },
+      {
+        "q": "Will it lose shape after washing?",
+        "a": "The elastane helps the fabric recover its shape. Wash cold, inside out, and dry in shade to keep it looking its best."
+      },
+      {
+        "q": "Where is the brand based?",
+        "a": "We are a homegrown Indian brand."
+      }
+    ],
+    "name": "PERFECT FIT TEE WHITE",
+    "slug": "perfect-fit-tee-white",
+    "price": 599,
+    "compareAtPrice": 799,
+    "unitNote": "",
+    "color": "WHITE",
+    "swatchImages": [
+      "/media/333dd.webp"
+    ],
+    "packOptions": [
+      {
+        "slug": "perfect-fit-tee-white",
+        "label": "1 Tee",
+        "unitLabel": "₹599/tee",
+        "price": 599,
+        "image": "/media/333dd.webp"
+      },
+      {
+        "slug": "perfect-fit-tee-2-pack",
+        "label": "2 Pack",
+        "unitLabel": "₹600/tee",
+        "price": 1200,
+        "image": "/media/rgvtb-1.webp"
+      },
+      {
+        "slug": "perfect-fit-tee-3-pack",
+        "label": "3 Pack",
+        "unitLabel": "₹600/tee",
+        "price": 1800,
+        "image": "/images/products/hdhdhd.webp"
+      }
+    ],
+    "images": [
+      "/media/333dd.webp",
+      "/images/products/img-3.webp",
+      "/images/products/img-4.webp",
+      "/images/products/img-5.webp"
+    ],
+    "videos": [],
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 25
+      },
+      {
+        "size": "S",
+        "stock": 25
+      },
+      {
+        "size": "M",
+        "stock": 25
+      },
+      {
+        "size": "L",
+        "stock": 25
+      },
+      {
+        "size": "XL",
+        "stock": 25
+      }
+    ],
+    "sortOrder": 0.5
+  },
+  {
+    "tagline": "Physique Enhancing",
+    "modelNote": "Model is 5'10\" 72kg wearing M",
+    "returnsFaqs": [
+      {
+        "q": "What is your return policy?",
+        "a": "You can request a return or exchange within 7 days of delivery. Items must be unused, unwashed and in their original packaging."
+      },
+      {
+        "q": "Do you offer size exchanges?",
+        "a": "Yes, subject to the new size being in stock."
+      },
+      {
+        "q": "How do I start a return?",
+        "a": "Submit a request on our Returns & Exchanges page with your order number and email."
+      },
+      {
+        "q": "Are there any charges?",
+        "a": "None if the item is defective or we sent the wrong one. For other returns a return-shipping fee may apply, and we tell you the amount before you confirm."
+      },
+      {
+        "q": "What if I receive a wrong or defective product?",
+        "a": "We replace it or refund you at no extra cost."
+      },
+      {
+        "q": "How long do refunds take?",
+        "a": "Refunds are processed within 10 business days of the return reaching us."
+      }
+    ],
+    "featured": true,
+    "active": true,
+    "category": "T-Shirts",
+    "collections": [
+      "all",
+      "essentials",
+      "limited-drop",
+      "tshirts"
+    ],
+    "description": "The perfect fitted tee: close where it should be, relaxed where it matters.\n\nA clean crew-neck T-shirt made for everyday wear. It follows the chest and arms, stays easy through the midsection, and has no loud graphics or oversized branding, so it works with jeans, cargos and trousers or under a jacket.\n\nCombed cotton keeps it soft and breathable. A touch of elastane adds stretch, so it moves with you and comes back to shape.\n\nKey Features:\n• Fitted through the chest and arms, relaxed through the midsection\n• 95% combed cotton, 5% elastane\n• 200–220 GSM single jersey stretch fabric\n• Bio-washed for a smoother, softer feel\n• Rib-knit crew neck and durable stitching\n• Minimal design with no graphics\n• Checked for quality before dispatch\n\nMaterials:\n95% Combed Cotton, 5% Elastane. Single jersey stretch, 200–220 GSM.\n\nCare:\nMachine wash cold, inside out, with similar colours. Dry in shade. Do not bleach.",
+    "sizeGuide": {
+      "title": "Slim fit tee",
+      "note": "Between sizes? Size down for a more fitted look.",
+      "rows": [
+        {
+          "size": "XS",
+          "minKg": 50,
+          "maxKg": 59
+        },
+        {
+          "size": "S",
+          "minKg": 60,
+          "maxKg": 68
+        },
+        {
+          "size": "M",
+          "minKg": 69,
+          "maxKg": 76
+        },
+        {
+          "size": "L",
+          "minKg": 77,
+          "maxKg": 85
+        },
+        {
+          "size": "XL",
+          "minKg": 86,
+          "maxKg": 100
+        }
+      ],
+      "height": "Fits 160–195 cm",
+      "fitNote": "True to size · Slim fit"
+    },
+    "faqs": [
+      {
+        "q": "Is delivery free?",
+        "a": "Yes. Delivery across India is included in the price when you pay online. Cash on delivery adds Rs. 150 per order."
+      },
+      {
+        "q": "How long does delivery take?",
+        "a": "Orders are packed in 1–2 business days and usually arrive 5–7 business days after dispatch, depending on your location."
+      },
+      {
+        "q": "How does the fit feel?",
+        "a": "It is a body-fitted cut: close on the chest and arms, relaxed through the midsection. If you prefer more room, size up."
+      },
+      {
+        "q": "Is it breathable for daily wear?",
+        "a": "Yes, the cotton + elastane blend is soft, breathable, and comfortable enough for all-day wear while still giving stretch."
+      },
+      {
+        "q": "Is it good for workouts?",
+        "a": "Yes. Designed for both gym sessions and everyday wear. The breathable stretch fabric moves with you, while the fitted cut keeps you looking sharp all day."
+      },
+      {
+        "q": "Will it lose shape after washing?",
+        "a": "The elastane helps the fabric recover its shape. Wash cold, inside out, and dry in shade to keep it looking its best."
+      },
+      {
+        "q": "Where is the brand based?",
+        "a": "We are a homegrown Indian brand."
+      }
+    ],
+    "name": "PERFECT FIT TEE 2-PACK",
+    "slug": "perfect-fit-tee-2-pack",
+    "price": 1200,
+    "compareAtPrice": 1598,
+    "unitNote": "Rs. 600 per tee",
+    "packOptions": [
+      {
+        "slug": "perfect-fit-tee",
+        "label": "1 Tee",
+        "unitLabel": "₹599/tee",
+        "price": 599,
+        "image": "/media/slimfit-1.webp"
+      },
+      {
+        "slug": "perfect-fit-tee-2-pack",
+        "label": "2 Pack",
+        "unitLabel": "₹600/tee",
+        "price": 1200,
+        "image": "/media/rgvtb-1.webp"
+      },
+      {
+        "slug": "perfect-fit-tee-3-pack",
+        "label": "3 Pack",
+        "unitLabel": "₹600/tee",
+        "price": 1800,
+        "image": "/images/products/hdhdhd.webp"
+      }
+    ],
+    "images": [
+      "/images/products/rgvtb.webp",
+      "/images/products/img-1.webp",
+      "/images/products/img-2.webp",
+      "/images/products/s3.webp",
+      "/images/products/img-3.webp",
+      "/images/products/img-4.webp",
+      "/images/products/img-5.webp"
+    ],
+    "videos": [
+      {
+        "src": "/videos/4723453aec5541adb5375c423c2bb155.mp4",
+        "poster": "/videos/4723453aec5541adb5375c423c2bb155.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/videos/d125e2caf5564b4daa445311099ccca4.mp4",
+        "poster": "/videos/d125e2caf5564b4daa445311099ccca4.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/videos/6edcc435853e40018a2ae56b94d0d66a.mp4",
+        "poster": "/videos/6edcc435853e40018a2ae56b94d0d66a.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/videos/dea2e20b26c844c0b68107642470f6b4.mp4",
+        "poster": "/videos/dea2e20b26c844c0b68107642470f6b4.jpg",
+        "caption": ""
+      }
+    ],
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 25
+      },
+      {
+        "size": "S",
+        "stock": 25
+      },
+      {
+        "size": "M",
+        "stock": 25
+      },
+      {
+        "size": "L",
+        "stock": 25
+      },
+      {
+        "size": "XL",
+        "stock": 25
+      }
+    ],
+    "sortOrder": 1
+  },
+  {
+    "tagline": "Physique Enhancing",
+    "modelNote": "Model is 5'10\" 72kg wearing M",
+    "returnsFaqs": [
+      {
+        "q": "What is your return policy?",
+        "a": "You can request a return or exchange within 7 days of delivery. Items must be unused, unwashed and in their original packaging."
+      },
+      {
+        "q": "Do you offer size exchanges?",
+        "a": "Yes, subject to the new size being in stock."
+      },
+      {
+        "q": "How do I start a return?",
+        "a": "Submit a request on our Returns & Exchanges page with your order number and email."
+      },
+      {
+        "q": "Are there any charges?",
+        "a": "None if the item is defective or we sent the wrong one. For other returns a return-shipping fee may apply, and we tell you the amount before you confirm."
+      },
+      {
+        "q": "What if I receive a wrong or defective product?",
+        "a": "We replace it or refund you at no extra cost."
+      },
+      {
+        "q": "How long do refunds take?",
+        "a": "Refunds are processed within 10 business days of the return reaching us."
+      }
+    ],
+    "featured": true,
+    "active": true,
+    "category": "T-Shirts",
+    "collections": [
+      "all",
+      "essentials",
+      "limited-drop",
+      "tshirts"
+    ],
+    "description": "The perfect fitted tee: close where it should be, relaxed where it matters.\n\nA clean crew-neck T-shirt made for everyday wear. It follows the chest and arms, stays easy through the midsection, and has no loud graphics or oversized branding, so it works with jeans, cargos and trousers or under a jacket.\n\nCombed cotton keeps it soft and breathable. A touch of elastane adds stretch, so it moves with you and comes back to shape.\n\nKey Features:\n• Fitted through the chest and arms, relaxed through the midsection\n• 95% combed cotton, 5% elastane\n• 200–220 GSM single jersey stretch fabric\n• Bio-washed for a smoother, softer feel\n• Rib-knit crew neck and durable stitching\n• Minimal design with no graphics\n• Checked for quality before dispatch\n\nMaterials:\n95% Combed Cotton, 5% Elastane. Single jersey stretch, 200–220 GSM.\n\nCare:\nMachine wash cold, inside out, with similar colours. Dry in shade. Do not bleach.",
+    "sizeGuide": {
+      "title": "Slim fit tee",
+      "note": "Between sizes? Size down for a more fitted look.",
+      "rows": [
+        {
+          "size": "XS",
+          "minKg": 50,
+          "maxKg": 59
+        },
+        {
+          "size": "S",
+          "minKg": 60,
+          "maxKg": 68
+        },
+        {
+          "size": "M",
+          "minKg": 69,
+          "maxKg": 76
+        },
+        {
+          "size": "L",
+          "minKg": 77,
+          "maxKg": 85
+        },
+        {
+          "size": "XL",
+          "minKg": 86,
+          "maxKg": 100
+        }
+      ],
+      "height": "Fits 160–195 cm",
+      "fitNote": "True to size · Slim fit"
+    },
+    "faqs": [
+      {
+        "q": "Is delivery free?",
+        "a": "Yes. Delivery across India is included in the price when you pay online. Cash on delivery adds Rs. 150 per order."
+      },
+      {
+        "q": "How long does delivery take?",
+        "a": "Orders are packed in 1–2 business days and usually arrive 5–7 business days after dispatch, depending on your location."
+      },
+      {
+        "q": "How does the fit feel?",
+        "a": "It is a body-fitted cut: close on the chest and arms, relaxed through the midsection. If you prefer more room, size up."
+      },
+      {
+        "q": "Is it breathable for daily wear?",
+        "a": "Yes, the cotton + elastane blend is soft, breathable, and comfortable enough for all-day wear while still giving stretch."
+      },
+      {
+        "q": "Is it good for workouts?",
+        "a": "Yes. Designed for both gym sessions and everyday wear. The breathable stretch fabric moves with you, while the fitted cut keeps you looking sharp all day."
+      },
+      {
+        "q": "Will it lose shape after washing?",
+        "a": "The elastane helps the fabric recover its shape. Wash cold, inside out, and dry in shade to keep it looking its best."
+      },
+      {
+        "q": "Where is the brand based?",
+        "a": "We are a homegrown Indian brand."
+      }
+    ],
+    "name": "PERFECT FIT TEE 3-PACK",
+    "slug": "perfect-fit-tee-3-pack",
+    "price": 1800,
+    "compareAtPrice": 2397,
+    "unitNote": "Rs. 600 per tee",
+    "packOptions": [
+      {
+        "slug": "perfect-fit-tee",
+        "label": "1 Tee",
+        "unitLabel": "₹599/tee",
+        "price": 599,
+        "image": "/media/slimfit-1.webp"
+      },
+      {
+        "slug": "perfect-fit-tee-2-pack",
+        "label": "2 Pack",
+        "unitLabel": "₹600/tee",
+        "price": 1200,
+        "image": "/media/rgvtb-1.webp"
+      },
+      {
+        "slug": "perfect-fit-tee-3-pack",
+        "label": "3 Pack",
+        "unitLabel": "₹600/tee",
+        "price": 1800,
+        "image": "/images/products/hdhdhd.webp"
+      }
+    ],
+    "images": [
+      "/images/products/hdhdhd.webp",
+      "/images/products/img-1.webp",
+      "/images/products/img-2.webp",
+      "/images/products/s3.webp",
+      "/images/products/img-3.webp",
+      "/images/products/img-4.webp",
+      "/images/products/img-5.webp",
+      "/images/products/iiuiu.webp"
+    ],
+    "videos": [
+      {
+        "src": "/videos/4723453aec5541adb5375c423c2bb155.mp4",
+        "poster": "/videos/4723453aec5541adb5375c423c2bb155.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/videos/d125e2caf5564b4daa445311099ccca4.mp4",
+        "poster": "/videos/d125e2caf5564b4daa445311099ccca4.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/videos/6edcc435853e40018a2ae56b94d0d66a.mp4",
+        "poster": "/videos/6edcc435853e40018a2ae56b94d0d66a.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/videos/dea2e20b26c844c0b68107642470f6b4.mp4",
+        "poster": "/videos/dea2e20b26c844c0b68107642470f6b4.jpg",
+        "caption": ""
+      }
+    ],
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 25
+      },
+      {
+        "size": "S",
+        "stock": 25
+      },
+      {
+        "size": "M",
+        "stock": 25
+      },
+      {
+        "size": "L",
+        "stock": 25
+      },
+      {
+        "size": "XL",
+        "stock": 25
+      }
+    ],
+    "sortOrder": 2
+  },
+  {
+    "tagline": "Physique Enhancing",
+    "modelNote": "Model is 5'10\" 72kg wearing M",
+    "returnsFaqs": [
+      {
+        "q": "What is your return policy?",
+        "a": "You can request a return or exchange within 7 days of delivery. Items must be unused, unwashed and in their original packaging."
+      },
+      {
+        "q": "Do you offer size exchanges?",
+        "a": "Yes, subject to the new size being in stock."
+      },
+      {
+        "q": "How do I start a return?",
+        "a": "Submit a request on our Returns & Exchanges page with your order number and email."
+      },
+      {
+        "q": "Are there any charges?",
+        "a": "None if the item is defective or we sent the wrong one. For other returns a return-shipping fee may apply, and we tell you the amount before you confirm."
+      },
+      {
+        "q": "What if I receive a wrong or defective product?",
+        "a": "We replace it or refund you at no extra cost."
+      },
+      {
+        "q": "How long do refunds take?",
+        "a": "Refunds are processed within 10 business days of the return reaching us."
+      }
+    ],
+    "featured": true,
+    "active": true,
+    "name": "PERFECT FIT HENLEY",
+    "slug": "perfect-fit-henley",
+    "category": "Henleys",
+    "collections": [
+      "all",
+      "essentials",
+      "limited-drop"
+    ],
+    "price": 1499,
+    "color": "Black",
+    "swatchImages": [
+      "/media/blackhenleyprofileportrait.webp"
+    ],
+    "images": [
+      "/images/products/eg54g4g.webp",
+      "/images/products/henley-side-1-2.webp",
+      "/images/products/henley-full-body-2.webp",
+      "/images/products/henley-side-2-2.webp",
+      "/images/products/close-up-henley.webp"
+    ],
+    "videos": [
+      {
+        "src": "/videos/4723453aec5541adb5375c423c2bb155.mp4",
+        "poster": "/videos/4723453aec5541adb5375c423c2bb155.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/videos/d125e2caf5564b4daa445311099ccca4.mp4",
+        "poster": "/videos/d125e2caf5564b4daa445311099ccca4.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/videos/6edcc435853e40018a2ae56b94d0d66a.mp4",
+        "poster": "/videos/6edcc435853e40018a2ae56b94d0d66a.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/videos/dea2e20b26c844c0b68107642470f6b4.mp4",
+        "poster": "/videos/dea2e20b26c844c0b68107642470f6b4.jpg",
+        "caption": ""
+      }
+    ],
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 25
+      },
+      {
+        "size": "S",
+        "stock": 25
+      },
+      {
+        "size": "M",
+        "stock": 25
+      },
+      {
+        "size": "L",
+        "stock": 25
+      },
+      {
+        "size": "XL",
+        "stock": 25
+      }
+    ],
+    "description": "The perfect balance of fit, comfort and everyday style.\n\nIntroducing the ZORO Cotton Rib Henley. A modern essential designed to elevate your everyday wardrobe with a flattering silhouette and timeless appeal.\n\nCrafted from a premium 92% Cotton and 8% Elastane blend, the fabric combines the natural softness and breathability of cotton with added stretch for a comfortable, flexible fit. Its distinctive ribbed texture adds depth and structure, while the fitted silhouette enhances your chest, shoulders and arms.\n\nFinished with a classic Henley neckline, this piece brings together effortless style and a physique-enhancing fit. Wear it on its own or layer it for a clean, elevated look.\n\nKey Features:\n• Physique-enhancing athletic fit\n• Premium cotton-rich ribbed fabric\n• 92% Cotton / 8% Elastane blend\n• Soft, breathable and stretchable construction\n• Classic Henley neckline with button detailing\n• Ribbed texture for a premium, structured look\n• Designed to accentuate the chest, shoulders and arms\n• Perfect for everyday wear and casual styling\n\nMaterials:\n92% Cotton, 8% Elastane. A premium cotton-rich blend offering natural softness, breathability and comfortable stretch.",
+    "sizeGuide": {
+      "title": "RIBBED COTTON HENLEY",
+      "note": "Between sizes? Size down for a more fitted look.",
+      "rows": [
+        {
+          "size": "XS",
+          "minKg": 50,
+          "maxKg": 59
+        },
+        {
+          "size": "S",
+          "minKg": 60,
+          "maxKg": 68
+        },
+        {
+          "size": "M",
+          "minKg": 69,
+          "maxKg": 76
+        },
+        {
+          "size": "L",
+          "minKg": 77,
+          "maxKg": 85
+        },
+        {
+          "size": "XL",
+          "minKg": 86,
+          "maxKg": 100
+        }
+      ],
+      "height": "Fits 160–195 cm",
+      "fitNote": "True to size · Slim fit"
+    },
+    "faqs": [
+      {
+        "q": "Is delivery free?",
+        "a": "Yes. Delivery across India is included in the price when you pay online. Cash on delivery adds Rs. 150 per order."
+      },
+      {
+        "q": "How long does delivery take?",
+        "a": "Orders are packed in 1–2 business days and usually arrive 5–7 business days after dispatch, depending on your location."
+      },
+      {
+        "q": "How does the Henley fit?",
+        "a": "It features a fitted athletic silhouette designed to enhance your chest, shoulders and arms while maintaining a comfortable fit around the midsection. If you prefer a more relaxed fit, we recommend sizing up."
+      },
+      {
+        "q": "What material is it made from?",
+        "a": "Our Cotton Rib Henley is crafted from a premium 92% Cotton and 8% Elastane blend, combining natural softness and breathability with comfortable stretch."
+      },
+      {
+        "q": "Is the fabric stretchable?",
+        "a": "Yes. The 8% Elastane provides added flexibility, allowing the fabric to stretch comfortably and move with your body."
+      },
+      {
+        "q": "Is the fabric breathable?",
+        "a": "Yes. Its cotton-rich construction offers natural breathability and softness, making it comfortable for everyday wear."
+      },
+      {
+        "q": "Can I wear it casually?",
+        "a": "Absolutely. The classic Henley neckline and ribbed texture make it easy to style with jeans, cargos, trousers and everyday bottoms."
+      },
+      {
+        "q": "Where is the brand based?",
+        "a": "We are a homegrown Indian brand."
+      }
+    ],
+    "sortOrder": 3
+  },
+  {
+    "tagline": "Physique Enhancing",
+    "modelNote": "Model is 5'10\" 72kg wearing M",
+    "returnsFaqs": [
+      {
+        "q": "What is your return policy?",
+        "a": "You can request a return or exchange within 7 days of delivery. Items must be unused, unwashed and in their original packaging."
+      },
+      {
+        "q": "Do you offer size exchanges?",
+        "a": "Yes, subject to the new size being in stock."
+      },
+      {
+        "q": "How do I start a return?",
+        "a": "Submit a request on our Returns & Exchanges page with your order number and email."
+      },
+      {
+        "q": "Are there any charges?",
+        "a": "None if the item is defective or we sent the wrong one. For other returns a return-shipping fee may apply, and we tell you the amount before you confirm."
+      },
+      {
+        "q": "What if I receive a wrong or defective product?",
+        "a": "We replace it or refund you at no extra cost."
+      },
+      {
+        "q": "How long do refunds take?",
+        "a": "Refunds are processed within 10 business days of the return reaching us."
+      }
+    ],
+    "featured": true,
+    "active": true,
+    "name": "PERFECT FIT QUARTER ZIP",
+    "slug": "perfect-fit-quarter-zip",
+    "category": "Quarter Zips",
+    "collections": [
+      "all",
+      "essentials",
+      "limited-drop"
+    ],
+    "price": 1499,
+    "color": "Black Athletic Fit",
+    "swatchImages": [
+      "/images/products/evtrg.webp",
+      "/media/second-image.webp"
+    ],
+    "images": [
+      "/images/products/evtrg.webp",
+      "/images/products/eyy5454y.webp",
+      "/images/products/new-side.webp",
+      "/images/products/blackqzip4.webp",
+      "/images/products/rvgrg.webp",
+      "/images/products/hhh.webp"
+    ],
+    "videos": [
+      {
+        "src": "/videos/9166323781414c45a10602aedf083c8c.mp4",
+        "poster": "/videos/9166323781414c45a10602aedf083c8c.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/videos/bd3959b96aba407c991e6a1d725e3449.mp4",
+        "poster": "/videos/bd3959b96aba407c991e6a1d725e3449.jpg",
+        "caption": ""
+      }
+    ],
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 25
+      },
+      {
+        "size": "S",
+        "stock": 25
+      },
+      {
+        "size": "M",
+        "stock": 25
+      },
+      {
+        "size": "L",
+        "stock": 25
+      },
+      {
+        "size": "XL",
+        "stock": 25
+      }
+    ],
+    "description": "Built to move. Designed to stand out.\n\nMeet the ZORO Athletic Quarter Zip. A modern performance essential designed to elevate your everyday look while keeping you comfortable through every movement.\n\nCrafted from a premium Nylon + Spandex blend, it delivers a lightweight, flexible feel with a smooth finish and sleek athletic silhouette. The structured fit enhances your upper body while allowing unrestricted movement.\n\nWhether you're heading to the gym, stepping out, or layering up, this is the one piece that effortlessly brings performance and style together.\n\nKey Features:\n• Athletic fit designed to enhance your physique\n• Premium Nylon + Spandex stretch fabric\n• Lightweight construction for everyday comfort\n• Quarter-zip neckline for adjustable styling\n• Flexible fabric that moves with your body\n• Clean, minimal design for versatile styling\n• Ideal for training, travel and everyday wear\n\nMaterials:\nPremium Nylon + Spandex blend for flexibility, a smooth feel and comfortable movement.",
+    "sizeGuide": {
+      "title": "Fitted quarter zips",
+      "note": "Between sizes? Size down for a more fitted look.",
+      "rows": [
+        {
+          "size": "XS",
+          "minKg": 50,
+          "maxKg": 59
+        },
+        {
+          "size": "S",
+          "minKg": 60,
+          "maxKg": 68
+        },
+        {
+          "size": "M",
+          "minKg": 69,
+          "maxKg": 76
+        },
+        {
+          "size": "L",
+          "minKg": 77,
+          "maxKg": 85
+        },
+        {
+          "size": "XL",
+          "minKg": 86,
+          "maxKg": 100
+        }
+      ],
+      "height": "Fits 160–195 cm",
+      "fitNote": "True to size · Slim fit"
+    },
+    "faqs": [
+      {
+        "q": "Is delivery free?",
+        "a": "Yes. Delivery across India is included in the price when you pay online. Cash on delivery adds Rs. 150 per order."
+      },
+      {
+        "q": "How long does delivery take?",
+        "a": "Orders are packed in 1–2 business days and usually arrive 5–7 business days after dispatch, depending on your location."
+      },
+      {
+        "q": "How does the Q-Zip fit?",
+        "a": "It features an athletic fit designed to sit comfortably on your upper body while allowing natural movement. If you prefer a more relaxed fit, we recommend sizing up."
+      },
+      {
+        "q": "What material is it made from?",
+        "a": "Our Q-Zips are made using a premium Nylon + Spandex blend, offering a smooth feel, flexibility and comfortable stretch."
+      },
+      {
+        "q": "Can I wear it to the gym?",
+        "a": "Absolutely. Its flexible construction and athletic fit make it suitable for gym sessions, training and everyday activities."
+      },
+      {
+        "q": "Can I wear it casually?",
+        "a": "Definitely. Its minimal design makes it easy to style with joggers, cargos and everyday bottoms."
+      },
+      {
+        "q": "Is the fabric stretchable?",
+        "a": "Yes. The Spandex blend provides flexibility and stretch, allowing comfortable movement without feeling restrictive."
+      },
+      {
+        "q": "Where is the brand based?",
+        "a": "We are a homegrown Indian brand."
+      }
+    ],
+    "sortOrder": 4
+  },
+  {
+    "tagline": "Physique Enhancing",
+    "modelNote": "Model is 5'10\" 72kg wearing M",
+    "returnsFaqs": [
+      {
+        "q": "What is your return policy?",
+        "a": "You can request a return or exchange within 7 days of delivery. Items must be unused, unwashed and in their original packaging."
+      },
+      {
+        "q": "Do you offer size exchanges?",
+        "a": "Yes, subject to the new size being in stock."
+      },
+      {
+        "q": "How do I start a return?",
+        "a": "Submit a request on our Returns & Exchanges page with your order number and email."
+      },
+      {
+        "q": "Are there any charges?",
+        "a": "None if the item is defective or we sent the wrong one. For other returns a return-shipping fee may apply, and we tell you the amount before you confirm."
+      },
+      {
+        "q": "What if I receive a wrong or defective product?",
+        "a": "We replace it or refund you at no extra cost."
+      },
+      {
+        "q": "How long do refunds take?",
+        "a": "Refunds are processed within 10 business days of the return reaching us."
+      }
+    ],
+    "featured": true,
+    "active": true,
+    "name": "RIB TANK 3-PACK",
+    "slug": "rib-tank-3-pack",
+    "category": "Tanks",
+    "collections": [
+      "all",
+      "essentials",
+      "limited-drop",
+      "tanks"
+    ],
+    "price": 1799,
+    "unitNote": "Rs. 599 per tank",
+    "color": "BLACK WHITE GREY",
+    "packLabel": "Pack of 3",
+    "swatchImages": [
+      "/media/tvtr53.webp",
+      "/media/ns3.webp",
+      "/media/555555777777.webp"
+    ],
+    "images": [
+      "/images/products/out-pdp.webp",
+      "/images/products/333-a0397d77-4f91-4c08-966f-84754d90762d.webp",
+      "/images/products/effe.webp",
+      "/images/products/pdpimg3.webp",
+      "/images/products/333-1.webp",
+      "/images/products/eee.webp",
+      "/images/products/ribtexture.webp"
+    ],
+    "videos": [
+      {
+        "src": "/videos/0334f4a4aced4eceab9c2f8cd50e7372.mp4",
+        "poster": "/videos/0334f4a4aced4eceab9c2f8cd50e7372.jpg",
+        "caption": "Makes average physiques look aesthetic"
+      },
+      {
+        "src": "/videos/2ac7376ab8434a098e9fbaf06267e923.mp4",
+        "poster": "/videos/2ac7376ab8434a098e9fbaf06267e923.jpg",
+        "caption": "High chest & back fit that looks unfairly good"
+      },
+      {
+        "src": "/videos/e8502c9e79b341b4b78342e8204fc08a.mp4",
+        "poster": "/videos/e8502c9e79b341b4b78342e8204fc08a.jpg",
+        "caption": "Keeps its shape, wash after wash"
+      }
+    ],
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 25
+      },
+      {
+        "size": "S",
+        "stock": 25
+      },
+      {
+        "size": "M",
+        "stock": 25
+      },
+      {
+        "size": "L",
+        "stock": 25
+      },
+      {
+        "size": "XL",
+        "stock": 25
+      }
+    ],
+    "description": "Built to sculpt, support, and perform. This compression tank is engineered to hug your physique, enhance muscle definition, and keep you cool whether you're training hard or styling it casually.\n\nIt’s not just about looks. The stretch fabric moves with your body and keeps you dry throughout the day.\n\nKey Features:\n• Body-hugging compression fit that enhances physique\n• Sweat-wicking fabric to keep you dry and fresh\n• 4-way stretch for unrestricted movement\n• Lightweight, second-skin feel\n• Shape-retaining structure that doesn’t loosen over time\n\nMaterials:\nPremium Cotton + Elastane blend for breathability, comfort, stretch, and long-lasting fit.",
+    "sizeGuide": {
+      "title": "RIB TANKS",
+      "note": "Stuck between two sizes? Go with the smaller one.",
+      "rows": [
+        {
+          "size": "XS",
+          "minKg": 46,
+          "maxKg": 54
+        },
+        {
+          "size": "S",
+          "minKg": 55,
+          "maxKg": 68
+        },
+        {
+          "size": "M",
+          "minKg": 69,
+          "maxKg": 83
+        },
+        {
+          "size": "L",
+          "minKg": 84,
+          "maxKg": 95
+        },
+        {
+          "size": "XL",
+          "minKg": 96,
+          "maxKg": 113
+        }
+      ],
+      "height": "Fits 160–190 cm",
+      "fitNote": "True to size · Fitted cut"
+    },
+    "faqs": [
+      {
+        "q": "Is delivery free?",
+        "a": "Yes. Delivery across India is included in the price when you pay online. Cash on delivery adds Rs. 150 per order."
+      },
+      {
+        "q": "How long does delivery take?",
+        "a": "Orders are packed in 1–2 business days and usually arrive 5–7 business days after dispatch, depending on your location."
+      },
+      {
+        "q": "How does the fit feel?",
+        "a": "It is a body-fitted cut: close on the chest and arms, relaxed through the midsection. If you prefer more room, size up."
+      },
+      {
+        "q": "Is it breathable for daily wear?",
+        "a": "Yes, the cotton + elastane blend is soft, breathable, and comfortable enough for all-day wear while still giving stretch."
+      },
+      {
+        "q": "Is it good for workouts?",
+        "a": "Yes. Designed for both gym sessions and everyday wear. The breathable stretch fabric moves with you, while the fitted cut keeps you looking sharp all day."
+      },
+      {
+        "q": "Will it lose shape after washing?",
+        "a": "The elastane helps the fabric recover its shape. Wash cold, inside out, and dry in shade to keep it looking its best."
+      },
+      {
+        "q": "Where is the brand based?",
+        "a": "We are a homegrown Indian brand."
+      }
+    ],
+    "sortOrder": 5
+  },
+  {
+    "tagline": "Physique Enhancing",
+    "modelNote": "Model is 5'10\" 72kg wearing M",
+    "returnsFaqs": [
+      {
+        "q": "What is your return policy?",
+        "a": "You can request a return or exchange within 7 days of delivery. Items must be unused, unwashed and in their original packaging."
+      },
+      {
+        "q": "Do you offer size exchanges?",
+        "a": "Yes, subject to the new size being in stock."
+      },
+      {
+        "q": "How do I start a return?",
+        "a": "Submit a request on our Returns & Exchanges page with your order number and email."
+      },
+      {
+        "q": "Are there any charges?",
+        "a": "None if the item is defective or we sent the wrong one. For other returns a return-shipping fee may apply, and we tell you the amount before you confirm."
+      },
+      {
+        "q": "What if I receive a wrong or defective product?",
+        "a": "We replace it or refund you at no extra cost."
+      },
+      {
+        "q": "How long do refunds take?",
+        "a": "Refunds are processed within 10 business days of the return reaching us."
+      }
+    ],
+    "featured": true,
+    "active": true,
+    "category": "T-Shirts",
+    "collections": [
+      "all",
+      "essentials",
+      "limited-drop",
+      "tshirts"
+    ],
+    "description": "The perfect fitted tee: close where it should be, relaxed where it matters.\n\nA clean crew-neck T-shirt made for everyday wear. It follows the chest and arms, stays easy through the midsection, and has no loud graphics or oversized branding, so it works with jeans, cargos and trousers or under a jacket.\n\nCombed cotton keeps it soft and breathable. A touch of elastane adds stretch, so it moves with you and comes back to shape.\n\nKey Features:\n• Fitted through the chest and arms, relaxed through the midsection\n• 95% combed cotton, 5% elastane\n• 200–220 GSM single jersey stretch fabric\n• Bio-washed for a smoother, softer feel\n• Rib-knit crew neck and durable stitching\n• Minimal design with no graphics\n• Checked for quality before dispatch\n\nMaterials:\n95% Combed Cotton, 5% Elastane. Single jersey stretch, 200–220 GSM.\n\nCare:\nMachine wash cold, inside out, with similar colours. Dry in shade. Do not bleach.",
+    "sizeGuide": {
+      "title": "Slim fit tee",
+      "note": "Between sizes? Size down for a more fitted look.",
+      "rows": [
+        {
+          "size": "XS",
+          "minKg": 50,
+          "maxKg": 59
+        },
+        {
+          "size": "S",
+          "minKg": 60,
+          "maxKg": 68
+        },
+        {
+          "size": "M",
+          "minKg": 69,
+          "maxKg": 76
+        },
+        {
+          "size": "L",
+          "minKg": 77,
+          "maxKg": 85
+        },
+        {
+          "size": "XL",
+          "minKg": 86,
+          "maxKg": 100
+        }
+      ],
+      "height": "Fits 160–195 cm",
+      "fitNote": "True to size · Slim fit"
+    },
+    "faqs": [
+      {
+        "q": "Is delivery free?",
+        "a": "Yes. Delivery across India is included in the price when you pay online. Cash on delivery adds Rs. 150 per order."
+      },
+      {
+        "q": "How long does delivery take?",
+        "a": "Orders are packed in 1–2 business days and usually arrive 5–7 business days after dispatch, depending on your location."
+      },
+      {
+        "q": "How does the fit feel?",
+        "a": "It is a body-fitted cut: close on the chest and arms, relaxed through the midsection. If you prefer more room, size up."
+      },
+      {
+        "q": "Is it breathable for daily wear?",
+        "a": "Yes, the cotton + elastane blend is soft, breathable, and comfortable enough for all-day wear while still giving stretch."
+      },
+      {
+        "q": "Is it good for workouts?",
+        "a": "Yes. Designed for both gym sessions and everyday wear. The breathable stretch fabric moves with you, while the fitted cut keeps you looking sharp all day."
+      },
+      {
+        "q": "Will it lose shape after washing?",
+        "a": "The elastane helps the fabric recover its shape. Wash cold, inside out, and dry in shade to keep it looking its best."
+      },
+      {
+        "q": "Where is the brand based?",
+        "a": "We are a homegrown Indian brand."
+      }
+    ],
+    "name": "PERFECT FIT TEE 4-PACK",
+    "slug": "perfect-fit-tee-4-pack",
+    "price": 2400,
+    "compareAtPrice": 3196,
+    "unitNote": "Rs. 600 per tee",
+    "packOptions": [
+      {
+        "slug": "perfect-fit-tee",
+        "label": "1 Tee",
+        "unitLabel": "₹599/tee",
+        "price": 599,
+        "image": "/media/slimfit-1.webp"
+      },
+      {
+        "slug": "perfect-fit-tee-2-pack",
+        "label": "2 Pack",
+        "unitLabel": "₹600/tee",
+        "price": 1200,
+        "image": "/media/rgvtb-1.webp"
+      },
+      {
+        "slug": "perfect-fit-tee-4-pack",
+        "label": "4 Pack",
+        "unitLabel": "₹600/tee",
+        "price": 2400,
+        "image": "/media/grbvt53rb.webp"
+      }
+    ],
+    "images": [
+      "/images/products/rtgt.webp",
+      "/images/products/img-1.webp",
+      "/images/products/img-2.webp",
+      "/images/products/s3.webp",
+      "/images/products/img-3.webp",
+      "/images/products/img-4.webp",
+      "/images/products/img-5.webp"
+    ],
+    "videos": [
+      {
+        "src": "/videos/4723453aec5541adb5375c423c2bb155.mp4",
+        "poster": "/videos/4723453aec5541adb5375c423c2bb155.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/videos/d125e2caf5564b4daa445311099ccca4.mp4",
+        "poster": "/videos/d125e2caf5564b4daa445311099ccca4.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/videos/6edcc435853e40018a2ae56b94d0d66a.mp4",
+        "poster": "/videos/6edcc435853e40018a2ae56b94d0d66a.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/videos/dea2e20b26c844c0b68107642470f6b4.mp4",
+        "poster": "/videos/dea2e20b26c844c0b68107642470f6b4.jpg",
+        "caption": ""
+      }
+    ],
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 25
+      },
+      {
+        "size": "S",
+        "stock": 25
+      },
+      {
+        "size": "M",
+        "stock": 25
+      },
+      {
+        "size": "L",
+        "stock": 25
+      },
+      {
+        "size": "XL",
+        "stock": 25
+      }
+    ],
+    "sortOrder": 6
+  },
+  {
+    "tagline": "Physique Enhancing",
+    "modelNote": "Model is 5'10\" 72kg wearing M",
+    "returnsFaqs": [
+      {
+        "q": "What is your return policy?",
+        "a": "You can request a return or exchange within 7 days of delivery. Items must be unused, unwashed and in their original packaging."
+      },
+      {
+        "q": "Do you offer size exchanges?",
+        "a": "Yes, subject to the new size being in stock."
+      },
+      {
+        "q": "How do I start a return?",
+        "a": "Submit a request on our Returns & Exchanges page with your order number and email."
+      },
+      {
+        "q": "Are there any charges?",
+        "a": "None if the item is defective or we sent the wrong one. For other returns a return-shipping fee may apply, and we tell you the amount before you confirm."
+      },
+      {
+        "q": "What if I receive a wrong or defective product?",
+        "a": "We replace it or refund you at no extra cost."
+      },
+      {
+        "q": "How long do refunds take?",
+        "a": "Refunds are processed within 10 business days of the return reaching us."
+      }
+    ],
+    "featured": true,
+    "active": true,
+    "category": "T-Shirts",
+    "collections": [
+      "all",
+      "essentials",
+      "limited-drop",
+      "tshirts"
+    ],
+    "description": "The perfect fitted tee: close where it should be, relaxed where it matters.\n\nA clean crew-neck T-shirt made for everyday wear. It follows the chest and arms, stays easy through the midsection, and has no loud graphics or oversized branding, so it works with jeans, cargos and trousers or under a jacket.\n\nCombed cotton keeps it soft and breathable. A touch of elastane adds stretch, so it moves with you and comes back to shape.\n\nKey Features:\n• Fitted through the chest and arms, relaxed through the midsection\n• 95% combed cotton, 5% elastane\n• 200–220 GSM single jersey stretch fabric\n• Bio-washed for a smoother, softer feel\n• Rib-knit crew neck and durable stitching\n• Minimal design with no graphics\n• Checked for quality before dispatch\n\nMaterials:\n95% Combed Cotton, 5% Elastane. Single jersey stretch, 200–220 GSM.\n\nCare:\nMachine wash cold, inside out, with similar colours. Dry in shade. Do not bleach.",
+    "sizeGuide": {
+      "title": "Slim fit tee",
+      "note": "Between sizes? Size down for a more fitted look.",
+      "rows": [
+        {
+          "size": "XS",
+          "minKg": 50,
+          "maxKg": 59
+        },
+        {
+          "size": "S",
+          "minKg": 60,
+          "maxKg": 68
+        },
+        {
+          "size": "M",
+          "minKg": 69,
+          "maxKg": 76
+        },
+        {
+          "size": "L",
+          "minKg": 77,
+          "maxKg": 85
+        },
+        {
+          "size": "XL",
+          "minKg": 86,
+          "maxKg": 100
+        }
+      ],
+      "height": "Fits 160–195 cm",
+      "fitNote": "True to size · Slim fit"
+    },
+    "faqs": [
+      {
+        "q": "Is delivery free?",
+        "a": "Yes. Delivery across India is included in the price when you pay online. Cash on delivery adds Rs. 150 per order."
+      },
+      {
+        "q": "How long does delivery take?",
+        "a": "Orders are packed in 1–2 business days and usually arrive 5–7 business days after dispatch, depending on your location."
+      },
+      {
+        "q": "How does the fit feel?",
+        "a": "It is a body-fitted cut: close on the chest and arms, relaxed through the midsection. If you prefer more room, size up."
+      },
+      {
+        "q": "Is it breathable for daily wear?",
+        "a": "Yes, the cotton + elastane blend is soft, breathable, and comfortable enough for all-day wear while still giving stretch."
+      },
+      {
+        "q": "Is it good for workouts?",
+        "a": "Yes. Designed for both gym sessions and everyday wear. The breathable stretch fabric moves with you, while the fitted cut keeps you looking sharp all day."
+      },
+      {
+        "q": "Will it lose shape after washing?",
+        "a": "The elastane helps the fabric recover its shape. Wash cold, inside out, and dry in shade to keep it looking its best."
+      },
+      {
+        "q": "Where is the brand based?",
+        "a": "We are a homegrown Indian brand."
+      }
+    ],
+    "name": "PERFECT FIT TEE 2-PACK BLACK",
+    "slug": "perfect-fit-tee-2-pack-black",
+    "price": 1200,
+    "compareAtPrice": 1598,
+    "unitNote": "Rs. 600 per tee",
+    "packOptions": [
+      {
+        "slug": "perfect-fit-tee",
+        "label": "1 Tee",
+        "unitLabel": "₹599/tee",
+        "price": 599,
+        "image": "/media/slimfit-1.webp"
+      },
+      {
+        "slug": "perfect-fit-tee-2-pack",
+        "label": "2 Pack",
+        "unitLabel": "₹600/tee",
+        "price": 1200,
+        "image": "/media/rgvtb-1.webp"
+      },
+      {
+        "slug": "perfect-fit-tee-3-pack",
+        "label": "3 Pack",
+        "unitLabel": "₹600/tee",
+        "price": 1800,
+        "image": "/images/products/hdhdhd.webp"
+      }
+    ],
+    "images": [
+      "/images/products/egtrgt5.webp",
+      "/images/products/img-1.webp",
+      "/images/products/img-2.webp",
+      "/images/products/s3.webp"
+    ],
+    "videos": [
+      {
+        "src": "/videos/4723453aec5541adb5375c423c2bb155.mp4",
+        "poster": "/videos/4723453aec5541adb5375c423c2bb155.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/videos/d125e2caf5564b4daa445311099ccca4.mp4",
+        "poster": "/videos/d125e2caf5564b4daa445311099ccca4.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/videos/6edcc435853e40018a2ae56b94d0d66a.mp4",
+        "poster": "/videos/6edcc435853e40018a2ae56b94d0d66a.jpg",
+        "caption": ""
+      },
+      {
+        "src": "/videos/dea2e20b26c844c0b68107642470f6b4.mp4",
+        "poster": "/videos/dea2e20b26c844c0b68107642470f6b4.jpg",
+        "caption": ""
+      }
+    ],
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 25
+      },
+      {
+        "size": "S",
+        "stock": 25
+      },
+      {
+        "size": "M",
+        "stock": 25
+      },
+      {
+        "size": "L",
+        "stock": 25
+      },
+      {
+        "size": "XL",
+        "stock": 25
+      }
+    ],
+    "sortOrder": 7
+  },
+  {
+    "tagline": "Physique Enhancing",
+    "modelNote": "Model is 5'10\" 72kg wearing M",
+    "returnsFaqs": [
+      {
+        "q": "What is your return policy?",
+        "a": "You can request a return or exchange within 7 days of delivery. Items must be unused, unwashed and in their original packaging."
+      },
+      {
+        "q": "Do you offer size exchanges?",
+        "a": "Yes, subject to the new size being in stock."
+      },
+      {
+        "q": "How do I start a return?",
+        "a": "Submit a request on our Returns & Exchanges page with your order number and email."
+      },
+      {
+        "q": "Are there any charges?",
+        "a": "None if the item is defective or we sent the wrong one. For other returns a return-shipping fee may apply, and we tell you the amount before you confirm."
+      },
+      {
+        "q": "What if I receive a wrong or defective product?",
+        "a": "We replace it or refund you at no extra cost."
+      },
+      {
+        "q": "How long do refunds take?",
+        "a": "Refunds are processed within 10 business days of the return reaching us."
+      }
+    ],
+    "featured": true,
+    "active": true,
+    "category": "T-Shirts",
+    "collections": [
+      "all",
+      "essentials",
+      "limited-drop",
+      "tshirts"
+    ],
+    "description": "The perfect fitted tee: close where it should be, relaxed where it matters.\n\nA clean crew-neck T-shirt made for everyday wear. It follows the chest and arms, stays easy through the midsection, and has no loud graphics or oversized branding, so it works with jeans, cargos and trousers or under a jacket.\n\nCombed cotton keeps it soft and breathable. A touch of elastane adds stretch, so it moves with you and comes back to shape.\n\nKey Features:\n• Fitted through the chest and arms, relaxed through the midsection\n• 95% combed cotton, 5% elastane\n• 200–220 GSM single jersey stretch fabric\n• Bio-washed for a smoother, softer feel\n• Rib-knit crew neck and durable stitching\n• Minimal design with no graphics\n• Checked for quality before dispatch\n\nMaterials:\n95% Combed Cotton, 5% Elastane. Single jersey stretch, 200–220 GSM.\n\nCare:\nMachine wash cold, inside out, with similar colours. Dry in shade. Do not bleach.",
+    "sizeGuide": {
+      "title": "Slim fit tee",
+      "note": "Between sizes? Size down for a more fitted look.",
+      "rows": [
+        {
+          "size": "XS",
+          "minKg": 50,
+          "maxKg": 59
+        },
+        {
+          "size": "S",
+          "minKg": 60,
+          "maxKg": 68
+        },
+        {
+          "size": "M",
+          "minKg": 69,
+          "maxKg": 76
+        },
+        {
+          "size": "L",
+          "minKg": 77,
+          "maxKg": 85
+        },
+        {
+          "size": "XL",
+          "minKg": 86,
+          "maxKg": 100
+        }
+      ],
+      "height": "Fits 160–195 cm",
+      "fitNote": "True to size · Slim fit"
+    },
+    "faqs": [
+      {
+        "q": "Is delivery free?",
+        "a": "Yes. Delivery across India is included in the price when you pay online. Cash on delivery adds Rs. 150 per order."
+      },
+      {
+        "q": "How long does delivery take?",
+        "a": "Orders are packed in 1–2 business days and usually arrive 5–7 business days after dispatch, depending on your location."
+      },
+      {
+        "q": "How does the fit feel?",
+        "a": "It is a body-fitted cut: close on the chest and arms, relaxed through the midsection. If you prefer more room, size up."
+      },
+      {
+        "q": "Is it breathable for daily wear?",
+        "a": "Yes, the cotton + elastane blend is soft, breathable, and comfortable enough for all-day wear while still giving stretch."
+      },
+      {
+        "q": "Is it good for workouts?",
+        "a": "Yes. Designed for both gym sessions and everyday wear. The breathable stretch fabric moves with you, while the fitted cut keeps you looking sharp all day."
+      },
+      {
+        "q": "Will it lose shape after washing?",
+        "a": "The elastane helps the fabric recover its shape. Wash cold, inside out, and dry in shade to keep it looking its best."
+      },
+      {
+        "q": "Where is the brand based?",
+        "a": "We are a homegrown Indian brand."
+      }
+    ],
+    "name": "PERFECT FIT TEE 2-PACK WHITE",
+    "slug": "perfect-fit-tee-2-pack-white",
+    "price": 1200,
+    "compareAtPrice": 1598,
+    "unitNote": "Rs. 600 per tee",
+    "color": "WHITE",
+    "packLabel": "Pack of 2",
+    "swatchImages": [
+      "/media/333dd.webp",
+      "/media/img-5-3bdb61d3-595d-4620-b539-c391c0d5adfe.webp"
+    ],
+    "images": [
+      "/images/products/rtgty.webp",
+      "/images/products/img-3.webp",
+      "/images/products/img-5.webp",
+      "/images/products/img-4.webp"
+    ],
+    "videos": [
+      {
+        "src": "/videos/26cd6f0a6e5d4a19acac5f18b76146b0.mp4",
+        "poster": "/videos/26cd6f0a6e5d4a19acac5f18b76146b0.jpg",
+        "caption": "Makes average physiques look aesthetic"
+      },
+      {
+        "src": "/videos/19adaebbb0fa4e62872365d5e3161813.mp4",
+        "poster": "/videos/19adaebbb0fa4e62872365d5e3161813.jpg",
+        "caption": "Fitted chest & arms, relaxed midsection"
+      },
+      {
+        "src": "/videos/3a8ddec5bfae4f3484b65e8f9e7f55da.mp4",
+        "poster": "/videos/3a8ddec5bfae4f3484b65e8f9e7f55da.jpg",
+        "caption": "Premium quality without the premium price"
+      }
+    ],
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 25
+      },
+      {
+        "size": "S",
+        "stock": 25
+      },
+      {
+        "size": "M",
+        "stock": 25
+      },
+      {
+        "size": "L",
+        "stock": 25
+      },
+      {
+        "size": "XL",
+        "stock": 25
+      }
+    ],
+    "sortOrder": 8
+  },
+  {
+    "tagline": "Physique Enhancing",
+    "modelNote": "Model is 5'10\" 72kg wearing M",
+    "returnsFaqs": [
+      {
+        "q": "What is your return policy?",
+        "a": "You can request a return or exchange within 7 days of delivery. Items must be unused, unwashed and in their original packaging."
+      },
+      {
+        "q": "Do you offer size exchanges?",
+        "a": "Yes, subject to the new size being in stock."
+      },
+      {
+        "q": "How do I start a return?",
+        "a": "Submit a request on our Returns & Exchanges page with your order number and email."
+      },
+      {
+        "q": "Are there any charges?",
+        "a": "None if the item is defective or we sent the wrong one. For other returns a return-shipping fee may apply, and we tell you the amount before you confirm."
+      },
+      {
+        "q": "What if I receive a wrong or defective product?",
+        "a": "We replace it or refund you at no extra cost."
+      },
+      {
+        "q": "How long do refunds take?",
+        "a": "Refunds are processed within 10 business days of the return reaching us."
+      }
+    ],
+    "featured": true,
+    "active": true,
+    "category": "T-Shirts",
+    "collections": [
+      "all",
+      "essentials",
+      "limited-drop",
+      "tshirts"
+    ],
+    "description": "The perfect fitted tee: close where it should be, relaxed where it matters.\n\nA clean crew-neck T-shirt made for everyday wear. It follows the chest and arms, stays easy through the midsection, and has no loud graphics or oversized branding, so it works with jeans, cargos and trousers or under a jacket.\n\nCombed cotton keeps it soft and breathable. A touch of elastane adds stretch, so it moves with you and comes back to shape.\n\nKey Features:\n• Fitted through the chest and arms, relaxed through the midsection\n• 95% combed cotton, 5% elastane\n• 200–220 GSM single jersey stretch fabric\n• Bio-washed for a smoother, softer feel\n• Rib-knit crew neck and durable stitching\n• Minimal design with no graphics\n• Checked for quality before dispatch\n\nMaterials:\n95% Combed Cotton, 5% Elastane. Single jersey stretch, 200–220 GSM.\n\nCare:\nMachine wash cold, inside out, with similar colours. Dry in shade. Do not bleach.",
+    "sizeGuide": {
+      "title": "Slim fit tee",
+      "note": "Between sizes? Size down for a more fitted look.",
+      "rows": [
+        {
+          "size": "XS",
+          "minKg": 50,
+          "maxKg": 59
+        },
+        {
+          "size": "S",
+          "minKg": 60,
+          "maxKg": 68
+        },
+        {
+          "size": "M",
+          "minKg": 69,
+          "maxKg": 76
+        },
+        {
+          "size": "L",
+          "minKg": 77,
+          "maxKg": 85
+        },
+        {
+          "size": "XL",
+          "minKg": 86,
+          "maxKg": 100
+        }
+      ],
+      "height": "Fits 160–195 cm",
+      "fitNote": "True to size · Slim fit"
+    },
+    "faqs": [
+      {
+        "q": "Is delivery free?",
+        "a": "Yes. Delivery across India is included in the price when you pay online. Cash on delivery adds Rs. 150 per order."
+      },
+      {
+        "q": "How long does delivery take?",
+        "a": "Orders are packed in 1–2 business days and usually arrive 5–7 business days after dispatch, depending on your location."
+      },
+      {
+        "q": "How does the fit feel?",
+        "a": "It is a body-fitted cut: close on the chest and arms, relaxed through the midsection. If you prefer more room, size up."
+      },
+      {
+        "q": "Is it breathable for daily wear?",
+        "a": "Yes, the cotton + elastane blend is soft, breathable, and comfortable enough for all-day wear while still giving stretch."
+      },
+      {
+        "q": "Is it good for workouts?",
+        "a": "Yes. Designed for both gym sessions and everyday wear. The breathable stretch fabric moves with you, while the fitted cut keeps you looking sharp all day."
+      },
+      {
+        "q": "Will it lose shape after washing?",
+        "a": "The elastane helps the fabric recover its shape. Wash cold, inside out, and dry in shade to keep it looking its best."
+      },
+      {
+        "q": "Where is the brand based?",
+        "a": "We are a homegrown Indian brand."
+      }
+    ],
+    "name": "PERFECT FIT TEE 4-PACK BLACK",
+    "slug": "perfect-fit-tee-4-pack-black",
+    "price": 2400,
+    "compareAtPrice": 3196,
+    "unitNote": "Rs. 600 per tee",
+    "color": "BLACK",
+    "packLabel": "Pack of 4",
+    "swatchImages": [
+      "/media/slimfit-1.webp",
+      "/media/img-2-8e89e5a3-4b13-4478-ad80-84e4cdb74dcb.webp"
+    ],
+    "images": [
+      "/images/products/rgvbtbv.webp",
+      "/images/products/img-1.webp",
+      "/images/products/img-2.webp",
+      "/images/products/s3.webp"
+    ],
+    "videos": [
+      {
+        "src": "/videos/3aa0bae83ec747f7bdf40f7776915c8e.mp4",
+        "poster": "/videos/3aa0bae83ec747f7bdf40f7776915c8e.jpg",
+        "caption": "Makes average physiques look aesthetic"
+      },
+      {
+        "src": "/videos/19adaebbb0fa4e62872365d5e3161813.mp4",
+        "poster": "/videos/19adaebbb0fa4e62872365d5e3161813.jpg",
+        "caption": "Fitted chest & arms, relaxed midsection"
+      },
+      {
+        "src": "/videos/3a8ddec5bfae4f3484b65e8f9e7f55da.mp4",
+        "poster": "/videos/3a8ddec5bfae4f3484b65e8f9e7f55da.jpg",
+        "caption": "Premium quality without the premium price"
+      }
+    ],
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 25
+      },
+      {
+        "size": "S",
+        "stock": 25
+      },
+      {
+        "size": "M",
+        "stock": 25
+      },
+      {
+        "size": "L",
+        "stock": 25
+      },
+      {
+        "size": "XL",
+        "stock": 25
+      }
+    ],
+    "sortOrder": 9
+  },
+  {
+    "tagline": "Physique Enhancing",
+    "modelNote": "Model is 5'10\" 72kg wearing M",
+    "returnsFaqs": [
+      {
+        "q": "What is your return policy?",
+        "a": "You can request a return or exchange within 7 days of delivery. Items must be unused, unwashed and in their original packaging."
+      },
+      {
+        "q": "Do you offer size exchanges?",
+        "a": "Yes, subject to the new size being in stock."
+      },
+      {
+        "q": "How do I start a return?",
+        "a": "Submit a request on our Returns & Exchanges page with your order number and email."
+      },
+      {
+        "q": "Are there any charges?",
+        "a": "None if the item is defective or we sent the wrong one. For other returns a return-shipping fee may apply, and we tell you the amount before you confirm."
+      },
+      {
+        "q": "What if I receive a wrong or defective product?",
+        "a": "We replace it or refund you at no extra cost."
+      },
+      {
+        "q": "How long do refunds take?",
+        "a": "Refunds are processed within 10 business days of the return reaching us."
+      }
+    ],
+    "featured": true,
+    "active": true,
+    "category": "T-Shirts",
+    "collections": [
+      "all",
+      "essentials",
+      "limited-drop",
+      "tshirts"
+    ],
+    "description": "The perfect fitted tee: close where it should be, relaxed where it matters.\n\nA clean crew-neck T-shirt made for everyday wear. It follows the chest and arms, stays easy through the midsection, and has no loud graphics or oversized branding, so it works with jeans, cargos and trousers or under a jacket.\n\nCombed cotton keeps it soft and breathable. A touch of elastane adds stretch, so it moves with you and comes back to shape.\n\nKey Features:\n• Fitted through the chest and arms, relaxed through the midsection\n• 95% combed cotton, 5% elastane\n• 200–220 GSM single jersey stretch fabric\n• Bio-washed for a smoother, softer feel\n• Rib-knit crew neck and durable stitching\n• Minimal design with no graphics\n• Checked for quality before dispatch\n\nMaterials:\n95% Combed Cotton, 5% Elastane. Single jersey stretch, 200–220 GSM.\n\nCare:\nMachine wash cold, inside out, with similar colours. Dry in shade. Do not bleach.",
+    "sizeGuide": {
+      "title": "Slim fit tee",
+      "note": "Between sizes? Size down for a more fitted look.",
+      "rows": [
+        {
+          "size": "XS",
+          "minKg": 50,
+          "maxKg": 59
+        },
+        {
+          "size": "S",
+          "minKg": 60,
+          "maxKg": 68
+        },
+        {
+          "size": "M",
+          "minKg": 69,
+          "maxKg": 76
+        },
+        {
+          "size": "L",
+          "minKg": 77,
+          "maxKg": 85
+        },
+        {
+          "size": "XL",
+          "minKg": 86,
+          "maxKg": 100
+        }
+      ],
+      "height": "Fits 160–195 cm",
+      "fitNote": "True to size · Slim fit"
+    },
+    "faqs": [
+      {
+        "q": "Is delivery free?",
+        "a": "Yes. Delivery across India is included in the price when you pay online. Cash on delivery adds Rs. 150 per order."
+      },
+      {
+        "q": "How long does delivery take?",
+        "a": "Orders are packed in 1–2 business days and usually arrive 5–7 business days after dispatch, depending on your location."
+      },
+      {
+        "q": "How does the fit feel?",
+        "a": "It is a body-fitted cut: close on the chest and arms, relaxed through the midsection. If you prefer more room, size up."
+      },
+      {
+        "q": "Is it breathable for daily wear?",
+        "a": "Yes, the cotton + elastane blend is soft, breathable, and comfortable enough for all-day wear while still giving stretch."
+      },
+      {
+        "q": "Is it good for workouts?",
+        "a": "Yes. Designed for both gym sessions and everyday wear. The breathable stretch fabric moves with you, while the fitted cut keeps you looking sharp all day."
+      },
+      {
+        "q": "Will it lose shape after washing?",
+        "a": "The elastane helps the fabric recover its shape. Wash cold, inside out, and dry in shade to keep it looking its best."
+      },
+      {
+        "q": "Where is the brand based?",
+        "a": "We are a homegrown Indian brand."
+      }
+    ],
+    "name": "PERFECT FIT TEE 4-PACK WHITE",
+    "slug": "perfect-fit-tee-4-pack-white",
+    "price": 2400,
+    "compareAtPrice": 3196,
+    "unitNote": "Rs. 600 per tee",
+    "color": "WHITE",
+    "packLabel": "Pack of 4",
+    "swatchImages": [
+      "/media/333dd.webp",
+      "/media/img-5-3bdb61d3-595d-4620-b539-c391c0d5adfe.webp"
+    ],
+    "images": [
+      "/images/products/hbtb.webp",
+      "/images/products/img-3.webp",
+      "/images/products/img-5.webp",
+      "/images/products/img-4.webp"
+    ],
+    "videos": [
+      {
+        "src": "/videos/3aa0bae83ec747f7bdf40f7776915c8e.mp4",
+        "poster": "/videos/3aa0bae83ec747f7bdf40f7776915c8e.jpg",
+        "caption": "Makes average physiques look aesthetic"
+      },
+      {
+        "src": "/videos/19adaebbb0fa4e62872365d5e3161813.mp4",
+        "poster": "/videos/19adaebbb0fa4e62872365d5e3161813.jpg",
+        "caption": "Fitted chest & arms, relaxed midsection"
+      },
+      {
+        "src": "/videos/3a8ddec5bfae4f3484b65e8f9e7f55da.mp4",
+        "poster": "/videos/3a8ddec5bfae4f3484b65e8f9e7f55da.jpg",
+        "caption": "Premium quality without the premium price"
+      }
+    ],
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 25
+      },
+      {
+        "size": "S",
+        "stock": 25
+      },
+      {
+        "size": "M",
+        "stock": 25
+      },
+      {
+        "size": "L",
+        "stock": 25
+      },
+      {
+        "size": "XL",
+        "stock": 25
+      }
+    ],
+    "sortOrder": 10
+  }
+]

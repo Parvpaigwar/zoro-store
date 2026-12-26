@@ -1,0 +1,73 @@
+import os
+import re
+import secrets
+from datetime import timedelta
+from pathlib import Path
+
+import dj_database_url
+from dotenv import load_dotenv
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / '.env')
+
+PRODUCTION = os.environ.get('PRODUCTION') == '1'
+DEBUG = False  # errors go to the log; the API always answers in JSON
+
+JWT_SECRET = os.environ.get('JWT_SECRET', '')
+if not JWT_SECRET:
+    if PRODUCTION:
+        raise RuntimeError('JWT_SECRET must be set in production')
+    JWT_SECRET = secrets.token_hex(32)  # admin sessions end on restart
+SECRET_KEY = JWT_SECRET
+_amount, _unit = re.fullmatch(r'(\d+)([dhm])', os.environ.get('JWT_EXPIRES_IN') or '7d').groups()
+JWT_LIFETIME = timedelta(**{{'d': 'days', 'h': 'hours', 'm': 'minutes'}[_unit]: int(_amount)})
+
+if PRODUCTION and not os.environ.get('DATABASE_URL'):
+    raise RuntimeError('DATABASE_URL must be set in production')
+DATABASES = {
+    'default': dj_database_url.parse(
+        os.environ.get('DATABASE_URL') or 'postgres:///zoro_store', conn_max_age=60, conn_health_checks=True
+    )
+}
+DATABASES['default']['DISABLE_SERVER_SIDE_CURSORS'] = True  # works behind Supabase's connection pooler too
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+ALLOWED_HOSTS = ['*']  # the Host header is never used to build links
+INSTALLED_APPS = ['store']
+MIDDLEWARE = ['store.http.ErrorMiddleware']
+ROOT_URLCONF = 'config.urls'
+WSGI_APPLICATION = 'config.wsgi.application'
+APPEND_SLASH = False
+DATA_UPLOAD_MAX_MEMORY_SIZE = 500 * 1024
+DATA_UPLOAD_MAX_NUMBER_FILES = 12
+PASSWORD_HASHERS = ['django.contrib.auth.hashers.PBKDF2PasswordHasher']
+
+USE_TZ = True
+TIME_ZONE = 'Asia/Kolkata'
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {'console': {'class': 'logging.StreamHandler'}},
+    'loggers': {'store': {'handlers': ['console'], 'level': 'INFO'}},
+}
+
+IMAGES_DIR = BASE_DIR / 'public' / 'images'  # served at /images
+UPLOAD_DIR = Path(os.environ.get('UPLOAD_DIR') or IMAGES_DIR / 'products')
+STORE_DIST = BASE_DIR.parent / 'frontend' / 'dist'
+ADMIN_DIST = BASE_DIR.parent / 'admin' / 'dist'
+
+# Fly's proxy puts the visitor's address in this header; elsewhere it can't be trusted.
+CLIENT_IP_HEADER = 'HTTP_FLY_CLIENT_IP' if os.environ.get('FLY_APP_NAME') else 'REMOTE_ADDR'
+
+COD_FEE = int(os.environ.get('COD_FEE') or 150)  # delivery is included in prepaid prices
+MAX_QUANTITY = 10  # per product and size in one order
+MIN_PASSWORD_LENGTH = 8
+
+RAZORPAY_KEY_ID = os.environ.get('RAZORPAY_KEY_ID', '')
+RAZORPAY_KEY_SECRET = os.environ.get('RAZORPAY_KEY_SECRET', '')
+RAZORPAY_WEBHOOK_SECRET = os.environ.get('RAZORPAY_WEBHOOK_SECRET', '')
+SHIPROCKET_EMAIL = os.environ.get('SHIPROCKET_EMAIL', '')
+SHIPROCKET_PASSWORD = os.environ.get('SHIPROCKET_PASSWORD', '')
+SHIPROCKET_PICKUP_LOCATION = os.environ.get('SHIPROCKET_PICKUP_LOCATION', '')
+SHIPROCKET_WEBHOOK_TOKEN = os.environ.get('SHIPROCKET_WEBHOOK_TOKEN', '')

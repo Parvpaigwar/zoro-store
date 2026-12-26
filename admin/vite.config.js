@@ -7,8 +7,8 @@ export default defineConfig({
   server: {
     port: 5174,
     proxy: {
-      '/api': 'http://localhost:5000',
-      '/images': 'http://localhost:5000',
+      '/api': 'http://127.0.0.1:5000',
+      '/images': 'http://127.0.0.1:5000',
     },
   },
 });

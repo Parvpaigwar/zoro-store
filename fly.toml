@@ -1,4 +1,4 @@
-# Exactly ONE machine: the database is on its volume. Never scale above 1.
+# Exactly ONE machine: the PostgreSQL database is on its volume. Never scale above 1.
 app = "zoro-store" # must be unique on Fly; change it if taken
 primary_region = "sin"
 kill_timeout = "30s"

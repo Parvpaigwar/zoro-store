@@ -1,16 +1,15 @@
 # ZORO STORE
 
-Online store for fitted men's essentials: React storefront, Express + MongoDB API, and an admin panel. Product details and pricing are in [docs/PRODUCT.md](docs/PRODUCT.md).
+Online store for fitted men's essentials: React storefront, Django + PostgreSQL API, and an admin panel. Product details and pricing are in [docs/PRODUCT.md](docs/PRODUCT.md).
 
 ```
 zoro-store/
-├── backend/            Express + Mongoose API
+├── backend/            Django API (Python 3.13)
+│   ├── config/         settings, URLs
 │   ├── public/images/  product images (served at /images)
-│   └── src/
-│       ├── data/       products.js (catalogue seed), collections.js
-│       ├── lib/        pricing, razorpay, shiprocket, orders
-│       ├── models/
-│       └── routes/     store routes, webhooks, admin/
+│   └── store/          models, views (store), admin_views, orders, catalog,
+│       │               razorpay, shiprocket, tests
+│       └── data/       products.json (catalogue seed), collections.json
 ├── frontend/           React + Vite storefront
 │   ├── public/         media/ and videos/
 │   └── src/config/     site.js (menus, contact details), policies.js
@@ -21,26 +20,20 @@ zoro-store/
 
 ## Run it
 
+Needs Node 20, Python 3.13 and a running PostgreSQL 14 or newer.
+
 ```bash
 npm install
-nvm use            # Node 20 (see .nvmrc)
+cp backend/.env.example backend/.env   # set JWT_SECRET, ADMIN_EMAIL and ADMIN_PASSWORD
 npm run dev        # API :5000 · storefront http://localhost:5173 · admin http://localhost:5174
+npm test           # API tests, in their own temporary database
 ```
 
-Copy `backend/.env.example` to `backend/.env` first and set `JWT_SECRET`, `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
-
-With no `MONGO_URI` in `backend/.env`, the API starts an **in-memory MongoDB** and seeds it automatically. That is handy for development, but orders are lost on restart.
-
-For persistent data, put a real MongoDB/Atlas URI in `backend/.env` and seed it:
-
-```bash
-MONGO_URI=mongodb+srv://...   # in backend/.env
-npm run seed                   # upserts products by slug; never touches orders
-```
+The first start installs the Python packages, creates the database `zoro_store`, adds the products and creates the super admin. Data is kept between restarts. To use another database, such as Supabase, set `DATABASE_URL` in `backend/.env`.
 
 ## Adding a product
 
-Use **Products > New** in the admin panel. To add it to the starting catalogue instead, put images in `backend/public/images/products/` and an entry in `backend/src/data/products.js`, then run `npm run seed`. Seeding adds new products and never overwrites existing ones unless you run `npm run seed -- --force`.
+Use **Products > New** in the admin panel. To add it to the starting catalogue instead, put images in `backend/public/images/products/` and an entry in `backend/store/data/products.json`, then run `npm run seed`. Seeding adds new products and never overwrites existing ones unless you run `npm run seed -- --force`.
 
 ## Prices and payment
 
@@ -80,7 +73,7 @@ Roles: a **superadmin** can do everything. An **admin** manages products and ord
 
 ## Production
 
-The Dockerfile runs MongoDB, the API, the storefront and the admin panel (`/admin`) in **one** container, with data on one volume at `/data`.
+The Dockerfile runs PostgreSQL, the API, the storefront and the admin panel (`/admin`) in **one** container, with data on one volume at `/data`.
 
 ```bash
 fly launch --no-deploy --copy-config   # first time only

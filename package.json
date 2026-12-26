@@ -4,15 +4,14 @@
   "private": true,
   "description": "ZORO STORE: fitted essentials for men. Storefront, API and admin panel.",
   "workspaces": [
-    "backend",
     "frontend",
     "admin"
   ],
   "scripts": {
-    "dev": "concurrently -n api,web,admin -c gray,blue,magenta \"npm run dev -w backend\" \"npm run dev -w frontend\" \"npm run dev -w admin\"",
+    "dev": "concurrently -n api,web,admin -c gray,blue,magenta \"./backend/dev.sh\" \"npm run dev -w frontend\" \"npm run dev -w admin\"",
     "build": "npm run build -w frontend && npm run build -w admin",
-    "start": "npm run start -w backend",
-    "seed": "npm run seed -w backend"
+    "seed": "cd backend && .venv/bin/python manage.py seed",
+    "test": "cd backend && .venv/bin/python manage.py test store"
   },
   "devDependencies": {
     "concurrently": "^9.2.5"

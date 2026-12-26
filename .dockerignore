@@ -1,7 +1,9 @@
+.git
 **/node_modules
 **/dist
 **/.env
 **/.env.local
-.git
-.fly
+**/.venv
+**/__pycache__
 assets-src
+docs
