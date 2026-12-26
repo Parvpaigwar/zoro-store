@@ -1,5 +1,6 @@
 """API behind the admin panel. Every view except login needs a signed-in admin."""
 import functools
+import json
 import math
 import re
 import secrets
@@ -14,7 +15,7 @@ from django.db.models import Count, Q, Sum
 from django.db.models.functions import Coalesce
 from django.utils.timezone import now
 
-from . import shiprocket
+from . import review_import, shiprocket
 from .catalog import iso, product_json, save_product
 from .http import ApiError, RateLimit, body, email_address, page_number, text
 from .models import Admin, Order, Product, ReturnRequest, Review, StockAlert
@@ -407,7 +408,7 @@ def _product_ref(p, **extra):
 def _review(r):
     return {
         '_id': str(r.id), 'product': _product_ref(r.product), 'name': r.name, 'email': r.email, 'rating': r.rating, 'title': r.title,
-        'body': r.body, 'size': r.size, 'verified': r.verified, 'status': r.status, 'createdAt': iso(r.created_at),
+        'body': r.body, 'size': r.size, 'verified': r.verified, 'source': r.source, 'photos': r.photos, 'status': r.status, 'createdAt': iso(r.created_at),
     }
 
 
@@ -426,8 +427,33 @@ def move_review(request, pk):
 
 @signed_in
 def delete_review(_request, pk):
-    find(Review, pk, 'Review').delete()
+    review = find(Review, pk, 'Review')
+    if review.source:
+        raise ApiError(400, 'Reject this review instead, so the product page can say how many are not shown')
+    review.delete()
     return {'ok': True}
+
+
+@signed_in
+def import_reviews(request):
+    """Previews the file, or imports it when save=1."""
+    upload = request.FILES.get('file')
+    if request.POST.get('save') != '1':
+        return review_import.preview(upload)
+    if request.POST.get('sameProduct') != '1':
+        raise ApiError(400, 'Confirm that these reviews are for the same products')
+    try:
+        choices = json.loads(request.POST.get('products') or '{}')
+    except ValueError:
+        choices = None
+    if not isinstance(choices, dict):
+        raise ApiError(400, 'Invalid request')
+    return review_import.save(upload, choices, request.POST.get('showPeople') == '1')
+
+
+@signed_in
+def remove_imported_reviews(_request):
+    return {'removed': Review.objects.filter(source='parent').delete()[0]}
 
 
 def _return(r):

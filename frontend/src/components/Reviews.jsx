@@ -132,9 +132,25 @@ function Review({ review }) {
         <time dateTime={review.createdAt}>{formatDate(review.createdAt)}</time>
       </div>
       {review.verified && <p className="rev-verified">VERIFIED CUSTOMER</p>}
+      {review.source === 'parent' && <p className="rev-source">Parent brand customer</p>}
       {review.size && <p className="rev-size">SIZE {review.size}</p>}
       {review.title && <h3 className="rev-item-title">{review.title}</h3>}
       <p className="rev-body">{review.body}</p>
+      {review.photos?.length > 0 && (
+        <div className="rev-photos">
+          {review.photos.map((src, i) => (
+            <a key={src} href={src} target="_blank" rel="noreferrer">
+              <img
+                src={src}
+                alt={`Customer photo ${i + 1} from ${review.name}`}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                onError={(e) => { e.currentTarget.parentElement.hidden = true; }}
+              />
+            </a>
+          ))}
+        </div>
+      )}
     </li>
   );
 }
@@ -163,7 +179,8 @@ function Pagination({ page, pages, onPage }) {
 
 function ReviewsBlock({ product }) {
   const [search, setSearch] = useState('');
-  const [query, setQuery] = useState({ q: '', sort: 'recent', page: 1 });
+  const [query, setQuery] = useState({ q: '', sort: 'recent', page: 1, from: '' });
+  const [totals, setTotals] = useState({ own: 0, parent: 0 });
   const [data, setData] = useState(null);
   const [summary, setSummary] = useState(null);
   const [status, setStatus] = useState('loading');
@@ -185,6 +202,12 @@ function ReviewsBlock({ product }) {
       .reviews(product.slug, query)
       .then((res) => {
         if (!alive) return;
+        if (!query.q) setTotals((t) => ({ own: query.from ? t.own : res.count, parent: res.parentCount }));
+        // Start on the parent brand's reviews while the store has none of its own.
+        if (!summary && !query.from && !res.count && res.parentCount) {
+          setQuery((s) => ({ ...s, from: 'parent' }));
+          return;
+        }
         setData(res);
         if (!query.q) setSummary(res); // totals describe all reviews, not the search results
         setStatus('ready');
@@ -198,6 +221,14 @@ function ReviewsBlock({ product }) {
   const count = summary?.count || 0;
   const average = Number(summary?.average || 0);
   const reviews = data?.reviews || [];
+  const parent = query.from === 'parent';
+
+  const show = (from) => {
+    if (from === query.from) return;
+    setData(null);
+    setSearch('');
+    setQuery((s) => ({ ...s, q: '', page: 1, from }));
+  };
 
   const goTo = (page) => {
     setQuery((s) => ({ ...s, page }));
@@ -212,6 +243,19 @@ function ReviewsBlock({ product }) {
     <section className="rev" id="reviews" aria-labelledby="rev-heading">
       <div className="rev-intro">
         <h2 id="rev-heading">REVIEWS</h2>
+        {totals.parent > 0 && (
+          <div className="rev-tabs">
+            {[['', `ZORO customers (${totals.own})`], ['parent', `Parent brand customers (${totals.parent})`]].map(([from, label]) => (
+              <button key={from} type="button" aria-pressed={query.from === from} onClick={() => show(from)}>{label}</button>
+            ))}
+          </div>
+        )}
+        {parent && (
+          <p className="rev-origin">
+            Reviews from our parent brand&rsquo;s store, for the same product.
+            {data?.notShown > 0 && ` ${data.notShown} more ${data.notShown === 1 ? 'is' : 'are'} not shown.`}
+          </p>
+        )}
         {count > 0 && (
           <>
             <div className="rev-score">
@@ -223,7 +267,9 @@ function ReviewsBlock({ product }) {
               <span className="rev-info">
                 <button type="button" aria-label="About these reviews" aria-describedby={tipId}>i</button>
                 <span className="rev-tip" role="tooltip" id={tipId}>
-                  Every review is checked before it is published. Verified customers have ordered this product from us.
+                  {parent
+                    ? 'These customers bought from our parent brand, not from ZORO. Their words and ratings are unchanged.'
+                    : 'Every review is checked before it is published. Verified customers have ordered this product from us.'}
                 </span>
               </span>
             </div>

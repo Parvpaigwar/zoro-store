@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { ConfirmButton, ErrorNote, Loading, PageHead, StatusBadge, Toast } from '../components/ui.jsx';
 import { REVIEW_STATUSES, api, formatDate } from '../lib/api.js';
 import useFetch from '../lib/useFetch.js';
+import ImportReviews from '../components/ImportReviews.jsx';
 
 export default function Reviews() {
   const [params, setParams] = useSearchParams();
@@ -37,6 +38,8 @@ export default function Reviews() {
         </div>
       </div>
 
+      <ImportReviews onDone={(message) => { setToast(message); reload(); }} />
+
       <ErrorNote error={error || actionError} />
       {loading && !reviews && <Loading />}
       {reviews && (
@@ -48,6 +51,7 @@ export default function Reviews() {
                 <span className="stars" role="img" aria-label={`${r.rating} out of 5`}>{'★'.repeat(r.rating)}{'☆'.repeat(5 - r.rating)}</span>
                 <StatusBadge status={r.status || status} />
                 {r.verified && <span className="badge">Verified buyer</span>}
+                {r.source === 'parent' && <span className="badge">Parent brand customer</span>}
                 <p>{r.title && <strong className="block">{r.title}</strong>}{r.body}</p>
                 <div className="muted small">
                   {r.name}{r.email && ` · ${r.email}`}{r.size && ` · Size ${r.size}`} · {formatDate(r.createdAt)}
@@ -61,9 +65,11 @@ export default function Reviews() {
                 {status !== 'rejected' && (
                   <button className="btn" disabled={busy === r._id} onClick={() => act(r._id, () => api.setReviewStatus(r._id, 'rejected'), 'Review rejected')}>Reject</button>
                 )}
-                <ConfirmButton className="btn btn-ghost" confirmLabel="Yes, delete" disabled={busy === r._id} onConfirm={() => act(r._id, () => api.deleteReview(r._id), 'Review deleted')}>
-                  Delete
-                </ConfirmButton>
+                {!r.source && (
+                  <ConfirmButton className="btn btn-ghost" confirmLabel="Yes, delete" disabled={busy === r._id} onConfirm={() => act(r._id, () => api.deleteReview(r._id), 'Review deleted')}>
+                    Delete
+                  </ConfirmButton>
+                )}
               </div>
             </article>
           ))}

@@ -174,6 +174,51 @@ class StoreTests(Helpers, TestCase):
         self.assertEqual(self.call('GET', '/products/perfect-fit-tee')['rating'], {'average': 4, 'count': 1})
         self.call('DELETE', f"/admin/reviews/{pending['_id']}", token=token)
 
+    def send_csv(self, token, rows, status=200, header='product_handle,rating,title,body,review_date,reviewer_name,reviewer_email,picture_urls', **fields):
+        upload = SimpleUploadedFile('r.csv', '\n'.join([header, *rows]).encode(), 'text/csv')
+        r = self.client.post('/api/admin/reviews/import', {'file': upload, **fields}, headers={'Authorization': f'Bearer {token}'})
+        self.assertEqual(r.status_code, status, r.content[:300])
+        return r.json()
+
+    def test_import_parent_reviews(self):
+        token, url = self.sign_in(), '/products/perfect-fit-tee/reviews'
+        rows = [
+            'perfect-fit-tee,5,Great,"Fits well, soft",2026-01-31,Asha,a@b.co,https://x.co/1.jpg',
+            'perfect-fit-tee,1,,Shrank,2026-02-01 10:00:00 UTC,Ravi,,http://x.co/2.jpg',
+            'perfect-fit-tee,1,,Shrank,2026-02-01 10:00:00 UTC,Ravi,,http://x.co/2.jpg',
+            'perfect-fit-tee,4,,I love minks,2026-02-02,Om,,',
+            'other-tee,3,,Okay,2026-02-03,Jo,,',
+            'perfect-fit-tee,6,,Bad rating,2026-02-03,Jo,,',
+            'perfect-fit-tee,5,,Bad date,31/01/2026,Jo,,',
+            'perfect-fit-tee,5,,EXAMPLE: text,2026-02-03,Jo,,',
+        ]
+        self.send_csv('bad', rows, 401)
+        self.send_csv(token, ['x'], 400, header='nope')
+        seen = self.send_csv(token, rows)
+        self.assertEqual((seen['total'], seen['heldBack'], seen['errorCount'], [p['slug'] for p in seen['products']]), (4, 1, 3, ['', 'perfect-fit-tee']))
+        self.assertEqual(self.call('GET', url)['parentCount'], 0)
+
+        chosen = {'perfect-fit-tee': 'perfect-fit-tee', 'other-tee': ''}
+        self.send_csv(token, rows, 400, save='1', products=json.dumps(chosen))
+        self.send_csv(token, rows, 400, save='1', sameProduct='1', products='{"perfect-fit-tee":"perfect-fit-tee"}')
+        send = lambda **more: self.send_csv(token, rows, save='1', sameProduct='1', products=json.dumps(chosen), **more)
+        self.assertEqual((send()['added'], send()['updated']), (3, 3))
+        own, parent = self.call('GET', url), self.call('GET', url + '?from=parent')
+        self.assertEqual((own['count'], own['reviews'], own['parentCount']), (0, [], 2))
+        self.assertEqual((parent['count'], parent['average'], parent['notShown']), (2, 3, 1))
+        first = parent['reviews'][1]
+        self.assertEqual((first['name'], first['photos'], first['body'], first['createdAt'][:10]), ('Customer', [], 'Fits well, soft', '2026-01-31'))
+        self.assertEqual((first['source'], first['verified'], 'email' in first), ('parent', False, False))
+        send(showPeople='1')
+        self.assertEqual([(r['name'], r['photos']) for r in self.call('GET', url + '?from=parent')['reviews']], [('Ravi', []), ('Asha', ['https://x.co/1.jpg'])])
+        self.assertEqual(self.call('GET', '/products/perfect-fit-tee')['rating']['count'], 0)
+
+        self.call('DELETE', f"/admin/reviews/{first['_id']}", status=400, token=token)
+        self.call('PATCH', f"/admin/reviews/{first['_id']}", {'status': 'rejected'}, token=token)
+        send()
+        self.assertEqual(self.call('GET', url + '?from=parent')['notShown'], 2)
+        self.assertEqual(self.call('DELETE', '/admin/reviews/import', token=token)['removed'], 3)
+
     def test_returns(self):
         order = self.call('POST', '/orders', self.cart(), 201)
         token, url = self.sign_in(), f"/admin/orders/{order['orderNumber']}"

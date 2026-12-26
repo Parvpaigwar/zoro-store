@@ -130,17 +130,21 @@ class Review(Base):
 
     product = models.ForeignKey(Product, models.CASCADE)
     name = models.TextField()
-    email = models.TextField()  # admin only, never sent to the store
+    email = models.TextField(default='')  # admin only, never sent to the store
     rating = models.PositiveSmallIntegerField()
     title = models.TextField(default='')
     body = models.TextField()
     size = models.TextField(default='')
     verified = models.BooleanField(default=False)
     status = models.TextField(default='pending')
+    source = models.TextField(default='')  # 'parent': written by a customer of the parent brand, always labelled
+    photos = json_list()
+    import_key = models.TextField(default='')
 
     class Meta:
         ordering = ['-created_at', 'id']
         indexes = [models.Index(fields=['product', 'status', '-created_at'])]
+        constraints = [models.UniqueConstraint(fields=['import_key'], condition=~models.Q(import_key=''), name='review_imported_once')]
 
 
 class ReturnRequest(Base):

@@ -90,17 +90,22 @@ SORTS = {'highest': ['-rating', '-created_at', 'id'], 'lowest': ['rating', '-cre
 
 
 def reviews(request, slug):
+    """ZORO's own reviews, or with ?from=parent the parent brand's. The two are never mixed or averaged together."""
     item, page = _product(slug), page_number(request.GET.get('page'))
-    found = Review.objects.filter(product=item, status='approved')
+    source = 'parent' if request.GET.get('from') == 'parent' else ''
+    everything = Review.objects.filter(product=item)
+    found = everything.filter(status='approved', source=source)
     q = text(request.GET.get('q'))
     if q:
         found = found.filter(Q(title__icontains=q) | Q(body__icontains=q) | Q(name__icontains=q))
     total = found.count()
     rows = found.order_by(*SORTS.get(request.GET.get('sort'), ['-created_at', 'id']))[(page - 1) * PAGE_SIZE : page * PAGE_SIZE]
     return {
-        **review_summary(item),
+        **review_summary(item, source),
+        'parentCount': everything.filter(status='approved', source='parent').count(),
+        'notShown': everything.filter(source='parent').exclude(status='approved').count() if source else 0,
         'reviews': [
-            {'_id': str(r.id), 'name': r.name, 'rating': r.rating, 'title': r.title, 'body': r.body, 'size': r.size, 'verified': r.verified, 'createdAt': iso(r.created_at)}
+            {'_id': str(r.id), 'name': r.name, 'rating': r.rating, 'title': r.title, 'body': r.body, 'size': r.size, 'verified': r.verified, 'source': r.source, 'photos': r.photos, 'createdAt': iso(r.created_at)}
             for r in rows
         ],
         'page': page,

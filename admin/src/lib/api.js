@@ -76,6 +76,13 @@ export const api = {
 
   reviews: (status) => request(`/reviews${qs({ status })}`).then((d) => d.reviews ?? d),
   setReviewStatus: (id, status) => request(`/reviews/${id}`, { method: 'PATCH', body: { status } }),
+  importReviews: (file, options = {}) => {
+    const form = new FormData();
+    form.append('file', file);
+    Object.entries(options).forEach(([k, v]) => form.append(k, v));
+    return request('/reviews/import', { method: 'POST', form });
+  },
+  removeImportedReviews: () => request('/reviews/import', { method: 'DELETE' }),
   deleteReview: (id) => request(`/reviews/${id}`, { method: 'DELETE' }),
 
   returns: () => request('/returns').then((d) => d.returns ?? d),

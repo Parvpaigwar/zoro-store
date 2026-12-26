@@ -187,15 +187,15 @@ def _round(n):
 def with_ratings(products):
     products = list(products.prefetch_related('sizes'))
     rows = (
-        Review.objects.filter(product__in=products, status='approved')
+        Review.objects.filter(product__in=products, status='approved', source='')
         .order_by().values('product').annotate(average=Avg('rating'), count=Count('id'))
     )
     ratings = {r['product']: {'average': _round(r['average']), 'count': r['count']} for r in rows}
     return [{**product_json(p), 'rating': ratings.get(p.id, {'average': 0, 'count': 0})} for p in products]
 
 
-def review_summary(product):
-    rows = Review.objects.filter(product=product, status='approved').order_by().values_list('rating').annotate(n=Count('id'))
+def review_summary(product, source=''):
+    rows = Review.objects.filter(product=product, status='approved', source=source).order_by().values_list('rating').annotate(n=Count('id'))
     histogram = {str(star): 0 for star in (5, 4, 3, 2, 1)} | {str(star): n for star, n in rows}
     count = sum(histogram.values())
     total = sum(int(star) * n for star, n in histogram.items())

@@ -36,6 +36,7 @@ urlpatterns = [
     path('api/admin/orders/<str:number>/track', routes(POST=a.track_order)),
     path('api/admin/orders/<str:number>/refund', routes(POST=a.refund_order)),
     path('api/admin/reviews', routes(GET=a.reviews)),
+    path('api/admin/reviews/import', routes(POST=a.import_reviews, DELETE=a.remove_imported_reviews)),
     path('api/admin/reviews/<str:pk>', routes(PATCH=a.move_review, DELETE=a.delete_review)),
     path('api/admin/returns', routes(GET=a.returns)),
     path('api/admin/returns/<str:pk>', routes(PATCH=a.move_return)),
