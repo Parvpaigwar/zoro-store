@@ -14,11 +14,17 @@ from django.db import connection
 from django.test import Client, TestCase, TransactionTestCase, override_settings
 from django.utils.timezone import now
 
-from . import admin_views, shiprocket, views
-from .catalog import seed_products
+from accounts.views import LoginView
+from catalog.products import seed_products
+from catalog.views import NotifyMeView
+from core.services import ServiceError
+from orders import shiprocket
+from orders.payments import cancel_if_unpaid
+from orders.views import ConfirmPaymentView, CreateOrderView, CreateReturnView, DeliveryEstimateView
+from pages.views import SubscribeView
+from reviews.views import ProductReviewsView
+
 from .models import Admin, Order, Product, ProductSize
-from .orders import release_unpaid
-from .services import ServiceError
 
 KEYS = {
     'RAZORPAY_KEY_ID': 'rzp_test', 'RAZORPAY_KEY_SECRET': 'sec', 'RAZORPAY_WEBHOOK_SECRET': 'whs', 'SHIPROCKET_EMAIL': 'a',
@@ -74,12 +80,12 @@ class Services:
 
 class Helpers:
     def setUp(self):
-        for limit in [*views.limits.values(), views.delivery_limit, admin_views.login_limit]:
-            limit.hits.clear()
-        views._estimates.clear()
+        for view in (LoginView, NotifyMeView, ConfirmPaymentView, CreateOrderView, CreateReturnView, DeliveryEstimateView, SubscribeView, ProductReviewsView):
+            view.limit.visitors.clear()
+        DeliveryEstimateView.saved.clear()
         shiprocket._session.update(token=None, expires=0)
         self.services = Services()
-        patcher = patch('store.services.requests.request', self.services)
+        patcher = patch('core.services.requests.request', self.services)
         patcher.start()
         self.addCleanup(patcher.stop)
         seed_products()
@@ -135,7 +141,7 @@ class StoreTests(Helpers, TestCase):
             {'items': [{'productId': str(self.tee.id), 'size': 'M', 'quantity': True}]}, {'shippingAddress': {'line1': 'x' * 201}},
         ):
             self.call('POST', '/orders', self.cart(**change), 400)
-            views.limits['orders'].hits.clear()
+            CreateOrderView.limit.visitors.clear()
         self.call('POST', '/orders', self.cart(quantity=11), 400)
         self.call('POST', '/orders', self.cart(size='XXL'), 400)
         self.assertEqual(self.stock(), 25)
@@ -173,7 +179,12 @@ class StoreTests(Helpers, TestCase):
         shown = self.call('GET', '/products/perfect-fit-tee/reviews?q=nice&sort=lowest&page=1')
         self.assertEqual((shown['average'], shown['count'], shown['histogram']['4'], len(shown['reviews'])), (4, 1, 1, 1))
         self.assertNotIn('email', shown['reviews'][0])
-        self.assertEqual(self.call('GET', '/products/perfect-fit-tee')['rating'], {'average': 4, 'count': 1})
+        self.assertEqual(self.call('GET', '/products/perfect-fit-tee')['rating'], {'average': 4, 'count': 1, 'shared': False})
+        # every product shows it, and a different garment says which product it is about
+        for slug, about in (('perfect-fit-tee-3-pack', None), ('rib-tank-3-pack', {'name': 'PERFECT FIT TEE', 'slug': 'perfect-fit-tee'})):
+            other = self.call('GET', f'/products/{slug}/reviews')
+            self.assertEqual((other['count'], other['reviews'][0]['about']), (1, about))
+            self.assertEqual(self.call('GET', f'/products/{slug}')['rating'], {'average': 4, 'count': 1, 'shared': bool(about)})
         self.call('DELETE', f"/admin/reviews/{pending['_id']}", token=token)
 
     def send_csv(self, token, rows, status=200, header='product_handle,rating,title,body,review_date,reviewer_name,reviewer_email,picture_urls', **fields):
@@ -214,6 +225,7 @@ class StoreTests(Helpers, TestCase):
         self.assertEqual((first['source'], first['verified'], 'email' in first), ('parent', False, False))
         send(showPeople='1')
         self.assertEqual([(r['name'], r['photos']) for r in self.call('GET', url + '?from=parent')['reviews']], [('Ravi', []), ('Asha', ['https://x.co/1.jpg'])])
+        self.assertEqual([r['name'] for r in self.call('GET', url + '?from=parent&sort=photos')['reviews']], ['Asha', 'Ravi'])
         self.assertEqual(self.call('GET', '/products/perfect-fit-tee')['rating']['count'], 0)
 
         self.call('DELETE', f"/admin/reviews/{first['_id']}", status=400, token=token)
@@ -238,6 +250,56 @@ class StoreTests(Helpers, TestCase):
         self.assertEqual((shown['name'], shown['source'], shown['verified'], shown['createdAt'][:10]), ('Asha', '', False, '2026-01-31'))
         self.assertEqual(self.call('DELETE', '/admin/reviews/import', token=token)['removed'], 0)
         self.call('DELETE', f"/admin/reviews/{pending['_id']}", token=token)
+
+    def test_database(self):
+        token, tee = self.sign_in(), str(self.tee.id)
+        get = lambda path, status=200: self.call('GET', f'/admin/database{path}', status=status, token=token)
+        run = lambda sql, status=200: self.call('POST', '/admin/database/query', {'sql': sql}, status, token=token)
+        self.call('GET', '/admin/database', status=401)
+        staff = Admin(name='B', email='b@test.local')
+        staff.set_password('test-pass-123')
+        staff.save()
+        self.call('GET', '/admin/database', status=403, token=self.sign_in('b@test.local'))
+
+        tables = {t['name']: t for t in get('')['tables']}
+        link = next(c for c in tables['store_productsize']['columns'] if c['name'] == 'product_id')
+        self.assertEqual(link['references'], {'table': 'store_product', 'column': 'id'})
+        self.assertTrue(tables['store_product']['columns'][0]['primary'])
+        admins = get('/tables/store_admin')
+        self.assertEqual({r[admins['columns'].index('password_hash')] for r in admins['rows']}, {'••••••'})
+        get('/tables/store_admin?column=password_hash&op=contains&value=a', 400)
+        get('/tables/pg_authid', 404)
+        self.assertEqual(get(f'/tables/store_productsize?column=product_id&op=eq&value={tee}&sort=stock&dir=desc')['total'], self.tee.sizes.count())
+        get('/tables/store_productsize?column=stock&op=gt&value=abc', 400)
+        ProductSize.objects.filter(product=self.tee, size='M').update(stock=9)
+        self.assertEqual(get('/tables/store_productsize?sort=stock&dir=asc')['rows'][0][2], '9')  # sorted as a number, not as text
+        ProductSize.objects.filter(product=self.tee, size='M').update(stock=25)
+
+        # rows can be edited, but not accounts, keys or broken links
+        url = '/admin/database/tables/store_product'
+        self.call('PATCH', url, {'key': tee, 'changes': {'name': 'New "name"'}}, token=token)
+        self.assertEqual(Product.objects.get(pk=tee).name, 'New "name"')
+        for changes in ({'id': tee}, {'nope': 'x'}, {'name': None}, {'created_at': 'soon'}, {}, {'name" = 1 --': 'x'}):
+            self.call('PATCH', url, {'key': tee, 'changes': changes}, 400, token=token)
+        self.call('DELETE', url, {'key': tee}, 400, token=token)
+        self.assertTrue(Product.objects.filter(pk=tee).exists())
+        self.call('PATCH', '/admin/database/tables/store_admin', {'key': str(staff.id), 'changes': {'role': 'superadmin'}}, 400, token=token)
+        url = '/admin/database/tables/store_subscriber'
+        key = self.call('POST', url, {'values': {'email': 'new@test.local'}}, 201, token=token)['key']
+        self.assertEqual(get('/tables/store_subscriber?column=email&op=eq&value=new@test.local')['total'], 1)
+        self.call('DELETE', url, {'key': key}, token=token)
+        self.call('DELETE', url, {'key': key}, 404, token=token)
+
+        self.assertEqual(run('SELECT 1 AS a, 2 AS a;')['rows'], [[1, 2]])
+        self.assertEqual(run('WITH x AS (SELECT name FROM store_product) SELECT count(*) FROM x')['rows'], [[Product.objects.count()]])
+        self.assertTrue(run('SELECT generate_series(1, 600)')['more'])
+        for sql in (
+            '', 'nope', 'DELETE FROM store_product', "UPDATE store_product SET name = 'x'", 'SELECT 1; DELETE FROM store_productsize', 'SELECT 1; COMMIT',
+            'WITH d AS (DELETE FROM store_productsize RETURNING 1) SELECT * FROM d', 'SELECT * FROM store_admin', "SELECT pg_read_file('/etc/passwd')",
+            "SELECT nextval('django_migrations_id_seq')",
+        ):
+            run(sql, 400)
+        self.assertEqual(self.stock(), 25)
 
     def test_returns(self):
         order = self.call('POST', '/orders', self.cart(), 201)
@@ -377,11 +439,11 @@ class PaymentAndCourierTests(Helpers, TestCase):
 
         order, rid = self.prepaid()
         Order.objects.filter(number=order['orderNumber']).update(created_at=now() - timedelta(minutes=31))
-        with patch('store.razorpay.payments', side_effect=ServiceError('down', refused=False)):
-            self.assertEqual(release_unpaid(Order.objects.get(number=order['orderNumber'])).status, 'payment_pending')
+        with patch('orders.razorpay.payments', side_effect=ServiceError('down', refused=False)):
+            self.assertEqual(cancel_if_unpaid(Order.objects.get(number=order['orderNumber'])).status, 'payment_pending')
 
     def test_razorpay_down_puts_stock_back(self):
-        with patch('store.razorpay.create_order', side_effect=ServiceError('Razorpay: x')):
+        with patch('orders.razorpay.create_order', side_effect=ServiceError('Razorpay: x')):
             self.call('POST', '/orders', self.cart(paymentMethod='prepaid'), 502)
         self.assertEqual((self.stock(), Order.objects.count()), (25, 0))
 
@@ -431,11 +493,11 @@ class PaymentAndCourierTests(Helpers, TestCase):
             return Response({'version': 7, 'public_id': data['public_id']})
 
         before = Product.objects.get(slug='perfect-fit-tee')
-        with patch('store.services.requests.request', return_value=Response({'error': {'message': 'full'}}, 400)):
+        with patch('core.services.requests.request', return_value=Response({'error': {'message': 'full'}}, 400)):
             with self.assertRaises(CommandError):
                 call_command('move_media')
         self.assertEqual(Product.objects.get(slug='perfect-fit-tee').images, before.images)
-        with patch('store.services.requests.request', service):
+        with patch('core.services.requests.request', service):
             call_command('move_media', stdout=StringIO())
             count = len(sent)
             call_command('move_media', stdout=StringIO())

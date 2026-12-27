@@ -4,12 +4,20 @@ Online store for fitted men's essentials: React storefront, Django + PostgreSQL 
 
 ```
 zoro-store/
-├── backend/            Django API (Python 3.13)
-│   ├── config/         settings, URLs
-│   ├── public/images/  product images (served at /images)
-│   └── store/          models, views (store), admin_views, orders, catalog,
-│       │               razorpay, shiprocket, tests
-│       └── data/       products.json (catalogue seed), collections.json
+├── backend/            Django REST Framework API (Python 3.13)
+│   ├── config/         settings, main URL list
+│   ├── store/          all database tables (models, migrations), setup commands, tests
+│   ├── core/           shared code: errors, input cleaning, rate limits, calls to other services
+│   ├── catalog/        products, collections, stock alerts, photo uploads
+│   │   └── data/       products.json (catalogue seed), collections.json
+│   ├── orders/         checkout, Razorpay, Shiprocket, webhooks, returns
+│   ├── reviews/        product reviews, ratings, CSV import
+│   ├── accounts/       admin sign-in and team (AdminView, SuperAdminView)
+│   ├── dashboard/      admin figures and the Database page
+│   ├── pages/          health check, newsletter, images, the built React apps
+│   └── public/images/  product images (served at /images)
+│                       In each app: urls.py (addresses) → views.py (shop) and admin_views.py (admin panel)
+│                       An order: orders/checkout.py → stock.py → payments.py → delivery.py
 ├── frontend/           React + Vite storefront
 │   ├── public/         media/ and videos/
 │   └── src/config/     site.js (menus, contact details), policies.js
@@ -37,7 +45,7 @@ With the three `CLOUDINARY_*` settings, uploads from the admin panel go to Cloud
 
 ## Adding a product
 
-Use **Products > New** in the admin panel. To add it to the starting catalogue instead, put images in `backend/public/images/products/` and an entry in `backend/store/data/products.json`, then run `npm run seed`. Seeding adds new products and never overwrites existing ones unless you run `npm run seed -- --force`.
+Use **Products > New** in the admin panel. To add it to the starting catalogue instead, put images in `backend/public/images/products/` and an entry in `backend/catalog/data/products.json`, then run `npm run seed`. Seeding adds new products and never overwrites existing ones unless you run `npm run seed -- --force`.
 
 ## Prices and payment
 

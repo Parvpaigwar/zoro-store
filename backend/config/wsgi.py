@@ -7,9 +7,9 @@ application = get_wsgi_application()
 
 from django.conf import settings  # noqa: E402
 
-from store.orders import start_release_timer  # noqa: E402
+from orders.payments import start_unpaid_timer  # noqa: E402
 
-start_release_timer()
+start_unpaid_timer()
 
 if settings.PRODUCTION:
     # One server for everything: built store, admin panel and images (with range requests for video).

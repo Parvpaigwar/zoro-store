@@ -1,5 +1,7 @@
-"""Shared HTTP helper for Razorpay and Shiprocket."""
+"""Calls other companies' APIs: Razorpay, Shiprocket and Cloudinary."""
 import requests
+
+from .helpers import as_dict
 
 
 class ServiceError(Exception):
@@ -11,14 +13,17 @@ class ServiceError(Exception):
 
 
 def send(service, method, url, timeout, **options):
+    """Returns (response, the JSON in it)."""
     try:
         response = requests.request(method, url, timeout=timeout, **options)
-    except requests.RequestException as err:
-        raise ServiceError(f'{service} could not be reached. Try again in a minute', refused=False) from err
+    except requests.RequestException as error:
+        raise ServiceError(f'{service} could not be reached. Try again in a minute', refused=False) from error
+
+    if response.status_code >= 500:
+        raise ServiceError(f'{service}: error {response.status_code}', refused=False)
+
     try:
         data = response.json()
     except ValueError:
         data = {}
-    if response.status_code >= 500:
-        raise ServiceError(f'{service}: error {response.status_code}', refused=False)
-    return response, data if isinstance(data, dict) else {}
+    return response, as_dict(data)

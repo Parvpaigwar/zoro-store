@@ -49,7 +49,7 @@ class Product(Base):
 
     @property
     def stock(self):
-        return sum(s.stock for s in self.sizes.all())
+        return sum(size.stock for size in self.sizes.all())
 
 
 class ProductSize(models.Model):

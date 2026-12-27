@@ -4,25 +4,30 @@ import re
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 
-from store import cloudinary
+from catalog import cloudinary
+from core.services import ServiceError
 from store.models import Product
-from store.services import ServiceError
 
-LOCAL = re.compile(r'"(/(?:images|media|videos)/[^"]+)"')
+LOCAL_PATH = re.compile(r'"(/(?:images|media|videos)/[^"]+)"')  # like "/images/products/tee.jpg"
 FIELDS = ('images', 'swatch_images', 'pack_options', 'videos')
 
 
-def file_for(path):
+def find_file(path):
+    """The file on disk for a path like /images/products/tee.jpg. None when it is missing."""
     kind, _, name = path[1:].partition('/')
-    if kind != 'images':
-        folders = [settings.STORE_DIST / kind, settings.BASE_DIR.parent / 'frontend' / 'public' / kind]
-    else:
-        folders = [settings.IMAGES_DIR]
+    if kind == 'images':
+        candidates = [settings.IMAGES_DIR / name]
         if name.startswith('products/'):
-            uploaded = settings.UPLOAD_DIR / name.removeprefix('products/')
-            if uploaded.is_file():
-                return uploaded
-    return next((f / name for f in folders if (f / name).is_file()), None)
+            candidates.insert(0, settings.UPLOAD_DIR / name.removeprefix('products/'))
+    else:
+        candidates = [
+            settings.STORE_DIST / kind / name,
+            settings.BASE_DIR.parent / 'frontend' / 'public' / kind / name,
+        ]
+    for file in candidates:
+        if file.is_file():
+            return file
+    return None
 
 
 class Command(BaseCommand):
@@ -32,23 +37,45 @@ class Command(BaseCommand):
         if not cloudinary.enabled():
             raise CommandError('Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET first')
         products = list(Product.objects.all())
-        paths = sorted({p for product in products for field in FIELDS for p in LOCAL.findall(json.dumps(getattr(product, field)))})
-        moved = {}
+        paths = self.find_paths(products)
+        links = self.upload_all(paths)
+        for product in products:
+            self.update_product(product, links)
+        self.stdout.write(f'{len(links)} of {len(paths)} files are now on Cloudinary')
+
+    def find_paths(self, products):
+        paths = set()
+        for product in products:
+            for field in FIELDS:
+                text = json.dumps(getattr(product, field))
+                paths.update(LOCAL_PATH.findall(text))
+        return sorted(paths)
+
+    def upload_all(self, paths):
+        """Returns {local path: link on Cloudinary}."""
+        links = {}
         for path in paths:
-            found = file_for(path)
-            if not found:
+            file = find_file(path)
+            if not file:
                 self.stderr.write(f'Not found, left as it is: {path}')
                 continue
+            # The ending is part of the name, so clip.mp4 and its cover clip.jpg stay separate.
+            public_id = path[1:].replace('.', '-')
             try:
-                # The ending is part of the name, so clip.mp4 and its cover clip.jpg stay separate.
-                moved[path] = cloudinary.upload(found, path[1:].replace('.', '-'))['src']
-            except ServiceError as err:
-                raise CommandError(f'{path}: {err}. No product was changed.') from None
-        for product in products:
-            # Read again under the save, so edits made while files were uploading are kept.
-            product.refresh_from_db()
-            for field in FIELDS:
-                text = LOCAL.sub(lambda m: json.dumps(moved.get(m[1], m[1])), json.dumps(getattr(product, field)))
-                setattr(product, field, json.loads(text))
-            product.save(update_fields=FIELDS)
-        self.stdout.write(f'{len(moved)} of {len(paths)} files are now on Cloudinary')
+                links[path] = cloudinary.upload(file, public_id)['src']
+            except ServiceError as error:
+                raise CommandError(f'{path}: {error}. No product was changed.') from None
+        return links
+
+    def update_product(self, product, links):
+        def new_link(match):
+            path = match[1]
+            return json.dumps(links.get(path, path))
+
+        # Read again just before saving, so edits made while files were uploading are kept.
+        product.refresh_from_db()
+        for field in FIELDS:
+            text = json.dumps(getattr(product, field))
+            text = LOCAL_PATH.sub(new_link, text)
+            setattr(product, field, json.loads(text))
+        product.save(update_fields=FIELDS)

@@ -1,5 +1,4 @@
 import os
-import re
 import secrets
 from datetime import timedelta
 from pathlib import Path
@@ -19,8 +18,11 @@ if not JWT_SECRET:
         raise RuntimeError('JWT_SECRET must be set in production')
     JWT_SECRET = secrets.token_hex(32)  # admin sessions end on restart
 SECRET_KEY = JWT_SECRET
-_amount, _unit = re.fullmatch(r'(\d+)([dhm])', os.environ.get('JWT_EXPIRES_IN') or '7d').groups()
-JWT_LIFETIME = timedelta(**{{'d': 'days', 'h': 'hours', 'm': 'minutes'}[_unit]: int(_amount)})
+
+# How long an admin stays signed in: 7d, 12h or 30m
+_expires = os.environ.get('JWT_EXPIRES_IN') or '7d'
+_unit = {'d': 'days', 'h': 'hours', 'm': 'minutes'}[_expires[-1]]
+JWT_LIFETIME = timedelta(**{_unit: int(_expires[:-1])})
 
 if PRODUCTION and not os.environ.get('DATABASE_URL'):
     raise RuntimeError('DATABASE_URL must be set in production')
@@ -33,8 +35,28 @@ DATABASES['default']['DISABLE_SERVER_SIDE_CURSORS'] = True  # works behind Supab
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 ALLOWED_HOSTS = ['*']  # the Host header is never used to build links
-INSTALLED_APPS = ['store']
-MIDDLEWARE = ['store.http.ErrorMiddleware']
+INSTALLED_APPS = [
+    'rest_framework',
+    'store',  # all the database tables
+    'core',  # shared code
+    'catalog',
+    'orders',
+    'reviews',
+    'accounts',
+    'dashboard',
+    'pages',
+]
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [],  # the shop needs no login; admin views use accounts.auth.AdminView
+    'DEFAULT_PERMISSION_CLASSES': [],
+    'DEFAULT_PARSER_CLASSES': ['core.parsers.SafeJSONParser'],  # views that take files set MultiPartParser themselves
+    'DEFAULT_CONTENT_NEGOTIATION_CLASS': 'core.negotiation.AlwaysJSON',
+    'DEFAULT_METADATA_CLASS': None,
+    'DEFAULT_RENDERER_CLASSES': ['rest_framework.renderers.JSONRenderer'],
+    'EXCEPTION_HANDLER': 'core.errors.exception_handler',
+    'UNAUTHENTICATED_USER': None,
+}
+MIDDLEWARE = ['core.errors.ErrorMiddleware']
 ROOT_URLCONF = 'config.urls'
 WSGI_APPLICATION = 'config.wsgi.application'
 APPEND_SLASH = False
