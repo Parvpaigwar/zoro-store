@@ -456,7 +456,10 @@ def import_reviews(request):
         choices = None
     if not isinstance(choices, dict):
         raise ApiError(400, 'Invalid request')
-    return review_import.save(upload, choices, request.POST.get('showPeople') == '1')
+    kind = request.POST.get('kind')
+    if kind not in ('store', 'parent'):
+        raise ApiError(400, 'Choose where these reviews are from')
+    return review_import.save(upload, choices, request.POST.get('showPeople') == '1', 'parent' if kind == 'parent' else '')
 
 
 @signed_in

@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { api } from '../lib/api.js';
 import { ConfirmButton, ErrorNote } from './ui.jsx';
 
-/** Upload a CSV of the parent brand's reviews, check it, then import. */
+/** Upload a CSV of reviews from ZORO's offline store or the parent brand, check it, then import. */
 export default function ImportReviews({ onDone }) {
   const [open, setOpen] = useState(false);
+  const [kind, setKind] = useState('store');
   const [file, setFile] = useState(null);
   const [found, setFound] = useState(null);
   const [products, setProducts] = useState([]);
@@ -41,32 +42,42 @@ export default function ImportReviews({ onDone }) {
 
   const save = () => run(async () => {
     const result = await api.importReviews(file, {
-      save: '1', sameProduct: sameProduct ? '1' : '', showPeople: showPeople ? '1' : '', products: JSON.stringify(choices),
+      save: '1', kind, sameProduct: sameProduct ? '1' : '', showPeople: showPeople ? '1' : '', products: JSON.stringify(choices),
     });
     setOpen(false);
     setFile(null);
     setFound(null);
-    onDone(`${result.added} reviews added, ${result.updated} updated`);
+    onDone(`${result.added} reviews added${kind === 'store' ? ' to Pending' : ''}, ${result.updated} updated`);
   });
 
   const remove = () => run(async () => {
     const { removed } = await api.removeImportedReviews();
-    onDone(`${removed} imported reviews removed`);
+    onDone(`${removed} parent brand reviews removed`);
   });
 
   if (!open) {
-    return <p><button className="btn" onClick={() => setOpen(true)}>Import parent brand reviews</button></p>;
+    return <p><button className="btn" onClick={() => setOpen(true)}>Import reviews</button></p>;
   }
 
   const ready = found?.total > 0 && sameProduct && Object.values(choices).every((slug) => slug !== null);
   return (
     <section className="card import">
       <div className="card-head-inline">
-        <h2>Import parent brand reviews</h2>
+        <h2>Import reviews</h2>
         <button className="btn btn-ghost" onClick={() => setOpen(false)}>Close</button>
       </div>
+      <label className="field">
+        <span>Where are these reviews from?</span>
+        <select className="input" value={kind} disabled={busy} onChange={(e) => { setKind(e.target.value); setShowPeople(false); }}>
+          <option value="store">ZORO offline store</option>
+          <option value="parent">Parent brand</option>
+        </select>
+      </label>
       <p className="muted small">
-        The store shows these separately, labelled &ldquo;Parent brand customer&rdquo;. Include good and bad reviews.
+        {kind === 'store'
+          ? 'Only reviews that real customers wrote. They wait in Pending, and show as normal ZORO reviews once you approve them. '
+          : 'The store shows these separately, labelled “Parent brand customer”. '}
+        Include good and bad reviews.
         Emails in the file are not saved. <a href={`${import.meta.env.BASE_URL}reviews-example.csv`} download>Download the example CSV</a>
       </p>
       <label className="field">
@@ -80,7 +91,7 @@ export default function ImportReviews({ onDone }) {
           <p>
             <strong>{found.total} reviews found</strong>
             {found.photos > 0 && `, with ${found.photos} photos`}.
-            {found.heldBack > 0 && ` ${found.heldBack} name another brand, so they go to Rejected and the product page counts them as not shown.`}
+            {kind === 'parent' && found.heldBack > 0 && ` ${found.heldBack} name another brand, so they go to Rejected and the product page counts them as not shown.`}
           </p>
           {found.errorCount > 0 && (
             <div className="small">
@@ -109,13 +120,13 @@ export default function ImportReviews({ onDone }) {
           </label>
           <label className="check">
             <input type="checkbox" checked={showPeople} onChange={(e) => setShowPeople(e.target.checked)} />
-            <span>The parent brand confirmed in writing that we may show customer names and photos. Otherwise every name becomes &ldquo;Customer&rdquo; and photos are left out.</span>
+            <span>{kind === 'store' ? 'These customers agreed that we may show their names and photos.' : 'The parent brand confirmed in writing that we may show customer names and photos.'} Otherwise every name becomes &ldquo;Customer&rdquo; and photos are left out.</span>
           </label>
           <button className="btn btn-primary" disabled={!ready || busy} onClick={save}>{busy ? 'Importing...' : 'Import reviews'}</button>
         </>
       )}
       <div className="import-remove">
-        <ConfirmButton className="btn btn-ghost" confirmLabel="Yes, remove all" disabled={busy} onConfirm={remove}>Remove all imported reviews</ConfirmButton>
+        <ConfirmButton className="btn btn-ghost" confirmLabel="Yes, remove all" disabled={busy} onConfirm={remove}>Remove all parent brand reviews</ConfirmButton>
       </div>
     </section>
   );

@@ -202,8 +202,9 @@ class StoreTests(Helpers, TestCase):
 
         chosen = {'perfect-fit-tee': 'perfect-fit-tee', 'other-tee': ''}
         self.send_csv(token, rows, 400, save='1', products=json.dumps(chosen))
-        self.send_csv(token, rows, 400, save='1', sameProduct='1', products='{"perfect-fit-tee":"perfect-fit-tee"}')
-        send = lambda **more: self.send_csv(token, rows, save='1', sameProduct='1', products=json.dumps(chosen), **more)
+        self.send_csv(token, rows, 400, save='1', sameProduct='1', kind='parent', products='{"perfect-fit-tee":"perfect-fit-tee"}')
+        self.send_csv(token, rows, 400, save='1', sameProduct='1', products=json.dumps(chosen))
+        send = lambda **more: self.send_csv(token, rows, save='1', sameProduct='1', kind='parent', products=json.dumps(chosen), **more)
         self.assertEqual((send()['added'], send()['updated']), (3, 3))
         own, parent = self.call('GET', url), self.call('GET', url + '?from=parent')
         self.assertEqual((own['count'], own['reviews'], own['parentCount']), (0, [], 2))
@@ -220,6 +221,23 @@ class StoreTests(Helpers, TestCase):
         send()
         self.assertEqual(self.call('GET', url + '?from=parent')['notShown'], 2)
         self.assertEqual(self.call('DELETE', '/admin/reviews/import', token=token)['removed'], 3)
+
+    def test_import_store_reviews(self):
+        token, url = self.sign_in(), '/products/perfect-fit-tee/reviews'
+        rows = ['perfect-fit-tee,4,Great,Fits well,2026-01-31,Asha,,']
+        fields = {'save': '1', 'sameProduct': '1', 'showPeople': '1', 'products': '{"perfect-fit-tee":"perfect-fit-tee"}'}
+        self.assertEqual(self.send_csv(token, rows, kind='store', **fields)['added'], 1)
+        self.assertEqual(self.send_csv(token, rows, kind='store', **fields)['updated'], 1)
+        self.send_csv(token, rows, 400, kind='parent', **fields)
+        self.assertEqual(self.call('GET', url)['count'], 0)  # waits for approval
+        pending = self.call('GET', '/admin/reviews?status=pending', token=token)[0]
+        self.call('PATCH', f"/admin/reviews/{pending['_id']}", {'status': 'approved'}, token=token)
+        own = self.call('GET', url)
+        self.assertEqual((own['count'], own['average'], own['parentCount']), (1, 4, 0))
+        shown = own['reviews'][0]
+        self.assertEqual((shown['name'], shown['source'], shown['verified'], shown['createdAt'][:10]), ('Asha', '', False, '2026-01-31'))
+        self.assertEqual(self.call('DELETE', '/admin/reviews/import', token=token)['removed'], 0)
+        self.call('DELETE', f"/admin/reviews/{pending['_id']}", token=token)
 
     def test_returns(self):
         order = self.call('POST', '/orders', self.cart(), 201)

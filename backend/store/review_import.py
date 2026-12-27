@@ -1,6 +1,7 @@
-"""Imports the parent brand's customer reviews from a CSV export.
+"""Imports customer reviews from a CSV export.
 
-They are always stored with source='parent', so the store shows them apart from ZORO's own reviews and labels them.
+The parent brand's are stored with source='parent', so the store shows them apart from ZORO's own reviews and labels them.
+Those from ZORO's offline store are ordinary ZORO reviews: they wait for an admin's approval like any other.
 """
 import csv
 import hashlib
@@ -114,8 +115,8 @@ def preview(upload):
 
 
 @transaction.atomic
-def save(upload, choices, show_people):
-    """choices: product handle in the file -> our product's slug, or '' to leave those reviews out."""
+def save(upload, choices, show_people, source):
+    """choices: product handle in the file -> our product's slug, or '' to leave those reviews out. source: 'parent', or '' for ZORO's own."""
     rows, errors = _parse(upload)
     products = Product.objects.in_bulk({s for s in choices.values() if isinstance(s, str)}, field_name='slug')
     chosen = {}
@@ -125,15 +126,18 @@ def save(upload, choices, show_people):
             raise ApiError(400, f'Choose a product for "{handle}"')
         chosen[handle] = products.get(slug)
     rows = {k: r for k, r in rows.items() if chosen[r['product']]}
-    old = {r.import_key: r for r in Review.objects.select_for_update().filter(source='parent')}
+    old = {r.import_key: r for r in Review.objects.select_for_update().filter(import_key__in=list(rows))}
+    if any(r.source != source for r in old.values()):
+        raise ApiError(400, 'Some of these reviews were already imported as the other type. Remove those first.')
     new, changed = [], []
     for key, r in rows.items():
         review = old.get(key)
         if review:
             changed.append(review)  # keeps the status an admin gave it
         else:
-            # Never reworded: a review that names another brand is held back whole, and counted on the product page.
-            review = Review(import_key=key, source='parent', status='rejected' if _names_other_brand(r) else 'approved')
+            # Never reworded: a parent review that names another brand is held back whole, and counted on the product page.
+            status = 'pending' if not source else 'rejected' if _names_other_brand(r) else 'approved'
+            review = Review(import_key=key, source=source, status=status)
             new.append(review)
         review.product, review.rating, review.title, review.body, review.size = chosen[r['product']], r['rating'], r['title'], r['body'], r['size']
         review.name = (r['name'] if show_people else '') or 'Customer'
