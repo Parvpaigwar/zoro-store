@@ -1,0 +1,62 @@
+/* Database page */
+.page:has(> .db) { max-width: none; }
+.db-split { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 16px; align-items: start; }
+.db-list { display: flex; flex-direction: column; gap: 2px; padding: 8px; }
+.db-list .input { width: 100%; margin-bottom: 6px; }
+.db-list button { display: flex; justify-content: space-between; gap: 8px; padding: 7px 8px; border-radius: var(--radius); font-size: 12.5px; text-align: left; }
+.db-list button:hover, .db-list .is-active { background: var(--soft); }
+.db-list .is-active { font-weight: 600; }
+.db-title, .db-bar, .db-filter, .db-pages { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.db-title { gap: 12px; margin-bottom: 12px; }
+.db-title .tabs { margin-left: auto; }
+.db-bar { margin-bottom: 12px; }
+.db-filter { flex: 1; }
+.db-pages { justify-content: flex-end; margin-top: 12px; }
+.db-block { margin-top: 16px; }
+.db-index { overflow-wrap: anywhere; margin-bottom: 6px; }
+
+.db-scroll { overflow: auto; max-height: calc(100vh - 230px); }
+.db-scroll[aria-busy='true'] { opacity: .6; }
+.db-grid { border-collapse: separate; border-spacing: 0; min-width: 100%; font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.db-grid th { position: sticky; top: 0; z-index: 1; padding: 8px 12px; background: var(--soft); border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); text-align: left; font-weight: 600; white-space: nowrap; }
+.db-grid th button { text-align: left; font-weight: 600; }
+.db-grid th small { display: block; color: #6b6b67; font-size: 10.5px; font-weight: 400; }
+.db-grid td { max-width: 280px; padding: 7px 12px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.db-grid tbody tr:hover td { background: #fcfcfb; }
+.db-null { color: var(--muted); }
+.db-fk { color: var(--info); }
+.db-fk:hover { text-decoration: underline; }
+.db-key { display: inline-block; margin-right: 5px; padding: 0 4px; border: 1px solid var(--line); border-radius: 3px; background: var(--surface); color: var(--ink-2); font-size: 9.5px; font-weight: 600; }
+
+.db-sql { margin-bottom: 16px; }
+.db-sql .db-bar { margin: 12px 0; }
+.db-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.db-chips .badge { margin: 0; text-transform: none; cursor: pointer; }
+
+.db-diagram { padding: 24px; }
+.db-diagram svg { position: absolute; inset: 0; overflow: visible; }
+.db-diagram path { fill: none; stroke: #b5b3ac; stroke-width: 1.5; }
+.db-diagram circle { fill: #b5b3ac; }
+.db-diagram .is-lit path { stroke: var(--info); stroke-width: 2.5; }
+.db-diagram .is-lit circle { fill: var(--info); }
+.db-box { position: absolute; overflow: hidden; border-radius: 6px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); font-size: 11.5px; text-align: left; }
+.db-box:hover, .db-box:focus-visible { box-shadow: 0 0 0 2px var(--info); outline: none; }
+.db-box-head, .db-box-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px; white-space: nowrap; }
+.db-box-head { height: 36px; background: var(--ink); color: #fff; }
+.db-box-row { height: 24px; }
+
+.db-scrim { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .25); }
+.db-editor { position: fixed; inset: 0 0 0 auto; z-index: 61; display: flex; flex-direction: column; width: min(520px, 100vw); background: var(--surface); box-shadow: -8px 0 30px rgba(0, 0, 0, .12); outline: none; }
+.db-editor header { display: flex; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.db-editor footer { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--line); }
+.db-editor footer .alert { width: 100%; margin: 0; overflow-wrap: anywhere; }
+.db-fields { flex: 1; overflow-y: auto; padding: 16px 20px; }
+.db-fields label { display: block; margin-bottom: 5px; font-size: 12px; font-weight: 600; }
+.db-fields label small { display: inline; margin-left: 4px; color: #6b6b67; font-weight: 400; }
+.db-fields .input:disabled { background: var(--soft); color: var(--ink-2); }
+.db-field-actions { display: flex; gap: 12px; margin-top: 4px; }
+
+@media (max-width: 900px) {
+  .db-split { grid-template-columns: minmax(0, 1fr); }
+  .db-list { max-height: 220px; overflow-y: auto; }
+}

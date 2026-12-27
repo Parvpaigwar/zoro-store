@@ -26,6 +26,7 @@ export default function Layout() {
           <NavLink to="/returns">Returns</NavLink>
           <NavLink to="/alerts">Stock alerts</NavLink>
           {isSuper && <NavLink to="/admins">Team</NavLink>}
+          {isSuper && <NavLink to="/database">Database</NavLink>}
           <NavLink to="/account">Account</NavLink>
         </nav>
         <div className="side-foot">

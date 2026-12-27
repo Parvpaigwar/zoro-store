@@ -115,6 +115,13 @@ export const api = {
   createAdmin: (body) => request('/admins', { method: 'POST', body }),
   updateAdmin: (id, body) => request(`/admins/${id}`, { method: 'PATCH', body }),
   deleteAdmin: (id) => request(`/admins/${id}`, { method: 'DELETE' }),
+
+  dbSchema: () => request('/database'),
+  dbRows: (table, params) => request(`/database/tables/${encodeURIComponent(table)}${qs(params)}`),
+  dbInsert: (table, values) => request(`/database/tables/${encodeURIComponent(table)}`, { method: 'POST', body: { values } }),
+  dbUpdate: (table, key, changes) => request(`/database/tables/${encodeURIComponent(table)}`, { method: 'PATCH', body: { key, changes } }),
+  dbDelete: (table, key) => request(`/database/tables/${encodeURIComponent(table)}`, { method: 'DELETE', body: { key } }),
+  dbQuery: (sql) => request('/database/query', { method: 'POST', body: { sql } }),
 };
 
 export const formatPrice = (n) => '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 0 });

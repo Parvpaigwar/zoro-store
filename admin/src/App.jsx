@@ -11,6 +11,7 @@ import Reviews from './pages/Reviews.jsx';
 import Alerts from './pages/Alerts.jsx';
 import Returns from './pages/Returns.jsx';
 import Admins from './pages/Admins.jsx';
+import Database from './pages/Database.jsx';
 import Account from './pages/Account.jsx';
 
 function RequireAuth({ children, superOnly }) {
@@ -37,6 +38,7 @@ export default function App() {
         <Route path="alerts" element={<Alerts />} />
         <Route path="returns" element={<Returns />} />
         <Route path="admins" element={<RequireAuth superOnly><Admins /></RequireAuth>} />
+        <Route path="database" element={<RequireAuth superOnly><Database /></RequireAuth>} />
         <Route path="account" element={<Account />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
