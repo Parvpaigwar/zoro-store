@@ -69,7 +69,8 @@ function Product({ product }) {
           <div className="pdp-title-row">
             <h1>{product.name}</h1>
             {rating?.count > 0 && (
-              <a className="pdp-rating" href="#reviews" aria-label={`Rated ${rating.average.toFixed(1)} out of 5 from ${rating.count} reviews`}>
+              <a className="pdp-rating" href="#reviews" aria-label={`${rating.shared ? 'ZORO store rated' : 'Rated'} ${rating.average.toFixed(1)} out of 5 from ${rating.count} reviews`}>
+                {rating.shared && <small>Store</small>}
                 <span aria-hidden="true">★</span>
                 <b>{rating.average.toFixed(1)}</b>
                 <i />

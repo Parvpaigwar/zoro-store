@@ -90,8 +90,14 @@ export const policies = {
       {
         heading: 'Change of Mind',
         body: [
-          'You may ask to return an item you no longer want within 7 days of delivery if it meets the return conditions above. A return-shipping fee may apply, and we will tell you the amount before you confirm.',
-          'There is no fee when an item is defective or we sent the wrong one.',
+          'You may ask to return an item you no longer want within 7 days of delivery if it meets the return conditions above.',
+        ],
+      },
+      {
+        heading: 'Return & Exchange Charge',
+        body: [
+          'A charge of **Rs. 100** applies to each return or exchange, including size exchanges.',
+          'There is no charge when an item is damaged or defective, or when we sent the wrong one.',
         ],
       },
       {

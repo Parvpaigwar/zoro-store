@@ -118,8 +118,11 @@ export default function Returns() {
           <div key={title}><dt>{title}</dt><dd>{text}</dd></div>
         ))}
       </dl>
+      <p className="ret-fee">
+        <strong>Note:</strong> a Rs. 100 charge applies to every return or exchange. It is free if the item is damaged, defective or the wrong one.
+      </p>
       <p className="ret-more">
-        Changed your mind? You can still send a request, but a return-shipping fee may apply. Read the full <Link to="/policies/refund-policy">refund policy</Link> or check the{' '}
+        Read the full <Link to="/policies/refund-policy">refund policy</Link> or check the{' '}
         <Link to="/pages/size-guide">size guide</Link>.
       </p>
 

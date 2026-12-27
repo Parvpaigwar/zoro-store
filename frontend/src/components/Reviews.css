@@ -54,6 +54,8 @@
 .rev-source { width: max-content; margin-top: 6px; padding: 2px 8px; background: #eee; color: #333; font-size: 12px; line-height: 1.5; }
 .rev-photos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .rev-photos img { display: block; width: 88px; height: 110px; object-fit: cover; background: #eee; }
+.rev-photos button { padding: 0; cursor: zoom-in; }
+.rev-popup-img { display: block; min-width: 200px; min-height: 200px; max-width: 92vw; max-height: 88vh; object-fit: contain; }
 .rev-size { margin-top: 12px; font-size: 14px; line-height: 1.5; }
 .rev-item-title { margin-top: 8px; font-size: 13px; font-weight: 600; }
 .rev-body { margin-top: 4px; font-size: 12px; line-height: 1.6; white-space: pre-line; }

@@ -1,10 +1,14 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { api } from '../lib/api.js';
+import Modal from './pdp/Modal.jsx';
+import StageControls from './pdp/StageControls.jsx';
 import './Reviews.css';
 
 const RATINGS = [5, 4, 3, 2, 1];
 const LABELS = { 1: 'Poor', 2: 'Fair', 3: 'Good', 4: 'Very good', 5: 'Excellent' };
 const SORTS = [
+  ['photos', 'Photos First'],
   ['recent', 'Most Recent'],
   ['highest', 'Highest Rating'],
   ['lowest', 'Lowest Rating'],
@@ -13,6 +17,12 @@ const EMPTY_FORM = { name: '', email: '', rating: 0, title: '', body: '', size: 
 
 const formatDate = (d) =>
   new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+
+// A Google Drive share link opens a web page, not the picture, so ask Drive for the picture itself.
+const photoUrl = (url, width) => {
+  const id = url.match(/^https:\/\/drive\.google\.com\/(?:file\/d\/|(?:open|uc)\?(?:[^#]*&)?id=)([\w-]+)/)?.[1];
+  return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w${width}` : url;
+};
 
 function Stars({ value, className = '' }) {
   return (
@@ -120,7 +130,25 @@ function ReviewForm({ product, onDone, onCancel }) {
   );
 }
 
+function PhotoPopup({ review, start, onClose }) {
+  const [index, setIndex] = useState(start);
+  const { photos } = review;
+  return (
+    <Modal variant="stage" label={`Customer photos from ${review.name}`} onClose={onClose}>
+      <img
+        key={photos[index]}
+        className="rev-popup-img"
+        src={photoUrl(photos[index], 1600)}
+        alt={`Customer photo ${index + 1} from ${review.name}`}
+        referrerPolicy="no-referrer"
+      />
+      <StageControls index={index} total={photos.length} onChange={setIndex} onClose={onClose} noun="photo" />
+    </Modal>
+  );
+}
+
 function Review({ review }) {
+  const [open, setOpen] = useState(null);
   return (
     <li className="rev-item">
       <div className="rev-item-head">
@@ -133,24 +161,26 @@ function Review({ review }) {
       </div>
       {review.verified && <p className="rev-verified">VERIFIED CUSTOMER</p>}
       {review.source === 'parent' && <p className="rev-source">Parent brand customer</p>}
+      {review.about && <p className="rev-source">Review of <Link to={`/products/${review.about.slug}`}>{review.about.name}</Link></p>}
       {review.size && <p className="rev-size">SIZE {review.size}</p>}
       {review.title && <h3 className="rev-item-title">{review.title}</h3>}
       <p className="rev-body">{review.body}</p>
       {review.photos?.length > 0 && (
         <div className="rev-photos">
           {review.photos.map((src, i) => (
-            <a key={src} href={src} target="_blank" rel="noreferrer">
+            <button key={src} type="button" onClick={() => setOpen(i)}>
               <img
-                src={src}
+                src={photoUrl(src, 400)}
                 alt={`Customer photo ${i + 1} from ${review.name}`}
                 loading="lazy"
                 referrerPolicy="no-referrer"
                 onError={(e) => { e.currentTarget.parentElement.hidden = true; }}
               />
-            </a>
+            </button>
           ))}
         </div>
       )}
+      {open !== null && <PhotoPopup review={review} start={open} onClose={() => setOpen(null)} />}
     </li>
   );
 }
@@ -179,7 +209,7 @@ function Pagination({ page, pages, onPage }) {
 
 function ReviewsBlock({ product }) {
   const [search, setSearch] = useState('');
-  const [query, setQuery] = useState({ q: '', sort: 'recent', page: 1, from: '' });
+  const [query, setQuery] = useState({ q: '', sort: 'photos', page: 1, from: '' });
   const [totals, setTotals] = useState({ own: 0, parent: 0 });
   const [data, setData] = useState(null);
   const [summary, setSummary] = useState(null);
@@ -256,6 +286,9 @@ function ReviewsBlock({ product }) {
             {data?.notShown > 0 && ` ${data.notShown} more ${data.notShown === 1 ? 'is' : 'are'} not shown.`}
           </p>
         )}
+        {!parent && product.rating?.shared && (
+          <p className="rev-origin">Reviews from across our store. Reviews of another product say which one.</p>
+        )}
         {count > 0 && (
           <>
             <div className="rev-score">
@@ -269,7 +302,7 @@ function ReviewsBlock({ product }) {
                 <span className="rev-tip" role="tooltip" id={tipId}>
                   {parent
                     ? 'These customers bought from our parent brand, not from ZORO. Their words and ratings are unchanged.'
-                    : 'Every review is checked before it is published. Verified customers have ordered this product from us.'}
+                    : 'Every review is checked before it is published. Verified customers have ordered the product they reviewed from us.'}
                 </span>
               </span>
             </div>
